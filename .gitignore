@@ -1,0 +1,6 @@
+/heat
+/build/
+*.o
+__pycache__/
+.venv/
+~$*.docx
