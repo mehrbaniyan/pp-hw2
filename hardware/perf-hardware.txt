@@ -1,0 +1,15 @@
+version=serial rows=1024 cols=1024 K_actual=100 time_s=0.227007152 checksum=627203.11101747141 ok=1
+
+ Performance counter stats for './heat --rows 1024 --cols 1024 --steps 100':
+
+         806295889      cycles:u                                                              
+         963184905      instructions:u                   #    1.19  insn per cycle            
+           3149115      cache-misses:u                                                        
+          36157978      L1-dcache-load-misses:u                                               
+
+       0.245122749 seconds time elapsed
+
+       0.226759000 seconds user
+       0.015912000 seconds sys
+
+

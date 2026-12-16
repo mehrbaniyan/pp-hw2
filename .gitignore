@@ -4,3 +4,10 @@
 __pycache__/
 .venv/
 ~$*.docx
+
+# Report
+*.docx
+~$*.docx
+
+# Archives
+*.zip

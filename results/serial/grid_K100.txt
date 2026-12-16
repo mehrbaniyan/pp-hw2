@@ -1,0 +1,1 @@
+version=serial rows=256 cols=256 K_actual=100 time_s=0.006126463 checksum=153883.01063232258 ok=1

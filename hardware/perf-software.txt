@@ -1,0 +1,13 @@
+version=serial rows=1024 cols=1024 K_actual=100 time_s=0.238774420 checksum=627203.11101747141 ok=1
+
+ Performance counter stats for './heat --rows 1024 --cols 1024 --steps 100':
+
+            265.23 msec task-clock:u                     #    1.017 CPUs utilized             
+                 0      context-switches:u               #    0.000 /sec                      
+
+       0.260780406 seconds time elapsed
+
+       0.250031000 seconds user
+       0.016395000 seconds sys
+
+
