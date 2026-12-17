@@ -1,0 +1,24 @@
+python3 scripts/benchmark.py --experiment barrier --out results/barrier
+Allowed CPUs: [0, 1, 2, 3, 4, 5, 6, 7]
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+persistent N=8 run=0 G=32 schedule=static chunk=NA tile=NA repeat=1 time=0.001163499 status=ok
+persistent_explicit N=8 run=0 G=32 schedule=static chunk=NA tile=NA repeat=1 time=0.001223599 status=ok
+G=32 common repeat count: 129 (estimated from warm-ups)
+persistent N=8 run=1 G=32 schedule=static chunk=NA tile=NA repeat=129 time=0.000702865 status=ok
+persistent_explicit N=8 run=1 G=32 schedule=static chunk=NA tile=NA repeat=129 time=0.000708562 status=ok
+persistent N=8 run=2 G=32 schedule=static chunk=NA tile=NA repeat=129 time=0.000698255 status=ok
+persistent_explicit N=8 run=2 G=32 schedule=static chunk=NA tile=NA repeat=129 time=0.000762159 status=ok
+persistent N=8 run=3 G=32 schedule=static chunk=NA tile=NA repeat=129 time=0.000714217 status=ok
+persistent_explicit N=8 run=3 G=32 schedule=static chunk=NA tile=NA repeat=129 time=0.000699409 status=ok
+persistent N=8 run=0 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.610493209 status=ok
+persistent_explicit N=8 run=0 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.620295308 status=ok
+G=1024 common repeat count: 1 (estimated from warm-ups)
+persistent N=8 run=1 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.662903491 status=ok
+persistent_explicit N=8 run=1 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.734985761 status=ok
+persistent N=8 run=2 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.622938816 status=ok
+persistent_explicit N=8 run=2 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.623133485 status=ok
+persistent N=8 run=3 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.608319892 status=ok
+persistent_explicit N=8 run=3 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.615457894 status=ok
