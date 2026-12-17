@@ -14,10 +14,10 @@ def main():
         for rows, cols in ((3, 3), (5, 5), (5, 7), (35, 37), (70, 133)):
             for k in (1, 2, 7):
                 expected = oracle(rows, cols, k)
-                for version, schedule, tile in [("row", None, None), ("column", None, None), ("persistent", None, None)] + [
+                for version, schedule, tile in [("row", None, None), ("column", None, None), ("persistent", None, None), ("persistent_explicit", None, None)] + [
                     ("row", s, None) for s in ("static", "static,1", "dynamic,1", "dynamic,16", "guided,1")] + [
                     ("tiled", None, b) for b in (16, 32, 64)]:
-                    if rows == 70 and version not in ("tiled", "persistent"):
+                    if rows == 70 and version not in ("tiled", "persistent", "persistent_explicit"):
                         continue
                     for n in (1, 2, 4):
                         cmd = [str(ROOT/'heat'), '--rows', str(rows), '--cols', str(cols),

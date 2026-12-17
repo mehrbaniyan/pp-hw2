@@ -35,6 +35,8 @@ else ifeq ($(EXPERIMENT),tile)
 	$(PYTHON) scripts/plot_tiles.py $(OUT)
 else ifeq ($(EXPERIMENT),persistent)
 	$(PYTHON) scripts/plot_persistent.py $(OUT)
+else ifeq ($(EXPERIMENT),barrier)
+	$(PYTHON) scripts/plot_barrier.py $(OUT)
 else
 	$(PYTHON) scripts/plot_scaling.py $(OUT)
 endif
