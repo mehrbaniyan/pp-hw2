@@ -33,7 +33,7 @@ def main():
     log.mkdir(exist_ok=False)
     env = dict(os.environ, LC_ALL='C', OMP_DYNAMIC='FALSE')
     fields = ['version', 'N', 'repeat', 'run', 'time_s', 'checksum', 'updates', 'status',
-              *events, 'IPC', 'cache_misses_per_update', 'L1_misses_per_update']
+              *events, 'L1_event_label', 'IPC', 'cache_misses_per_update', 'L1_misses_per_update']
     failed = False
     with (log/'counters.csv').open('x', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fields)
@@ -51,11 +51,20 @@ def main():
                     stdout, stderr = result.stdout, result.stderr
                     for line in stderr.splitlines():
                         parts = line.split(';')
-                        if len(parts) >= 3 and parts[2] in events:
+                        if len(parts) < 3:
+                            continue
+                        label = parts[2]
+                        event = label
+                        # Some perf versions omit the modifier from this event label.
+                        if label == 'L1-dcache-load-misses' and label not in events and label + ':u' in events:
+                            event = label + ':u'
+                        if event in events:
                             try:
                                 value = float(parts[0])
                                 if math.isfinite(value) and value >= 0:
-                                    row[parts[2]] = value
+                                    row[event] = value
+                                    if event in ('L1-dcache-load-misses:u', 'L1-dcache-load-misses'):
+                                        row['L1_event_label'] = label
                             except ValueError:
                                 pass
                     try:

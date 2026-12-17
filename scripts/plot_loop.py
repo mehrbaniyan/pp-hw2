@@ -56,8 +56,10 @@ def main():
                 hi = [updates/r['min_s'] for r in data]
             ax.bar(x, y, width=.34, color=color, label=version.capitalize(),
                    yerr=[[a-b for a,b in zip(y,lo)], [b-a for a,b in zip(y,hi)]], capsize=3)
-            ax.set(xticks=range(len(ns)), xticklabels=ns, xlabel='Threads (N)', ylim=(0,None))
+            ax.set(xticks=range(len(ns)), xticklabels=ns, xlabel='Threads (N)')
             ax.grid(axis='y', alpha=.2)
+    axes[0].set_ylim(0, 1.10*max(r['max_s'] for r in result))
+    axes[1].set_ylim(0, 1.10*max(updates/r['min_s'] for r in result))
     axes[0].set_ylabel('Time (s)')
     axes[1].set_ylabel('MLUPS')
     for ax in axes:
