@@ -1,0 +1,23 @@
+python3 scripts/benchmark.py --experiment loop --out results/loop
+Allowed CPUs: [0, 1, 2, 3, 4, 5, 6, 7]
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+row N=2 run=0 repeat=1 time=0.110930135 status=ok
+column N=2 run=0 repeat=1 time=1.345334389 status=ok
+row N=8 run=0 repeat=1 time=0.113254546 status=ok
+column N=8 run=0 repeat=1 time=0.863041441 status=ok
+Common repeat count: 2 (estimated from the fastest warm-up)
+row N=2 run=1 repeat=2 time=0.116124758 status=ok
+column N=2 run=1 repeat=2 time=1.387017416 status=ok
+row N=8 run=1 repeat=2 time=0.109083607 status=ok
+column N=8 run=1 repeat=2 time=0.861085167 status=ok
+row N=2 run=2 repeat=2 time=0.111521768 status=ok
+column N=2 run=2 repeat=2 time=1.366594953 status=ok
+row N=8 run=2 repeat=2 time=0.107695166 status=ok
+column N=8 run=2 repeat=2 time=0.961473543 status=ok
+row N=2 run=3 repeat=2 time=0.110321378 status=ok
+column N=2 run=3 repeat=2 time=1.374199475 status=ok
+row N=8 run=3 repeat=2 time=0.111047453 status=ok
+column N=8 run=3 repeat=2 time=0.871335530 status=ok
