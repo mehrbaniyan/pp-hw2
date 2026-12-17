@@ -1,0 +1,5 @@
+python3 scripts/residual_history.py --out results/convergence
+version=serial rows=64 cols=64 K_actual=1337 N_requested=1 N_actual=1 repeat=1 time_s=0.008376051 checksum=89948.494468645673 max_error=0 ok=1 schedule=NA chunk=NA final_residual=0.0099900597594597684 converged=1
+version=critical rows=64 cols=64 K_actual=1337 N_requested=8 N_actual=8 repeat=1 time_s=0.005298575 checksum=89948.494468645673 max_error=0 ok=1 schedule=static chunk=NA final_residual=0.0099900597594597684 converged=1
+version=reduction rows=64 cols=64 K_actual=1337 N_requested=8 N_actual=8 repeat=1 time_s=0.004756827 checksum=89948.494468645673 max_error=0 ok=1 schedule=static chunk=NA final_residual=0.0099900597594597684 converged=1
+All three residual histories match (1337 timesteps).

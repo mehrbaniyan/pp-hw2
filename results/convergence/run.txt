@@ -1,0 +1,98 @@
+python3 scripts/benchmark_convergence.py --out results/convergence
+Allowed CPUs: [0, 1, 2, 3, 4, 5, 6, 7]
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+serial G=64 tol=0.1 N=1 run=0 K=241 residual=0.09960733899163543 converged=1 repeat=1 time=0.001321118 status=ok
+critical G=64 tol=0.1 N=2 run=0 K=241 residual=0.09960733899163543 converged=1 repeat=1 time=0.001142932 status=ok
+reduction G=64 tol=0.1 N=2 run=0 K=241 residual=0.09960733899163543 converged=1 repeat=1 time=0.001202599 status=ok
+critical G=64 tol=0.1 N=8 run=0 K=241 residual=0.09960733899163543 converged=1 repeat=1 time=0.001382312 status=ok
+reduction G=64 tol=0.1 N=8 run=0 K=241 residual=0.09960733899163543 converged=1 repeat=1 time=0.001320812 status=ok
+G=64 tol=0.1 common repeat count: 219
+serial G=64 tol=0.1 N=1 run=1 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.001292338 status=ok
+critical G=64 tol=0.1 N=2 run=1 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.001010254 status=ok
+reduction G=64 tol=0.1 N=2 run=1 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.001027699 status=ok
+critical G=64 tol=0.1 N=8 run=1 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.000910084 status=ok
+reduction G=64 tol=0.1 N=8 run=1 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.000803989 status=ok
+serial G=64 tol=0.1 N=1 run=2 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.001297030 status=ok
+critical G=64 tol=0.1 N=2 run=2 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.001037138 status=ok
+reduction G=64 tol=0.1 N=2 run=2 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.001020654 status=ok
+critical G=64 tol=0.1 N=8 run=2 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.000915382 status=ok
+reduction G=64 tol=0.1 N=8 run=2 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.000779345 status=ok
+serial G=64 tol=0.1 N=1 run=3 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.001272902 status=ok
+critical G=64 tol=0.1 N=2 run=3 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.000979981 status=ok
+reduction G=64 tol=0.1 N=2 run=3 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.001051356 status=ok
+critical G=64 tol=0.1 N=8 run=3 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.000954856 status=ok
+reduction G=64 tol=0.1 N=8 run=3 K=241 residual=0.09960733899163543 converged=1 repeat=219 time=0.000810576 status=ok
+serial G=64 tol=0.01 N=1 run=0 K=1337 residual=0.0099900597594597684 converged=1 repeat=1 time=0.007279513 status=ok
+critical G=64 tol=0.01 N=2 run=0 K=1337 residual=0.0099900597594597684 converged=1 repeat=1 time=0.005618082 status=ok
+reduction G=64 tol=0.01 N=2 run=0 K=1337 residual=0.0099900597594597684 converged=1 repeat=1 time=0.005625369 status=ok
+critical G=64 tol=0.01 N=8 run=0 K=1337 residual=0.0099900597594597684 converged=1 repeat=1 time=0.005386824 status=ok
+reduction G=64 tol=0.01 N=8 run=0 K=1337 residual=0.0099900597594597684 converged=1 repeat=1 time=0.005007448 status=ok
+G=64 tol=0.01 common repeat count: 50
+serial G=64 tol=0.01 N=1 run=1 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.006994999 status=ok
+critical G=64 tol=0.01 N=2 run=1 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.005441108 status=ok
+reduction G=64 tol=0.01 N=2 run=1 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.005622300 status=ok
+critical G=64 tol=0.01 N=8 run=1 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.005025590 status=ok
+reduction G=64 tol=0.01 N=8 run=1 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.004294853 status=ok
+serial G=64 tol=0.01 N=1 run=2 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.007037362 status=ok
+critical G=64 tol=0.01 N=2 run=2 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.006250139 status=ok
+reduction G=64 tol=0.01 N=2 run=2 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.005899947 status=ok
+critical G=64 tol=0.01 N=8 run=2 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.009436433 status=ok
+reduction G=64 tol=0.01 N=8 run=2 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.004336999 status=ok
+serial G=64 tol=0.01 N=1 run=3 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.007017293 status=ok
+critical G=64 tol=0.01 N=2 run=3 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.006683683 status=ok
+reduction G=64 tol=0.01 N=2 run=3 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.005464592 status=ok
+critical G=64 tol=0.01 N=8 run=3 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.004958642 status=ok
+reduction G=64 tol=0.01 N=8 run=3 K=1337 residual=0.0099900597594597684 converged=1 repeat=50 time=0.004537032 status=ok
+serial G=256 tol=0.1 N=1 run=0 K=243 residual=0.099609830227706198 converged=1 repeat=1 time=0.021978912 status=ok
+critical G=256 tol=0.1 N=2 run=0 K=243 residual=0.099609830227706198 converged=1 repeat=1 time=0.012753275 status=ok
+reduction G=256 tol=0.1 N=2 run=0 K=243 residual=0.099609830227706198 converged=1 repeat=1 time=0.013778975 status=ok
+critical G=256 tol=0.1 N=8 run=0 K=243 residual=0.099609830227706198 converged=1 repeat=1 time=0.007017410 status=ok
+reduction G=256 tol=0.1 N=8 run=0 K=243 residual=0.099609830227706198 converged=1 repeat=1 time=0.006895208 status=ok
+fixed control serial G=256 N=1 run=0 K=243 repeat=1 time=0.014262211 status=ok
+fixed control persistent G=256 N=8 run=0 K=243 repeat=1 time=0.008069940 status=ok
+G=256 tol=0.1 common repeat count: 37
+serial G=256 tol=0.1 N=1 run=1 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.021053435 status=ok
+critical G=256 tol=0.1 N=2 run=1 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.014029754 status=ok
+reduction G=256 tol=0.1 N=2 run=1 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.013745966 status=ok
+critical G=256 tol=0.1 N=8 run=1 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.006640829 status=ok
+reduction G=256 tol=0.1 N=8 run=1 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.006346069 status=ok
+fixed control serial G=256 N=1 run=1 K=243 repeat=37 time=0.014997737 status=ok
+fixed control persistent G=256 N=8 run=1 K=243 repeat=37 time=0.004542866 status=ok
+serial G=256 tol=0.1 N=1 run=2 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.020781922 status=ok
+critical G=256 tol=0.1 N=2 run=2 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.011998885 status=ok
+reduction G=256 tol=0.1 N=2 run=2 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.014489873 status=ok
+critical G=256 tol=0.1 N=8 run=2 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.006488302 status=ok
+reduction G=256 tol=0.1 N=8 run=2 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.006837739 status=ok
+fixed control serial G=256 N=1 run=2 K=243 repeat=37 time=0.014597438 status=ok
+fixed control persistent G=256 N=8 run=2 K=243 repeat=37 time=0.004474897 status=ok
+serial G=256 tol=0.1 N=1 run=3 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.021723924 status=ok
+critical G=256 tol=0.1 N=2 run=3 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.012553275 status=ok
+reduction G=256 tol=0.1 N=2 run=3 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.012191361 status=ok
+critical G=256 tol=0.1 N=8 run=3 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.006484118 status=ok
+reduction G=256 tol=0.1 N=8 run=3 K=243 residual=0.099609830227706198 converged=1 repeat=37 time=0.006739254 status=ok
+fixed control serial G=256 N=1 run=3 K=243 repeat=37 time=0.013903796 status=ok
+fixed control persistent G=256 N=8 run=3 K=243 repeat=37 time=0.004528344 status=ok
+serial G=256 tol=0.01 N=1 run=0 K=2000 residual=0.012096012910987497 converged=0 repeat=1 time=0.184103096 status=ok
+critical G=256 tol=0.01 N=2 run=0 K=2000 residual=0.012096012910987497 converged=0 repeat=1 time=0.129206724 status=ok
+reduction G=256 tol=0.01 N=2 run=0 K=2000 residual=0.012096012910987497 converged=0 repeat=1 time=0.097769615 status=ok
+critical G=256 tol=0.01 N=8 run=0 K=2000 residual=0.012096012910987497 converged=0 repeat=1 time=0.054985693 status=ok
+reduction G=256 tol=0.01 N=8 run=0 K=2000 residual=0.012096012910987497 converged=0 repeat=1 time=0.064277520 status=ok
+G=256 tol=0.01 common repeat count: 5
+serial G=256 tol=0.01 N=1 run=1 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.171456238 status=ok
+critical G=256 tol=0.01 N=2 run=1 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.104341936 status=ok
+reduction G=256 tol=0.01 N=2 run=1 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.103037966 status=ok
+critical G=256 tol=0.01 N=8 run=1 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.052193815 status=ok
+reduction G=256 tol=0.01 N=8 run=1 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.056656614 status=ok
+serial G=256 tol=0.01 N=1 run=2 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.169702376 status=ok
+critical G=256 tol=0.01 N=2 run=2 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.096529752 status=ok
+reduction G=256 tol=0.01 N=2 run=2 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.102393174 status=ok
+critical G=256 tol=0.01 N=8 run=2 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.186729560 status=ok
+reduction G=256 tol=0.01 N=8 run=2 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.056170888 status=ok
+serial G=256 tol=0.01 N=1 run=3 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.170316449 status=ok
+critical G=256 tol=0.01 N=2 run=3 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.093447764 status=ok
+reduction G=256 tol=0.01 N=2 run=3 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.097565286 status=ok
+critical G=256 tol=0.01 N=8 run=3 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.054046830 status=ok
+reduction G=256 tol=0.01 N=8 run=3 K=2000 residual=0.012096012910987497 converged=0 repeat=5 time=0.052942012 status=ok
