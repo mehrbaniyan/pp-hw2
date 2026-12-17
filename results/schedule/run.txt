@@ -1,0 +1,27 @@
+python3 scripts/benchmark.py --experiment schedule --out results/schedule
+Allowed CPUs: [0, 1, 2, 3, 4, 5, 6, 7]
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+row N=8 run=0 schedule=static chunk=NA repeat=1 time=0.109573966 status=ok
+row N=8 run=0 schedule=static chunk=1 repeat=1 time=0.123416224 status=ok
+row N=8 run=0 schedule=dynamic chunk=1 repeat=1 time=0.120011937 status=ok
+row N=8 run=0 schedule=dynamic chunk=16 repeat=1 time=0.111468662 status=ok
+row N=8 run=0 schedule=guided chunk=1 repeat=1 time=0.109879368 status=ok
+Common repeat count: 2 (estimated from the fastest warm-up)
+row N=8 run=1 schedule=static chunk=NA repeat=2 time=0.110576417 status=ok
+row N=8 run=1 schedule=static chunk=1 repeat=2 time=0.122293072 status=ok
+row N=8 run=1 schedule=dynamic chunk=1 repeat=2 time=0.120872972 status=ok
+row N=8 run=1 schedule=dynamic chunk=16 repeat=2 time=0.110668723 status=ok
+row N=8 run=1 schedule=guided chunk=1 repeat=2 time=0.115603424 status=ok
+row N=8 run=2 schedule=static chunk=NA repeat=2 time=0.115979824 status=ok
+row N=8 run=2 schedule=static chunk=1 repeat=2 time=0.123781127 status=ok
+row N=8 run=2 schedule=dynamic chunk=1 repeat=2 time=0.119600926 status=ok
+row N=8 run=2 schedule=dynamic chunk=16 repeat=2 time=0.111018627 status=ok
+row N=8 run=2 schedule=guided chunk=1 repeat=2 time=0.111375877 status=ok
+row N=8 run=3 schedule=static chunk=NA repeat=2 time=0.111069288 status=ok
+row N=8 run=3 schedule=static chunk=1 repeat=2 time=0.174493806 status=ok
+row N=8 run=3 schedule=dynamic chunk=1 repeat=2 time=0.120933685 status=ok
+row N=8 run=3 schedule=dynamic chunk=16 repeat=2 time=0.115226090 status=ok
+row N=8 run=3 schedule=guided chunk=1 repeat=2 time=0.138172127 status=ok
