@@ -1,0 +1,9 @@
+version,rows,cols,K_requested,K_actual,N_requested,N_actual,schedule,chunk,tile,mode,tol,repeat,run,time_s,checksum,max_error,ok,status
+row,1024,1024,100,100,8,8,static,NA,NA,fixed,NA,1,0,0.116715328,627203.11101747141,0,1,ok
+tiled,1024,1024,100,100,8,8,static,NA,16,fixed,NA,1,0,0.121160242,627203.11101747141,0,1,ok
+tiled,1024,1024,100,100,8,8,static,NA,32,fixed,NA,1,0,0.126347259,627203.11101747141,0,1,ok
+tiled,1024,1024,100,100,8,8,static,NA,64,fixed,NA,1,0,0.109363303,627203.11101747141,0,1,ok
+row,2048,2048,100,100,8,8,static,NA,NA,fixed,NA,1,0,0.489267035,1258296.5781987673,0,1,ok
+tiled,2048,2048,100,100,8,8,static,NA,16,fixed,NA,1,0,0.574367047,1258296.5781987673,0,1,ok
+tiled,2048,2048,100,100,8,8,static,NA,32,fixed,NA,1,0,0.577810550,1258296.5781987673,0,1,ok
+tiled,2048,2048,100,100,8,8,static,NA,64,fixed,NA,1,0,0.562079779,1258296.5781987673,0,1,ok
