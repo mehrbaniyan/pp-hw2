@@ -66,7 +66,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--grid', type=int)
     parser.add_argument('--steps', type=int)
-    parser.add_argument('--experiment', choices=('basic', 'loop', 'schedule', 'tile', 'persistent', 'barrier', 'scaling'), default='basic')
+    parser.add_argument('--experiment', choices=('basic', 'loop', 'schedule', 'tile', 'persistent', 'barrier', 'scaling', 'break_even'), default='basic')
     parser.add_argument('--threads', type=int, nargs='+')
     parser.add_argument('--out', type=Path, default=ROOT/'results/basic')
     args = parser.parse_args()
@@ -74,14 +74,15 @@ def main():
         args.steps = 500 if args.experiment in ('persistent', 'barrier') else 100
     cpus = sorted(os.sched_getaffinity(0))
     if args.threads is None:
-        args.threads = ([len(cpus)] if args.experiment in ('schedule', 'tile', 'barrier') else
+        args.threads = ([len(cpus)] if args.experiment in ('schedule', 'tile', 'barrier', 'break_even') else
                         [2, len(cpus)] if args.experiment == 'loop' else
                         [1, min(2, len(cpus)), len(cpus)] if args.experiment == 'persistent' else
                         [n for n in sorted({1, 2, 4, 8, len(cpus)}) if n <= len(cpus)])
     grids = [args.grid] if args.grid is not None else ([1024, 2048] if args.experiment == 'tile' else
              [32, 128, 1024] if args.experiment == 'persistent' else
              [32, 1024] if args.experiment == 'barrier' else
-             [256, 512, 1024, 2048] if args.experiment == 'scaling' else [1024])
+             [256, 512, 1024, 2048] if args.experiment == 'scaling' else
+             [16, 32, 64, 128, 256, 512, 1024] if args.experiment == 'break_even' else [1024])
     if min(grids) < 3 or args.steps < 1 or min(args.threads) < 1:
         parser.error('Invalid workload or thread count')
     if max(args.threads) > len(cpus):
@@ -97,6 +98,10 @@ def main():
     elif args.experiment == 'scaling':
         configs = [('serial', 1, None, None)] + [
             (v, n, None, None) for n in ns for v in ('row', 'persistent')]
+    elif args.experiment == 'break_even':
+        if ns != [len(cpus)] or args.steps != 100:
+            parser.error('Break-even sweep requires N=H and K=100')
+        configs = [('serial', 1, None, None), ('persistent', ns[0], None, None)]
     elif args.experiment == 'barrier':
         configs = [(v, n, None, None) for n in ns for v in ('persistent', 'persistent_explicit')]
     elif args.experiment == 'tile':
@@ -125,7 +130,7 @@ def main():
                     raise SystemExit('Warm-up failed; see the saved CSV and terminal output')
                 times.append(float(row['time_s']))
             repeat = max(1, math.ceil(0.15/min(times)))
-            if args.experiment in ('persistent', 'barrier', 'scaling'):
+            if args.experiment in ('persistent', 'barrier', 'scaling', 'break_even'):
                 # Avoid excessive repeat counts when warm-up times vary widely.
                 limit = max(1, math.floor(10/max(times)))
                 if repeat > limit:

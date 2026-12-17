@@ -46,6 +46,8 @@ else ifeq ($(EXPERIMENT),convergence)
 	$(PYTHON) scripts/plot_convergence.py $(OUT)
 else ifeq ($(EXPERIMENT),scaling)
 	$(PYTHON) scripts/plot_strong_scaling.py $(OUT)
+else ifeq ($(EXPERIMENT),break_even)
+	$(PYTHON) scripts/plot_break_even.py $(OUT)
 else
 	$(PYTHON) scripts/plot_scaling.py $(OUT)
 endif
