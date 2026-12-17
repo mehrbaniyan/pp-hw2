@@ -10,13 +10,20 @@ FIELDS = ('version,rows,cols,K_requested,K_actual,N_requested,N_actual,'
           'schedule,chunk,tile,mode,tol,repeat,run,time_s,checksum,max_error,ok,status').split(',')
 
 
-def measure(version, n, g, k, repeat, run):
+SCHEDULES = ("static", "static,1", "dynamic,1", "dynamic,16", "guided,1")
+
+
+def measure(version, n, g, k, repeat, run, schedule=None):
     row = dict.fromkeys(FIELDS, 'NA')
     row.update(version=version, rows=g, cols=g, K_requested=k,
                N_requested=n, schedule='NA' if version == 'serial' else 'static',
                mode='fixed', repeat=repeat, run=run, ok=0, status='error')
     cmd = [str(ROOT/'heat'), '--version', version, '--rows', str(g), '--cols', str(g),
            '--steps', str(k), '--threads', str(n), '--repeat', str(repeat)]
+    if schedule is not None:
+        name, _, chunk = schedule.partition(',')
+        row.update(schedule=name, chunk=chunk or 'NA')
+        cmd += ['--schedule', schedule]
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
     except subprocess.TimeoutExpired:
@@ -31,7 +38,8 @@ def measure(version, n, g, k, repeat, run):
             row[key] = fields[key]
         valid = (p.returncode == 0 and fields['ok'] == '1' and
                  int(fields['K_actual']) == k and int(fields['N_actual']) == n and
-                 int(fields['repeat']) == repeat and float(fields['time_s']) > 0 and
+                 int(fields['repeat']) == repeat and fields['schedule'] == row['schedule'] and
+                 fields['chunk'] == row['chunk'] and float(fields['time_s']) > 0 and
                  math.isfinite(float(fields['time_s'])) and
                  math.isfinite(float(fields['checksum'])) and
                  0 <= float(fields['max_error']) <= 1e-10)
@@ -45,6 +53,7 @@ def record(writer, f, row):
     writer.writerow(row)
     f.flush()
     print(f"{row['version']} N={row['N_requested']} run={row['run']} "
+          f"schedule={row['schedule']} chunk={row['chunk']} "
           f"repeat={row['repeat']} time={row['time_s']} status={row['status']}", flush=True)
 
 
@@ -52,13 +61,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--grid', type=int, default=1024)
     parser.add_argument('--steps', type=int, default=100)
-    parser.add_argument('--experiment', choices=('basic', 'loop'), default='basic')
+    parser.add_argument('--experiment', choices=('basic', 'loop', 'schedule'), default='basic')
     parser.add_argument('--threads', type=int, nargs='+')
     parser.add_argument('--out', type=Path, default=ROOT/'results/basic')
     args = parser.parse_args()
     cpus = sorted(os.sched_getaffinity(0))
     if args.threads is None:
-        args.threads = ([2, len(cpus)] if args.experiment == 'loop' else
+        args.threads = ([len(cpus)] if args.experiment == 'schedule' else
+                        [2, len(cpus)] if args.experiment == 'loop' else
                         [n for n in sorted({1, 2, 4, 8, len(cpus)}) if n <= len(cpus)])
     if args.grid < 3 or args.steps < 1 or min(args.threads) < 1:
         parser.error('Invalid workload or thread count')
@@ -67,9 +77,11 @@ def main():
     os.environ['OMP_DYNAMIC'] = 'FALSE'
     ns = sorted(set(args.threads))
     if args.experiment == 'loop':
-        configs = [(v, n) for n in ns for v in ('row', 'column')]
+        configs = [(v, n, None) for n in ns for v in ('row', 'column')]
+    elif args.experiment == 'schedule':
+        configs = [('row', n, schedule) for n in ns for schedule in SCHEDULES]
     else:
-        configs = [('serial', 1)] + [('row', n) for n in ns]
+        configs = [('serial', 1, None)] + [('row', n, None) for n in ns]
     args.out.mkdir(parents=True, exist_ok=True)
     if any((args.out/name).exists() for name in ('warmup.csv', 'timings.csv')):
         parser.error('Output exists; choose another directory to preserve the measurements')
@@ -80,8 +92,8 @@ def main():
     with (args.out/'warmup.csv').open('x', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
-        for version, n in configs:
-            row = measure(version, n, args.grid, args.steps, 1, 0)
+        for version, n, schedule in configs:
+            row = measure(version, n, args.grid, args.steps, 1, 0, schedule)
             record(writer, f, row)
             if row['ok'] != 1:
                 raise SystemExit('Warm-up failed; see the saved CSV and terminal output')
@@ -93,8 +105,8 @@ def main():
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
         for run in range(1, 4):
-            for version, n in configs:
-                row = measure(version, n, args.grid, args.steps, repeat, run)
+            for version, n, schedule in configs:
+                row = measure(version, n, args.grid, args.steps, repeat, run, schedule)
                 record(writer, f, row)
                 failed |= row['ok'] != 1
     if failed:

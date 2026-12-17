@@ -57,6 +57,29 @@ static double *solve_row(double *old, double *next, size_t R, size_t C,
     return old;
 }
 
+static double *solve_scheduled(double *old, double *next, size_t R, size_t C,
+                         size_t K, int threads, int *actual, int *team_ok) {
+    *actual = 0;
+    *team_ok = 1;
+    for (size_t t = 0; t < K; ++t) {
+        int team = 0;
+        #pragma omp parallel for schedule(runtime) num_threads(threads) default(none) shared(old, next, R, C, team)
+        for (size_t i = 1; i < R-1; ++i) {
+            if (i == 1) team = omp_get_num_threads();
+            for (size_t j = 1; j < C-1; ++j) {
+                size_t p = i*C+j;
+                next[p] = update_cell(old, p, C);
+            }
+        }
+        *actual = team;
+        if (team != threads) *team_ok = 0;
+        double *tmp = old;
+        old = next;
+        next = tmp;
+    }
+    return old;
+}
+
 static double *solve_column(double *old, double *next, size_t R, size_t C,
                          size_t K, int threads, int *actual, int *team_ok) {
     *actual = 0;
@@ -132,15 +155,30 @@ static int parse_size(const char *s, size_t *out) {
     return 1;
 }
 
+static int parse_schedule(const char *s, omp_sched_t *kind, int *chunk,
+                          const char **name) {
+    if (!strcmp(s, "static")) { *kind = omp_sched_static; *chunk = 0; *name = "static"; }
+    else if (!strcmp(s, "static,1")) { *kind = omp_sched_static; *chunk = 1; *name = "static"; }
+    else if (!strcmp(s, "dynamic,1")) { *kind = omp_sched_dynamic; *chunk = 1; *name = "dynamic"; }
+    else if (!strcmp(s, "dynamic,16")) { *kind = omp_sched_dynamic; *chunk = 16; *name = "dynamic"; }
+    else if (!strcmp(s, "guided,1")) { *kind = omp_sched_guided; *chunk = 1; *name = "guided"; }
+    else return 0;
+    return 1;
+}
+
 static void usage(FILE *f) {
     fputs("Usage: heat --rows R --cols C --steps K [--version serial|row|column]\n"
-          "       [--threads N] [--repeat M] [--dump FILE] [--profile]\n", f);
+          "       [--threads N] [--repeat M] [--dump FILE] [--profile]\n"
+          "       [--schedule static|static,1|dynamic,1|dynamic,16|guided,1]\n", f);
 }
 
 int main(int argc, char **argv) {
     size_t R = 0, C = 0, K = 0, threads = 1, repeat = 1;
     const char *dump = NULL, *version = "serial";
     int have_k = 0, profile = 0;
+    const char *schedule = NULL, *schedule_name = "static";
+    omp_sched_t schedule_kind = omp_sched_static;
+    int chunk = 0;
     for (int i = 1; i < argc; ++i) {
         if (!strcmp(argv[i], "--help")) { usage(stdout); return 0; }
         if (!strcmp(argv[i], "--profile")) { profile = 1; continue; }
@@ -153,6 +191,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(key, "--repeat")) { if (!parse_size(val, &repeat)) goto invalid; }
         else if (!strcmp(key, "--version")) version = val;
         else if (!strcmp(key, "--dump")) dump = val;
+        else if (!strcmp(key, "--schedule")) schedule = val;
         else goto invalid;
     }
     int serial = !strcmp(version, "serial");
@@ -160,6 +199,9 @@ int main(int argc, char **argv) {
         !threads || threads > INT_MAX || !repeat || repeat == SIZE_MAX ||
         R < 3 || C < 3 || !have_k || K == SIZE_MAX || R > SIZE_MAX/C ||
         R*C > SIZE_MAX/sizeof(double)) goto invalid;
+    if (schedule && (strcmp(version, "row") ||
+                     !parse_schedule(schedule, &schedule_kind, &chunk, &schedule_name)))
+        goto invalid;
     size_t bytes = R*C*sizeof(double);
     double *a = malloc(bytes), *b = malloc(bytes);
     double *ra = NULL, *rb = NULL, *reference = NULL;
@@ -169,6 +211,7 @@ int main(int argc, char **argv) {
         free(a); free(b); free(ra); free(rb); return 1;
     }
     if (!serial) omp_set_dynamic(0);
+    if (schedule) omp_set_schedule(schedule_kind, chunk);
     int ok = 1, actual = 1;
     double checksum = 0.0, max_error = 0.0, total = 0.0;
     double *current = NULL;
@@ -183,6 +226,8 @@ int main(int argc, char **argv) {
         int team_ok = 1;
         double start = omp_get_wtime();
         if (serial) current = solve_serial(a, b, R, C, K);
+        else if (schedule)
+            current = solve_scheduled(a, b, R, C, K, (int)threads, &actual, &team_ok);
         else if (!strcmp(version, "row"))
             current = solve_row(a, b, R, C, K, (int)threads, &actual, &team_ok);
         else current = solve_column(a, b, R, C, K, (int)threads, &actual, &team_ok);
@@ -200,7 +245,9 @@ int main(int argc, char **argv) {
            version, R, C, K, threads, actual, repeat, total/repeat, checksum);
     if (reference) printf("%.17g", max_error);
     else printf("NA");
-    printf(" ok=%d\n", ok);
+    printf(" ok=%d schedule=%s chunk=", ok, serial ? "NA" : schedule_name);
+    if (chunk) printf("%d\n", chunk);
+    else printf("NA\n");
     free(a); free(b); free(ra); free(rb);
     return ok ? 0 : 1;
 invalid:
