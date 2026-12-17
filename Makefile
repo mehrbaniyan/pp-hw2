@@ -31,9 +31,11 @@ ifeq ($(EXPERIMENT),loop)
 	$(PYTHON) scripts/plot_loop.py $(OUT)
 else ifeq ($(EXPERIMENT),schedule)
 	$(PYTHON) scripts/plot_schedule.py $(OUT)
+else ifeq ($(EXPERIMENT),tile)
+	$(PYTHON) scripts/plot_tiles.py $(OUT)
 else
 	$(PYTHON) scripts/plot_scaling.py $(OUT)
 endif
 
 profile: heat
-	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG)
+	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG) --experiment $(EXPERIMENT)

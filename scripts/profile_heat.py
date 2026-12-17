@@ -3,6 +3,7 @@ import csv
 import math
 import os
 import subprocess
+import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,14 +16,33 @@ def main():
     p.add_argument('--perf', default='perf')
     p.add_argument('--events', default=EVENTS)
     p.add_argument('--log-dir', default='perf')
+    p.add_argument('--experiment', choices=('loop', 'tile'), default='loop')
+    p.add_argument('--grid', type=int, default=2048)
     args = p.parse_args()
     with (args.out/'timings.csv').open() as f:
         timings = list(csv.DictReader(f))
     h = len(os.sched_getaffinity(0))
     selected = [r for r in timings if int(r['N_requested']) == h]
-    if len(selected) != 6 or {r['version'] for r in selected} != {'row', 'column'} or any(
-            r['ok'] != '1' or r['status'] != 'ok' for r in selected):
-        p.error('Need three successful timing runs for row and column at H')
+    configs = [('row', 'NA'), ('column', 'NA')]
+    if args.experiment == 'tile':
+        selected = [r for r in selected if int(r['rows']) == args.grid]
+        groups = {}
+        for version, tile in [('row', 'NA')] + [('tiled', str(b)) for b in (16, 32, 64)]:
+            runs = [r for r in selected if r['version'] == version and r['tile'] == tile]
+            if sorted(int(r['run']) for r in runs) != [1, 2, 3] or any(
+                    r['ok'] != '1' or r['status'] != 'ok' for r in runs):
+                p.error('Need three successful runs for each tile and untiled row')
+            groups[version, tile] = statistics.median(float(r['time_s']) for r in runs)
+        best = min((key for key in groups if key[0] == 'tiled'), key=lambda key: groups[key])
+        configs = [('row', 'NA'), best]
+        print(f'G={args.grid}: fastest tile = {best[1]} (median {groups[best]:.9f} s)', flush=True)
+        selected = [r for r in selected if (r['version'], r['tile']) in configs]
+    if len(selected) != 6 or any(r['ok'] != '1' or r['status'] != 'ok' or
+            int(r['N_actual']) != h for r in selected):
+        p.error('Need three successful timing runs for each selected configuration at H')
+    for version, tile in configs:
+        if sorted(int(r['run']) for r in selected if (r['version'], r['tile']) == (version, tile)) != [1, 2, 3]:
+            p.error('Incomplete configuration')
     workloads = {(r['rows'], r['cols'], r['K_actual'], r['repeat'], r['checksum']) for r in selected}
     if len(workloads) != 1:
         p.error('Different workloads or checksums')
@@ -34,16 +54,22 @@ def main():
     env = dict(os.environ, LC_ALL='C', OMP_DYNAMIC='FALSE')
     fields = ['version', 'N', 'repeat', 'run', 'time_s', 'checksum', 'updates', 'status',
               *events, 'L1_event_label', 'IPC', 'cache_misses_per_update', 'L1_misses_per_update']
+    if args.experiment == 'tile':
+        fields[1:1] = ['rows', 'cols', 'tile']
     failed = False
     with (log/'counters.csv').open('x', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
         for run in range(1, 4):
-            for version in ('row', 'column'):
+            for version, tile in configs:
                 cmd = [args.perf, 'stat', '-x', ';', '-e', args.events, '--',
                        str(ROOT/'heat'), '--version', version, '--rows', R, '--cols', C,
                        '--steps', K, '--threads', str(h), '--repeat', repeat, '--profile']
+                if tile != 'NA':
+                    cmd += ['--tile', tile]
                 row = dict.fromkeys(fields, 'NA')
+                if args.experiment == 'tile':
+                    row.update(rows=R, cols=C, tile=tile)
                 row.update(version=version, N=h, repeat=repeat, run=run, updates=updates, status='error')
                 stdout = stderr = ''
                 try:
@@ -73,6 +99,7 @@ def main():
                         if (result.returncode == 0 and out['ok'] == '1' and
                                 int(out['N_actual']) == h and int(out['K_actual']) == int(K) and
                                 int(out['repeat']) == int(repeat) and out['max_error'] == 'NA' and
+                                out['version'] == version and out.get('tile', 'NA') == tile and
                                 float(out['checksum']) == float(checksum) and
                                 math.isfinite(float(out['time_s'])) and float(out['time_s']) > 0):
                             row['status'] = 'ok' if all(row[e] != 'NA' for e in events) else 'partial'
@@ -84,7 +111,7 @@ def main():
                     stderr = (e.stderr or b'').decode(errors='replace') if isinstance(e.stderr, bytes) else (e.stderr or '')
                 except OSError as e:
                     stderr = str(e)
-                (log/f'{version}_{run}.txt').write_text(
+                (log/f'{version if tile == "NA" else version + "_" + tile}_{run}.txt').write_text(
                     ' '.join(cmd)+'\n'+ '\n'.join(f'{k}={env.get(k, "unset")}' for k in
                     ('OMP_DYNAMIC', 'OMP_PLACES', 'OMP_PROC_BIND', 'OMP_WAIT_POLICY')) +
                     '\n\n'+stdout+'\n'+stderr)
@@ -100,7 +127,7 @@ def main():
                     failed = True
                 writer.writerow(row)
                 f.flush()
-                print(f"{version} N={h} run={run}: {row['status']}", flush=True)
+                print(f"{version} tile={tile} N={h} run={run}: {row['status']}", flush=True)
     if failed:
         raise SystemExit('Profiling failed for one or more runs; inspect raw logs')
 

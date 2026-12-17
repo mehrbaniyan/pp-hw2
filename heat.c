@@ -103,6 +103,37 @@ static double *solve_column(double *old, double *next, size_t R, size_t C,
     return old;
 }
 
+static double *solve_tiled(double *old, double *next, size_t R, size_t C,
+                           size_t K, int threads, size_t B, int *actual, int *team_ok) {
+    size_t nr = (R-3)/B + 1, nc = (C-3)/B + 1;
+    size_t nt = nr*nc;
+    *actual = 0;
+    *team_ok = 1;
+    for (size_t t = 0; t < K; ++t) {
+        int team = 0;
+        #pragma omp parallel for schedule(static) num_threads(threads) default(none) shared(old, next, R, C, B, nc, nt, team)
+        for (size_t id = 0; id < nt; ++id) {
+            if (id == 0) team = omp_get_num_threads();
+            size_t i0 = 1 + (id/nc)*B;
+            size_t j0 = 1 + (id%nc)*B;
+            size_t i1 = i0 + B < R-1 ? i0 + B : R-1;
+            size_t j1 = j0 + B < C-1 ? j0 + B : C-1;
+            for (size_t i = i0; i < i1; ++i) {
+                for (size_t j = j0; j < j1; ++j) {
+                    size_t p = i*C+j;
+                    next[p] = update_cell(old, p, C);
+                }
+            }
+        }
+        *actual = team;
+        if (team != threads) *team_ok = 0;
+        double *tmp = old;
+        old = next;
+        next = tmp;
+    }
+    return old;
+}
+
 static double compare_grids(const double *a, const double *b, size_t count) {
     double error = 0.0;
     for (size_t p = 0; p < count; ++p) {
@@ -167,13 +198,13 @@ static int parse_schedule(const char *s, omp_sched_t *kind, int *chunk,
 }
 
 static void usage(FILE *f) {
-    fputs("Usage: heat --rows R --cols C --steps K [--version serial|row|column]\n"
-          "       [--threads N] [--repeat M] [--dump FILE] [--profile]\n"
+    fputs("Usage: heat --rows R --cols C --steps K [--version serial|row|column|tiled]\n"
+          "       [--threads N] [--tile 16|32|64] [--repeat M] [--dump FILE] [--profile]\n"
           "       [--schedule static|static,1|dynamic,1|dynamic,16|guided,1]\n", f);
 }
 
 int main(int argc, char **argv) {
-    size_t R = 0, C = 0, K = 0, threads = 1, repeat = 1;
+    size_t R = 0, C = 0, K = 0, threads = 1, repeat = 1, tile = 0;
     const char *dump = NULL, *version = "serial";
     int have_k = 0, profile = 0;
     const char *schedule = NULL, *schedule_name = "static";
@@ -189,13 +220,16 @@ int main(int argc, char **argv) {
         else if (!strcmp(key, "--steps")) { if (!parse_size(val, &K)) goto invalid; have_k = 1; }
         else if (!strcmp(key, "--threads")) { if (!parse_size(val, &threads)) goto invalid; }
         else if (!strcmp(key, "--repeat")) { if (!parse_size(val, &repeat)) goto invalid; }
+        else if (!strcmp(key, "--tile")) { if (!parse_size(val, &tile) || !tile) goto invalid; }
         else if (!strcmp(key, "--version")) version = val;
         else if (!strcmp(key, "--dump")) dump = val;
         else if (!strcmp(key, "--schedule")) schedule = val;
         else goto invalid;
     }
     int serial = !strcmp(version, "serial");
-    if ((!serial && strcmp(version, "row") && strcmp(version, "column")) || (serial && threads != 1) ||
+    int tiled = !strcmp(version, "tiled");
+    if ((tiled && tile != 16 && tile != 32 && tile != 64) || (!tiled && tile)) goto invalid;
+    if ((!serial && !tiled && strcmp(version, "row") && strcmp(version, "column")) || (serial && threads != 1) ||
         !threads || threads > INT_MAX || !repeat || repeat == SIZE_MAX ||
         R < 3 || C < 3 || !have_k || K == SIZE_MAX || R > SIZE_MAX/C ||
         R*C > SIZE_MAX/sizeof(double)) goto invalid;
@@ -230,6 +264,8 @@ int main(int argc, char **argv) {
             current = solve_scheduled(a, b, R, C, K, (int)threads, &actual, &team_ok);
         else if (!strcmp(version, "row"))
             current = solve_row(a, b, R, C, K, (int)threads, &actual, &team_ok);
+        else if (tiled)
+            current = solve_tiled(a, b, R, C, K, (int)threads, tile, &actual, &team_ok);
         else current = solve_column(a, b, R, C, K, (int)threads, &actual, &team_ok);
         total += omp_get_wtime() - start;
         if (!check_grid(current, R, C, &checksum) || !team_ok) ok = 0;
@@ -246,8 +282,10 @@ int main(int argc, char **argv) {
     if (reference) printf("%.17g", max_error);
     else printf("NA");
     printf(" ok=%d schedule=%s chunk=", ok, serial ? "NA" : schedule_name);
-    if (chunk) printf("%d\n", chunk);
-    else printf("NA\n");
+    if (chunk) printf("%d", chunk);
+    else printf("NA");
+    if (tiled) printf(" tile=%zu", tile);
+    putchar('\n');
     free(a); free(b); free(ra); free(rb);
     return ok ? 0 : 1;
 invalid:
