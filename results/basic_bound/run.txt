@@ -1,0 +1,27 @@
+python3 scripts/benchmark.py --out results/basic_bound
+Allowed CPUs: [0, 1, 2, 3, 4, 5, 6, 7]
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+serial N=1 run=0 repeat=1 time=0.142532580 status=ok
+row N=1 run=0 repeat=1 time=0.131036244 status=ok
+row N=2 run=0 repeat=1 time=0.111478752 status=ok
+row N=4 run=0 repeat=1 time=0.107992723 status=ok
+row N=8 run=0 repeat=1 time=0.114223182 status=ok
+Common repeat count: 2 (estimated from the fastest warm-up)
+serial N=1 run=1 repeat=2 time=0.130126367 status=ok
+row N=1 run=1 repeat=2 time=0.123187572 status=ok
+row N=2 run=1 repeat=2 time=0.107867863 status=ok
+row N=4 run=1 repeat=2 time=0.108864254 status=ok
+row N=8 run=1 repeat=2 time=0.111581432 status=ok
+serial N=1 run=2 repeat=2 time=0.132152264 status=ok
+row N=1 run=2 repeat=2 time=0.124155377 status=ok
+row N=2 run=2 repeat=2 time=0.121541558 status=ok
+row N=4 run=2 repeat=2 time=0.107647787 status=ok
+row N=8 run=2 repeat=2 time=0.112752515 status=ok
+serial N=1 run=3 repeat=2 time=0.129714524 status=ok
+row N=1 run=3 repeat=2 time=0.133886756 status=ok
+row N=2 run=3 repeat=2 time=0.115547777 status=ok
+row N=4 run=3 repeat=2 time=0.112298855 status=ok
+row N=8 run=3 repeat=2 time=0.111184969 status=ok

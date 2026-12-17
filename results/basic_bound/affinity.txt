@@ -1,0 +1,5 @@
+level 1 thread 0x7182abc8a7c0 affinity 0
+level 1 thread 0x7182ab9ff6c0 affinity 2
+level 1 thread 0x7182ab1fe6c0 affinity 4
+level 1 thread 0x7182aa9fd6c0 affinity 6
+version=row rows=35 cols=37 K_actual=1 N_requested=4 N_actual=4 repeat=1 time_s=0.000259473 checksum=4375 max_error=0 ok=1

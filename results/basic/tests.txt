@@ -1,0 +1,53 @@
+python3 tests/test_serial.py
+PASS 3x3 K=0 max_error=0
+PASS 3x3 K=1 max_error=0
+PASS 3x3 K=2 max_error=0
+PASS 3x3 K=7 max_error=0
+PASS 3x3 K=100 max_error=0
+PASS 5x5 K=1 max_error=0
+PASS 5x5 K=2 max_error=0
+PASS 5x7 K=1 max_error=0
+PASS 5x7 K=2 max_error=0
+PASS 5x7 K=7 max_error=0
+PASS 35x37 K=1 max_error=0
+PASS 35x37 K=2 max_error=0
+PASS 35x37 K=7 max_error=0
+All 13 grid tests and 2 invalid-input tests passed.
+python3 tests/test_parallel.py
+PASS row 3x3 K=1 N=1 max_error=0
+PASS row 3x3 K=1 N=2 max_error=0
+PASS row 3x3 K=1 N=4 max_error=0
+PASS row 3x3 K=2 N=1 max_error=0
+PASS row 3x3 K=2 N=2 max_error=0
+PASS row 3x3 K=2 N=4 max_error=0
+PASS row 3x3 K=7 N=1 max_error=0
+PASS row 3x3 K=7 N=2 max_error=0
+PASS row 3x3 K=7 N=4 max_error=0
+PASS row 5x5 K=1 N=1 max_error=0
+PASS row 5x5 K=1 N=2 max_error=0
+PASS row 5x5 K=1 N=4 max_error=0
+PASS row 5x5 K=2 N=1 max_error=0
+PASS row 5x5 K=2 N=2 max_error=0
+PASS row 5x5 K=2 N=4 max_error=0
+PASS row 5x5 K=7 N=1 max_error=0
+PASS row 5x5 K=7 N=2 max_error=0
+PASS row 5x5 K=7 N=4 max_error=0
+PASS row 5x7 K=1 N=1 max_error=0
+PASS row 5x7 K=1 N=2 max_error=0
+PASS row 5x7 K=1 N=4 max_error=0
+PASS row 5x7 K=2 N=1 max_error=0
+PASS row 5x7 K=2 N=2 max_error=0
+PASS row 5x7 K=2 N=4 max_error=0
+PASS row 5x7 K=7 N=1 max_error=0
+PASS row 5x7 K=7 N=2 max_error=0
+PASS row 5x7 K=7 N=4 max_error=0
+PASS row 35x37 K=1 N=1 max_error=0
+PASS row 35x37 K=1 N=2 max_error=0
+PASS row 35x37 K=1 N=4 max_error=0
+PASS row 35x37 K=2 N=1 max_error=0
+PASS row 35x37 K=2 N=2 max_error=0
+PASS row 35x37 K=2 N=4 max_error=0
+PASS row 35x37 K=7 N=1 max_error=0
+PASS row 35x37 K=7 N=2 max_error=0
+PASS row 35x37 K=7 N=4 max_error=0
+All 36 parallel grid tests passed.
