@@ -11,6 +11,16 @@ heat: heat.c Makefile
 
 test: heat
 	$(PYTHON) tests/test_serial.py
+	$(PYTHON) tests/test_parallel.py
 
 clean:
 	rm -f heat
+
+OUT ?= results/basic
+
+.PHONY: sweep plots
+sweep: heat
+	$(PYTHON) scripts/benchmark.py --out $(OUT)
+
+plots:
+	$(PYTHON) scripts/plot_scaling.py $(OUT)
