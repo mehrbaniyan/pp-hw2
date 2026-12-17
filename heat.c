@@ -199,6 +199,120 @@ static double *solve_tiled(double *old, double *next, size_t R, size_t C,
     return old;
 }
 
+static double *solve_serial_convergence(double *old, double *next, size_t R,
+                                        size_t C, size_t K, double tol,
+                                        size_t *steps, double *final_residual,
+                                        double *history) {
+    for (size_t t = 0; t < K; ++t) {
+        double residual = 0.0;
+        for (size_t i = 1; i < R-1; ++i) {
+            for (size_t j = 1; j < C-1; ++j) {
+                size_t p = i*C+j;
+                next[p] = update_cell(old, p, C);
+                double change = fabs(next[p] - old[p]);
+                if (change > residual) residual = change;
+            }
+        }
+        double *tmp = old;
+        old = next;
+        next = tmp;
+        *steps = t+1;
+        *final_residual = residual;
+        if (history) history[t] = residual;
+        if (residual <= tol) break;
+    }
+    return old;
+}
+
+static double *solve_critical(double *old, double *next, size_t R, size_t C,
+                              size_t K, double tol, int threads, int *actual,
+                              int *team_ok, size_t *steps, double *final_residual,
+                              double *history) {
+    double residual = 0.0;
+    int stop = 0;
+    #pragma omp parallel num_threads(threads) default(none) shared(old, next, R, C, K, tol, threads, actual, team_ok, steps, final_residual, history, residual, stop)
+    {
+        for (size_t t = 0; t < K; ++t) {
+            #pragma omp single
+            {
+                *actual = omp_get_num_threads();
+                if (*actual != threads) *team_ok = 0;
+                residual = 0.0;
+            }
+            double local_max = 0.0;
+            #pragma omp for schedule(static) nowait
+            for (size_t i = 1; i < R-1; ++i) {
+                for (size_t j = 1; j < C-1; ++j) {
+                    size_t p = i*C+j;
+                    next[p] = update_cell(old, p, C);
+                    double change = fabs(next[p] - old[p]);
+                    if (change > local_max) local_max = change;
+                }
+            }
+            #pragma omp critical
+            {
+                if (local_max > residual) residual = local_max;
+            }
+            /* All threads must finish their writes and merges. */
+            #pragma omp barrier
+            #pragma omp single
+            {
+                double *tmp = old;
+                old = next;
+                next = tmp;
+                *steps = t+1;
+                *final_residual = residual;
+                if (history) history[t] = residual;
+                stop = (residual <= tol);
+            }
+            /* The single barrier publishes both the swap and the decision. */
+            if (stop) break;
+        }
+    }
+    return old;
+}
+
+static double *solve_reduction(double *old, double *next, size_t R, size_t C,
+                               size_t K, double tol, int threads, int *actual,
+                               int *team_ok, size_t *steps, double *final_residual,
+                               double *history) {
+    double residual = 0.0;
+    int stop = 0;
+    #pragma omp parallel num_threads(threads) default(none) shared(old, next, R, C, K, tol, threads, actual, team_ok, steps, final_residual, history, residual, stop)
+    {
+        for (size_t t = 0; t < K; ++t) {
+            #pragma omp single
+            {
+                *actual = omp_get_num_threads();
+                if (*actual != threads) *team_ok = 0;
+                residual = 0.0;
+            }
+            #pragma omp for schedule(static) reduction(max:residual)
+            for (size_t i = 1; i < R-1; ++i) {
+                for (size_t j = 1; j < C-1; ++j) {
+                    size_t p = i*C+j;
+                    next[p] = update_cell(old, p, C);
+                    double change = fabs(next[p] - old[p]);
+                    if (change > residual) residual = change;
+                }
+            }
+            /* The for barrier completes the writes and the reduction. */
+            #pragma omp single
+            {
+                double *tmp = old;
+                old = next;
+                next = tmp;
+                *steps = t+1;
+                *final_residual = residual;
+                if (history) history[t] = residual;
+                stop = (residual <= tol);
+            }
+            if (stop) break;
+        }
+    }
+    return old;
+}
+
 static double compare_grids(const double *a, const double *b, size_t count) {
     double error = 0.0;
     for (size_t p = 0; p < count; ++p) {
@@ -240,6 +354,25 @@ static int write_grid(const char *path, const double *a, size_t R, size_t C) {
     return ok;
 }
 
+static int write_history(const char *path, const double *history, size_t steps) {
+    FILE *f = fopen(path, "w");
+    if (!f) { perror(path); return 0; }
+    int ok = (fprintf(f, "step,residual\n") >= 0);
+    for (size_t t = 0; t < steps && ok; ++t)
+        if (fprintf(f, "%zu,%.17g\n", t+1, history[t]) < 0) ok = 0;
+    if (fclose(f) != 0) ok = 0;
+    return ok;
+}
+
+static int parse_tol(const char *s, double *out) {
+    char *end;
+    errno = 0;
+    double v = strtod(s, &end);
+    if (errno || end == s || *end || !isfinite(v) || v <= 0.0) return 0;
+    *out = v;
+    return 1;
+}
+
 static int parse_size(const char *s, size_t *out) {
     if (!s || !*s) return 0;
     for (const char *p = s; *p; ++p) if (*p < '0' || *p > '9') return 0;
@@ -263,14 +396,17 @@ static int parse_schedule(const char *s, omp_sched_t *kind, int *chunk,
 }
 
 static void usage(FILE *f) {
-    fputs("Usage: heat --rows R --cols C --steps K [--version serial|row|column|tiled|persistent|persistent_explicit]\n"
+    fputs("Usage: heat --rows R --cols C [--steps K] [--version serial|row|column|tiled|persistent|persistent_explicit|critical|reduction]\n"
           "       [--threads N] [--tile 16|32|64] [--repeat M] [--dump FILE] [--profile]\n"
-          "       [--schedule static|static,1|dynamic,1|dynamic,16|guided,1]\n", f);
+          "       [--schedule static|static,1|dynamic,1|dynamic,16|guided,1]\n"
+          "       [--tol T --history FILE] (convergence; default step cap 2000)\n", f);
 }
 
 int main(int argc, char **argv) {
     size_t R = 0, C = 0, K = 0, threads = 1, repeat = 1, tile = 0;
-    const char *dump = NULL, *version = "serial";
+    const char *dump = NULL, *version = "serial", *history_path = NULL;
+    double tol = 0.0;
+    int convergence = 0;
     int have_k = 0, profile = 0;
     const char *schedule = NULL, *schedule_name = "static";
     omp_sched_t schedule_kind = omp_sched_static;
@@ -288,13 +424,22 @@ int main(int argc, char **argv) {
         else if (!strcmp(key, "--tile")) { if (!parse_size(val, &tile) || !tile) goto invalid; }
         else if (!strcmp(key, "--version")) version = val;
         else if (!strcmp(key, "--dump")) dump = val;
+        else if (!strcmp(key, "--tol")) { if (!parse_tol(val, &tol)) goto invalid; convergence = 1; }
+        else if (!strcmp(key, "--history")) history_path = val;
         else if (!strcmp(key, "--schedule")) schedule = val;
         else goto invalid;
     }
     int serial = !strcmp(version, "serial");
     int tiled = !strcmp(version, "tiled");
+    int critical = !strcmp(version, "critical");
+    int reduction = !strcmp(version, "reduction");
+    if (convergence) {
+        if (!have_k) { K = 2000; have_k = 1; }
+        if ((!serial && !critical && !reduction) || K == 0 || K > 2000 || profile) goto invalid;
+    } else if (critical || reduction || history_path) goto invalid;
+    if (history_path && (repeat != 1 || (dump && !strcmp(dump, history_path)))) goto invalid;
     if ((tiled && tile != 16 && tile != 32 && tile != 64) || (!tiled && tile)) goto invalid;
-    if ((!serial && !tiled && strcmp(version, "row") && strcmp(version, "column") && strcmp(version, "persistent") && strcmp(version, "persistent_explicit")) || (serial && threads != 1) ||
+    if ((!serial && !tiled && !critical && !reduction && strcmp(version, "row") && strcmp(version, "column") && strcmp(version, "persistent") && strcmp(version, "persistent_explicit")) || (serial && threads != 1) ||
         !threads || threads > INT_MAX || !repeat || repeat == SIZE_MAX ||
         R < 3 || C < 3 || !have_k || K == SIZE_MAX || R > SIZE_MAX/C ||
         R*C > SIZE_MAX/sizeof(double)) goto invalid;
@@ -304,19 +449,24 @@ int main(int argc, char **argv) {
     size_t bytes = R*C*sizeof(double);
     double *a = malloc(bytes), *b = malloc(bytes);
     double *ra = NULL, *rb = NULL, *reference = NULL;
+    double *history = history_path ? malloc(K*sizeof(*history)) : NULL;
     if (!profile) { ra = malloc(bytes); rb = malloc(bytes); }
-    if (!a || !b || (!profile && (!ra || !rb))) {
+    if (!a || !b || (!profile && (!ra || !rb)) || (history_path && !history)) {
         fputs("Allocation failed\n", stderr);
-        free(a); free(b); free(ra); free(rb); return 1;
+        free(a); free(b); free(ra); free(rb); free(history); return 1;
     }
     if (!serial) omp_set_dynamic(0);
     if (schedule) omp_set_schedule(schedule_kind, chunk);
     int ok = 1, actual = 1;
     double checksum = 0.0, max_error = 0.0, total = 0.0;
     double *current = NULL;
+    size_t steps = K, ref_steps = K;
+    double residual = 0.0, ref_residual = 0.0;
     if (ra) {
         initialize(ra, R, C); initialize(rb, R, C);
-        reference = solve_serial(ra, rb, R, C, K);
+        if (convergence)
+            reference = solve_serial_convergence(ra, rb, R, C, K, tol, &ref_steps, &ref_residual, NULL);
+        else reference = solve_serial(ra, rb, R, C, K);
         double ref_sum;
         if (!check_grid(reference, R, C, &ref_sum)) ok = 0;
     }
@@ -324,7 +474,14 @@ int main(int argc, char **argv) {
         initialize(a, R, C); initialize(b, R, C);
         int team_ok = 1;
         double start = omp_get_wtime();
-        if (serial) current = solve_serial(a, b, R, C, K);
+        if (convergence) {
+            if (serial)
+                current = solve_serial_convergence(a, b, R, C, K, tol, &steps, &residual, history);
+            else if (critical)
+                current = solve_critical(a, b, R, C, K, tol, (int)threads, &actual, &team_ok, &steps, &residual, history);
+            else
+                current = solve_reduction(a, b, R, C, K, tol, (int)threads, &actual, &team_ok, &steps, &residual, history);
+        } else if (serial) current = solve_serial(a, b, R, C, K);
         else if (schedule)
             current = solve_scheduled(a, b, R, C, K, (int)threads, &actual, &team_ok);
         else if (!strcmp(version, "row"))
@@ -342,20 +499,25 @@ int main(int argc, char **argv) {
             double error = compare_grids(current, reference, R*C);
             if (error > max_error) max_error = error;
             if (error > 1e-10) ok = 0;
+            if (convergence && (steps != ref_steps || !isfinite(residual) ||
+                fabs(residual-ref_residual) > 1e-10 ||
+                (residual <= tol) != (ref_residual <= tol))) ok = 0;
         }
     }
     if (dump && !write_grid(dump, current, R, C)) ok = 0;
+    if (history_path && !write_history(history_path, history, steps)) ok = 0;
     printf("version=%s rows=%zu cols=%zu K_actual=%zu N_requested=%zu N_actual=%d "
            "repeat=%zu time_s=%.9f checksum=%.17g max_error=",
-           version, R, C, K, threads, actual, repeat, total/repeat, checksum);
+           version, R, C, steps, threads, actual, repeat, total/repeat, checksum);
     if (reference) printf("%.17g", max_error);
     else printf("NA");
     printf(" ok=%d schedule=%s chunk=", ok, serial ? "NA" : schedule_name);
     if (chunk) printf("%d", chunk);
     else printf("NA");
     if (tiled) printf(" tile=%zu", tile);
+    if (convergence) printf(" final_residual=%.17g converged=%d", residual, residual <= tol);
     putchar('\n');
-    free(a); free(b); free(ra); free(rb);
+    free(a); free(b); free(ra); free(rb); free(history);
     return ok ? 0 : 1;
 invalid:
     usage(stderr);

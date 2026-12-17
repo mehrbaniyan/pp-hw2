@@ -12,6 +12,7 @@ heat: heat.c Makefile
 test: heat
 	$(PYTHON) tests/test_serial.py
 	$(PYTHON) tests/test_parallel.py
+	$(PYTHON) tests/test_convergence.py
 
 clean:
 	rm -f heat
@@ -24,7 +25,11 @@ PERF_LOG ?= perf
 
 .PHONY: sweep plots profile
 sweep: heat
+ifeq ($(EXPERIMENT),convergence)
+	$(PYTHON) scripts/benchmark_convergence.py --out $(OUT)
+else
 	$(PYTHON) scripts/benchmark.py --experiment $(EXPERIMENT) --out $(OUT)
+endif
 
 plots:
 ifeq ($(EXPERIMENT),loop)
@@ -37,9 +42,15 @@ else ifeq ($(EXPERIMENT),persistent)
 	$(PYTHON) scripts/plot_persistent.py $(OUT)
 else ifeq ($(EXPERIMENT),barrier)
 	$(PYTHON) scripts/plot_barrier.py $(OUT)
+else ifeq ($(EXPERIMENT),convergence)
+	$(PYTHON) scripts/plot_convergence.py $(OUT)
 else
 	$(PYTHON) scripts/plot_scaling.py $(OUT)
 endif
 
 profile: heat
 	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG) --experiment $(EXPERIMENT)
+
+.PHONY: residuals
+residuals: heat
+	$(PYTHON) scripts/residual_history.py --out $(OUT)
