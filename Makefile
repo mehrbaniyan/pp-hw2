@@ -33,6 +33,8 @@ else ifeq ($(EXPERIMENT),schedule)
 	$(PYTHON) scripts/plot_schedule.py $(OUT)
 else ifeq ($(EXPERIMENT),tile)
 	$(PYTHON) scripts/plot_tiles.py $(OUT)
+else ifeq ($(EXPERIMENT),persistent)
+	$(PYTHON) scripts/plot_persistent.py $(OUT)
 else
 	$(PYTHON) scripts/plot_scaling.py $(OUT)
 endif

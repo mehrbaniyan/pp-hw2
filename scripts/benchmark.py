@@ -65,17 +65,21 @@ def record(writer, f, row):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--grid', type=int)
-    parser.add_argument('--steps', type=int, default=100)
-    parser.add_argument('--experiment', choices=('basic', 'loop', 'schedule', 'tile'), default='basic')
+    parser.add_argument('--steps', type=int)
+    parser.add_argument('--experiment', choices=('basic', 'loop', 'schedule', 'tile', 'persistent'), default='basic')
     parser.add_argument('--threads', type=int, nargs='+')
     parser.add_argument('--out', type=Path, default=ROOT/'results/basic')
     args = parser.parse_args()
+    if args.steps is None:
+        args.steps = 500 if args.experiment == 'persistent' else 100
     cpus = sorted(os.sched_getaffinity(0))
     if args.threads is None:
         args.threads = ([len(cpus)] if args.experiment in ('schedule', 'tile') else
                         [2, len(cpus)] if args.experiment == 'loop' else
+                        [1, min(2, len(cpus)), len(cpus)] if args.experiment == 'persistent' else
                         [n for n in sorted({1, 2, 4, 8, len(cpus)}) if n <= len(cpus)])
-    grids = [args.grid] if args.grid is not None else ([1024, 2048] if args.experiment == 'tile' else [1024])
+    grids = [args.grid] if args.grid is not None else ([1024, 2048] if args.experiment == 'tile' else
+             [32, 128, 1024] if args.experiment == 'persistent' else [1024])
     if min(grids) < 3 or args.steps < 1 or min(args.threads) < 1:
         parser.error('Invalid workload or thread count')
     if max(args.threads) > len(cpus):
@@ -86,6 +90,8 @@ def main():
         configs = [(v, n, None, None) for n in ns for v in ('row', 'column')]
     elif args.experiment == 'schedule':
         configs = [('row', n, schedule, None) for n in ns for schedule in SCHEDULES]
+    elif args.experiment == 'persistent':
+        configs = [(v, n, None, None) for n in ns for v in ('row', 'persistent')]
     elif args.experiment == 'tile':
         configs = [(v, n, None, b) for n in ns for v, b in [('row', None)] + [('tiled', b) for b in TILES]]
     else:
@@ -112,7 +118,13 @@ def main():
                     raise SystemExit('Warm-up failed; see the saved CSV and terminal output')
                 times.append(float(row['time_s']))
             repeat = max(1, math.ceil(0.15/min(times)))
-            print(f'G={g} common repeat count: {repeat} (estimated from the fastest warm-up)', flush=True)
+            if args.experiment == 'persistent':
+                # Avoid very long runs when fork/join costs vary widely with N.
+                limit = max(1, math.floor(10/max(times)))
+                if repeat > limit:
+                    repeat = limit
+                    print(f'G={g}: repeat count capped by the slowest warm-up', flush=True)
+            print(f'G={g} common repeat count: {repeat} (estimated from warm-ups)', flush=True)
             for run in range(1, 4):
                 for version, n, schedule, tile in configs:
                     row = measure(version, n, g, args.steps, repeat, run, schedule, tile)

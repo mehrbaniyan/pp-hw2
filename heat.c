@@ -57,6 +57,38 @@ static double *solve_row(double *old, double *next, size_t R, size_t C,
     return old;
 }
 
+static double *solve_persistent(double *old, double *next, size_t R, size_t C,
+                                size_t K, int threads, int *actual, int *team_ok) {
+    int team = 0;
+    *actual = 0;
+    *team_ok = 1;
+    if (K == 0) return old;
+    #pragma omp parallel num_threads(threads) default(none) shared(old, next, R, C, K, threads, team, actual, team_ok)
+    {
+        for (size_t t = 0; t < K; ++t) {
+            #pragma omp for schedule(static)
+            for (size_t i = 1; i < R-1; ++i) {
+                if (i == 1) team = omp_get_num_threads();
+                for (size_t j = 1; j < C-1; ++j) {
+                    size_t p = i*C+j;
+                    next[p] = update_cell(old, p, C);
+                }
+            }
+            /* The for barrier completes the grid before the swap. */
+            #pragma omp single
+            {
+                *actual = team;
+                if (team != threads) *team_ok = 0;
+                double *tmp = old;
+                old = next;
+                next = tmp;
+            }
+            /* The single barrier makes the new pointers visible to all. */
+        }
+    }
+    return old;
+}
+
 static double *solve_scheduled(double *old, double *next, size_t R, size_t C,
                          size_t K, int threads, int *actual, int *team_ok) {
     *actual = 0;
@@ -198,7 +230,7 @@ static int parse_schedule(const char *s, omp_sched_t *kind, int *chunk,
 }
 
 static void usage(FILE *f) {
-    fputs("Usage: heat --rows R --cols C --steps K [--version serial|row|column|tiled]\n"
+    fputs("Usage: heat --rows R --cols C --steps K [--version serial|row|column|tiled|persistent]\n"
           "       [--threads N] [--tile 16|32|64] [--repeat M] [--dump FILE] [--profile]\n"
           "       [--schedule static|static,1|dynamic,1|dynamic,16|guided,1]\n", f);
 }
@@ -229,7 +261,7 @@ int main(int argc, char **argv) {
     int serial = !strcmp(version, "serial");
     int tiled = !strcmp(version, "tiled");
     if ((tiled && tile != 16 && tile != 32 && tile != 64) || (!tiled && tile)) goto invalid;
-    if ((!serial && !tiled && strcmp(version, "row") && strcmp(version, "column")) || (serial && threads != 1) ||
+    if ((!serial && !tiled && strcmp(version, "row") && strcmp(version, "column") && strcmp(version, "persistent")) || (serial && threads != 1) ||
         !threads || threads > INT_MAX || !repeat || repeat == SIZE_MAX ||
         R < 3 || C < 3 || !have_k || K == SIZE_MAX || R > SIZE_MAX/C ||
         R*C > SIZE_MAX/sizeof(double)) goto invalid;
@@ -264,6 +296,8 @@ int main(int argc, char **argv) {
             current = solve_scheduled(a, b, R, C, K, (int)threads, &actual, &team_ok);
         else if (!strcmp(version, "row"))
             current = solve_row(a, b, R, C, K, (int)threads, &actual, &team_ok);
+        else if (!strcmp(version, "persistent"))
+            current = solve_persistent(a, b, R, C, K, (int)threads, &actual, &team_ok);
         else if (tiled)
             current = solve_tiled(a, b, R, C, K, (int)threads, tile, &actual, &team_ok);
         else current = solve_column(a, b, R, C, K, (int)threads, &actual, &team_ok);

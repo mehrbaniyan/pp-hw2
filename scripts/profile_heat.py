@@ -16,14 +16,20 @@ def main():
     p.add_argument('--perf', default='perf')
     p.add_argument('--events', default=EVENTS)
     p.add_argument('--log-dir', default='perf')
-    p.add_argument('--experiment', choices=('loop', 'tile'), default='loop')
-    p.add_argument('--grid', type=int, default=2048)
+    p.add_argument('--experiment', choices=('loop', 'tile', 'persistent'), default='loop')
+    p.add_argument('--grid', type=int)
     args = p.parse_args()
+    if args.grid is None:
+        args.grid = 32 if args.experiment == 'persistent' else 2048
     with (args.out/'timings.csv').open() as f:
         timings = list(csv.DictReader(f))
     h = len(os.sched_getaffinity(0))
     selected = [r for r in timings if int(r['N_requested']) == h]
     configs = [('row', 'NA'), ('column', 'NA')]
+    if args.experiment == 'persistent':
+        configs = [('row', 'NA'), ('persistent', 'NA')]
+        selected = [r for r in selected if int(r['rows']) == args.grid and
+                    (r['version'], r['tile']) in configs]
     if args.experiment == 'tile':
         selected = [r for r in selected if int(r['rows']) == args.grid]
         groups = {}
@@ -54,7 +60,7 @@ def main():
     env = dict(os.environ, LC_ALL='C', OMP_DYNAMIC='FALSE')
     fields = ['version', 'N', 'repeat', 'run', 'time_s', 'checksum', 'updates', 'status',
               *events, 'L1_event_label', 'IPC', 'cache_misses_per_update', 'L1_misses_per_update']
-    if args.experiment == 'tile':
+    if args.experiment in ('tile', 'persistent'):
         fields[1:1] = ['rows', 'cols', 'tile']
     failed = False
     with (log/'counters.csv').open('x', newline='') as f:
@@ -68,7 +74,7 @@ def main():
                 if tile != 'NA':
                     cmd += ['--tile', tile]
                 row = dict.fromkeys(fields, 'NA')
-                if args.experiment == 'tile':
+                if args.experiment in ('tile', 'persistent'):
                     row.update(rows=R, cols=C, tile=tile)
                 row.update(version=version, N=h, repeat=repeat, run=run, updates=updates, status='error')
                 stdout = stderr = ''
