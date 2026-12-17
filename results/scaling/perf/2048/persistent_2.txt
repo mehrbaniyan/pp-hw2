@@ -1,0 +1,14 @@
+/usr/lib/linux-tools-6.8.0-151/perf stat -x ; -e task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u -- /mnt/d/PHD/PP/HW2/heat --version persistent --rows 2048 --cols 2048 --steps 100 --threads 8 --repeat 1 --profile
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+
+version=persistent rows=2048 cols=2048 K_actual=100 N_requested=8 N_actual=8 repeat=1 time_s=0.522548260 checksum=1258296.5781987673 max_error=NA ok=1 schedule=static chunk=NA
+
+4203.47;msec;task-clock:u;4203465500;100.00;7.532;CPUs utilized
+0;;context-switches:u;4203465500;100.00;0.000;/sec
+15093989722;;cycles:u;4203465500;100.00;3.591;GHz
+4210800451;;instructions:u;4203465500;100.00;0.28;insn per cycle
+55803310;;cache-misses:u;4203465500;100.00;;
+217889878;;L1-dcache-load-misses;4203465500;100.00;;
