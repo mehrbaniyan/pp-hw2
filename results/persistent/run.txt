@@ -1,0 +1,81 @@
+python3 scripts/benchmark.py --experiment persistent --out results/persistent
+Allowed CPUs: [0, 1, 2, 3, 4, 5, 6, 7]
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+row N=1 run=0 G=32 schedule=static chunk=NA tile=NA repeat=1 time=0.000749702 status=ok
+persistent N=1 run=0 G=32 schedule=static chunk=NA tile=NA repeat=1 time=0.000843402 status=ok
+row N=2 run=0 G=32 schedule=static chunk=NA tile=NA repeat=1 time=0.000876203 status=ok
+persistent N=2 run=0 G=32 schedule=static chunk=NA tile=NA repeat=1 time=0.000824203 status=ok
+row N=8 run=0 G=32 schedule=static chunk=NA tile=NA repeat=1 time=0.001501005 status=ok
+persistent N=8 run=0 G=32 schedule=static chunk=NA tile=NA repeat=1 time=0.001198403 status=ok
+G=32 common repeat count: 201 (estimated from warm-ups)
+row N=1 run=1 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000660501 status=ok
+persistent N=1 run=1 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000775065 status=ok
+row N=2 run=1 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000713717 status=ok
+persistent N=2 run=1 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000693386 status=ok
+row N=8 run=1 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.003388898 status=ok
+persistent N=8 run=1 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000708088 status=ok
+row N=1 run=2 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000688206 status=ok
+persistent N=1 run=2 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000811898 status=ok
+row N=2 run=2 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000784539 status=ok
+persistent N=2 run=2 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000722026 status=ok
+row N=8 run=2 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000969088 status=ok
+persistent N=8 run=2 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000681264 status=ok
+row N=1 run=3 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000656623 status=ok
+persistent N=1 run=3 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000778634 status=ok
+row N=2 run=3 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000687425 status=ok
+persistent N=2 run=3 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000741784 status=ok
+row N=8 run=3 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000990900 status=ok
+persistent N=8 run=3 G=32 schedule=static chunk=NA tile=NA repeat=201 time=0.000699401 status=ok
+row N=1 run=0 G=128 schedule=static chunk=NA tile=NA repeat=1 time=0.007792629 status=ok
+persistent N=1 run=0 G=128 schedule=static chunk=NA tile=NA repeat=1 time=0.007875629 status=ok
+row N=2 run=0 G=128 schedule=static chunk=NA tile=NA repeat=1 time=0.004479516 status=ok
+persistent N=2 run=0 G=128 schedule=static chunk=NA tile=NA repeat=1 time=0.004487316 status=ok
+row N=8 run=0 G=128 schedule=static chunk=NA tile=NA repeat=1 time=0.003285412 status=ok
+persistent N=8 run=0 G=128 schedule=static chunk=NA tile=NA repeat=1 time=0.003219812 status=ok
+G=128 common repeat count: 47 (estimated from warm-ups)
+row N=1 run=1 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.007517855 status=ok
+persistent N=1 run=1 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.007589302 status=ok
+row N=2 run=1 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.004551241 status=ok
+persistent N=2 run=1 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.004603132 status=ok
+row N=8 run=1 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.002777430 status=ok
+persistent N=8 run=1 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.002557982 status=ok
+row N=1 run=2 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.007496785 status=ok
+persistent N=1 run=2 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.010563644 status=ok
+row N=2 run=2 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.004551725 status=ok
+persistent N=2 run=2 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.004257133 status=ok
+row N=8 run=2 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.002843413 status=ok
+persistent N=8 run=2 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.002598702 status=ok
+row N=1 run=3 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.007485256 status=ok
+persistent N=1 run=3 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.007585978 status=ok
+row N=2 run=3 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.004668168 status=ok
+persistent N=2 run=3 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.004270158 status=ok
+row N=8 run=3 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.003987598 status=ok
+persistent N=8 run=3 G=128 schedule=static chunk=NA tile=NA repeat=47 time=0.002519734 status=ok
+row N=1 run=0 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.649694516 status=ok
+persistent N=1 run=0 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.650732878 status=ok
+row N=2 run=0 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.548837744 status=ok
+persistent N=2 run=0 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.542084904 status=ok
+row N=8 run=0 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.565117077 status=ok
+persistent N=8 run=0 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.555424181 status=ok
+G=1024 common repeat count: 1 (estimated from warm-ups)
+row N=1 run=1 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.692701822 status=ok
+persistent N=1 run=1 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.657373808 status=ok
+row N=2 run=1 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.595837939 status=ok
+persistent N=2 run=1 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.590989307 status=ok
+row N=8 run=1 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.551080559 status=ok
+persistent N=8 run=1 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.557811832 status=ok
+row N=1 run=2 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.652354451 status=ok
+persistent N=1 run=2 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.639449856 status=ok
+row N=2 run=2 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.549504524 status=ok
+persistent N=2 run=2 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.551881045 status=ok
+row N=8 run=2 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.555950353 status=ok
+persistent N=8 run=2 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.828258736 status=ok
+row N=1 run=3 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.644433611 status=ok
+persistent N=1 run=3 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.634993336 status=ok
+row N=2 run=3 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.563464311 status=ok
+persistent N=2 run=3 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.545937727 status=ok
+row N=8 run=3 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.556503069 status=ok
+persistent N=8 run=3 G=1024 schedule=static chunk=NA tile=NA repeat=1 time=0.554506261 status=ok
