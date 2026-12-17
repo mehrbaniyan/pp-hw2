@@ -13,7 +13,7 @@ FIELDS = ('version,rows,cols,K_requested,K_actual,N_requested,N_actual,'
 def measure(version, n, g, k, repeat, run):
     row = dict.fromkeys(FIELDS, 'NA')
     row.update(version=version, rows=g, cols=g, K_requested=k,
-               N_requested=n, schedule='static' if version == 'row' else 'NA',
+               N_requested=n, schedule='NA' if version == 'serial' else 'static',
                mode='fixed', repeat=repeat, run=run, ok=0, status='error')
     cmd = [str(ROOT/'heat'), '--version', version, '--rows', str(g), '--cols', str(g),
            '--steps', str(k), '--threads', str(n), '--repeat', str(repeat)]
@@ -52,16 +52,24 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--grid', type=int, default=1024)
     parser.add_argument('--steps', type=int, default=100)
-    parser.add_argument('--threads', type=int, nargs='+', default=[1, 2, 4, 8])
+    parser.add_argument('--experiment', choices=('basic', 'loop'), default='basic')
+    parser.add_argument('--threads', type=int, nargs='+')
     parser.add_argument('--out', type=Path, default=ROOT/'results/basic')
     args = parser.parse_args()
+    cpus = sorted(os.sched_getaffinity(0))
+    if args.threads is None:
+        args.threads = ([2, len(cpus)] if args.experiment == 'loop' else
+                        [n for n in sorted({1, 2, 4, 8, len(cpus)}) if n <= len(cpus)])
     if args.grid < 3 or args.steps < 1 or min(args.threads) < 1:
         parser.error('Invalid workload or thread count')
-    cpus = sorted(os.sched_getaffinity(0))
     if max(args.threads) > len(cpus):
         parser.error('Requested threads exceed available CPUs')
     os.environ['OMP_DYNAMIC'] = 'FALSE'
-    configs = [('serial', 1)] + [('row', n) for n in sorted(set(args.threads))]
+    ns = sorted(set(args.threads))
+    if args.experiment == 'loop':
+        configs = [(v, n) for n in ns for v in ('row', 'column')]
+    else:
+        configs = [('serial', 1)] + [('row', n) for n in ns]
     args.out.mkdir(parents=True, exist_ok=True)
     if any((args.out/name).exists() for name in ('warmup.csv', 'timings.csv')):
         parser.error('Output exists; choose another directory to preserve the measurements')

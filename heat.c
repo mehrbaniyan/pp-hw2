@@ -57,6 +57,29 @@ static double *solve_row(double *old, double *next, size_t R, size_t C,
     return old;
 }
 
+static double *solve_column(double *old, double *next, size_t R, size_t C,
+                         size_t K, int threads, int *actual, int *team_ok) {
+    *actual = 0;
+    *team_ok = 1;
+    for (size_t t = 0; t < K; ++t) {
+        int team = 0;
+        #pragma omp parallel for schedule(static) num_threads(threads) default(none) shared(old, next, R, C, team)
+        for (size_t j = 1; j < C-1; ++j) {
+            if (j == 1) team = omp_get_num_threads();
+            for (size_t i = 1; i < R-1; ++i) {
+                size_t p = i*C+j;
+                next[p] = update_cell(old, p, C);
+            }
+        }
+        *actual = team;
+        if (team != threads) *team_ok = 0;
+        double *tmp = old;
+        old = next;
+        next = tmp;
+    }
+    return old;
+}
+
 static double compare_grids(const double *a, const double *b, size_t count) {
     double error = 0.0;
     for (size_t p = 0; p < count; ++p) {
@@ -110,7 +133,7 @@ static int parse_size(const char *s, size_t *out) {
 }
 
 static void usage(FILE *f) {
-    fputs("Usage: heat --rows R --cols C --steps K [--version serial|row]\n"
+    fputs("Usage: heat --rows R --cols C --steps K [--version serial|row|column]\n"
           "       [--threads N] [--repeat M] [--dump FILE] [--profile]\n", f);
 }
 
@@ -133,7 +156,7 @@ int main(int argc, char **argv) {
         else goto invalid;
     }
     int serial = !strcmp(version, "serial");
-    if ((!serial && strcmp(version, "row")) || (serial && threads != 1) ||
+    if ((!serial && strcmp(version, "row") && strcmp(version, "column")) || (serial && threads != 1) ||
         !threads || threads > INT_MAX || !repeat || repeat == SIZE_MAX ||
         R < 3 || C < 3 || !have_k || K == SIZE_MAX || R > SIZE_MAX/C ||
         R*C > SIZE_MAX/sizeof(double)) goto invalid;
@@ -160,7 +183,9 @@ int main(int argc, char **argv) {
         int team_ok = 1;
         double start = omp_get_wtime();
         if (serial) current = solve_serial(a, b, R, C, K);
-        else current = solve_row(a, b, R, C, K, (int)threads, &actual, &team_ok);
+        else if (!strcmp(version, "row"))
+            current = solve_row(a, b, R, C, K, (int)threads, &actual, &team_ok);
+        else current = solve_column(a, b, R, C, K, (int)threads, &actual, &team_ok);
         total += omp_get_wtime() - start;
         if (!check_grid(current, R, C, &checksum) || !team_ok) ok = 0;
         if (reference) {

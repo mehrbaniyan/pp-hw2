@@ -16,11 +16,22 @@ test: heat
 clean:
 	rm -f heat
 
-OUT ?= results/basic
+EXPERIMENT ?= basic
+OUT ?= results/$(EXPERIMENT)
+PERF ?= perf
+EVENTS ?= task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u
+PERF_LOG ?= perf
 
-.PHONY: sweep plots
+.PHONY: sweep plots profile
 sweep: heat
-	$(PYTHON) scripts/benchmark.py --out $(OUT)
+	$(PYTHON) scripts/benchmark.py --experiment $(EXPERIMENT) --out $(OUT)
 
 plots:
+ifeq ($(EXPERIMENT),loop)
+	$(PYTHON) scripts/plot_loop.py $(OUT)
+else
 	$(PYTHON) scripts/plot_scaling.py $(OUT)
+endif
+
+profile: heat
+	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG)
