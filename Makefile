@@ -44,12 +44,19 @@ else ifeq ($(EXPERIMENT),barrier)
 	$(PYTHON) scripts/plot_barrier.py $(OUT)
 else ifeq ($(EXPERIMENT),convergence)
 	$(PYTHON) scripts/plot_convergence.py $(OUT)
+else ifeq ($(EXPERIMENT),scaling)
+	$(PYTHON) scripts/plot_strong_scaling.py $(OUT)
 else
 	$(PYTHON) scripts/plot_scaling.py $(OUT)
 endif
 
 profile: heat
+ifeq ($(EXPERIMENT),scaling)
+	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG)/256 --experiment scaling --grid 256
+	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG)/2048 --experiment scaling --grid 2048
+else
 	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG) --experiment $(EXPERIMENT)
+endif
 
 .PHONY: residuals
 residuals: heat

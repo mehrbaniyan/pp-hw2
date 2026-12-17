@@ -16,7 +16,7 @@ def main():
     p.add_argument('--perf', default='perf')
     p.add_argument('--events', default=EVENTS)
     p.add_argument('--log-dir', default='perf')
-    p.add_argument('--experiment', choices=('loop', 'tile', 'persistent'), default='loop')
+    p.add_argument('--experiment', choices=('loop', 'tile', 'persistent', 'scaling'), default='loop')
     p.add_argument('--grid', type=int)
     args = p.parse_args()
     if args.grid is None:
@@ -28,6 +28,10 @@ def main():
     configs = [('row', 'NA'), ('column', 'NA')]
     if args.experiment == 'persistent':
         configs = [('row', 'NA'), ('persistent', 'NA')]
+        selected = [r for r in selected if int(r['rows']) == args.grid and
+                    (r['version'], r['tile']) in configs]
+    if args.experiment == 'scaling':
+        configs = [('persistent', 'NA')]
         selected = [r for r in selected if int(r['rows']) == args.grid and
                     (r['version'], r['tile']) in configs]
     if args.experiment == 'tile':
@@ -43,7 +47,7 @@ def main():
         configs = [('row', 'NA'), best]
         print(f'G={args.grid}: fastest tile = {best[1]} (median {groups[best]:.9f} s)', flush=True)
         selected = [r for r in selected if (r['version'], r['tile']) in configs]
-    if len(selected) != 6 or any(r['ok'] != '1' or r['status'] != 'ok' or
+    if len(selected) != 3*len(configs) or any(r['ok'] != '1' or r['status'] != 'ok' or
             int(r['N_actual']) != h for r in selected):
         p.error('Need three successful timing runs for each selected configuration at H')
     for version, tile in configs:
@@ -53,14 +57,19 @@ def main():
     if len(workloads) != 1:
         p.error('Different workloads or checksums')
     R, C, K, repeat, checksum = workloads.pop()
+    if args.experiment == 'scaling' and (
+            int(R) != args.grid or int(C) != args.grid or int(K) != 100 or
+            any(r['mode'] != 'fixed' or r['schedule'] != 'static' or r['chunk'] != 'NA'
+                for r in selected)):
+        p.error('Scaling profiles require a square grid, K=100 and static block scheduling')
     updates = (int(R)-2)*(int(C)-2)*int(K)*int(repeat)
     events = args.events.split(',')
     log = args.out/args.log_dir
-    log.mkdir(exist_ok=False)
+    log.mkdir(parents=True, exist_ok=False)
     env = dict(os.environ, LC_ALL='C', OMP_DYNAMIC='FALSE')
     fields = ['version', 'N', 'repeat', 'run', 'time_s', 'checksum', 'updates', 'status',
               *events, 'L1_event_label', 'IPC', 'cache_misses_per_update', 'L1_misses_per_update']
-    if args.experiment in ('tile', 'persistent'):
+    if args.experiment in ('tile', 'persistent', 'scaling'):
         fields[1:1] = ['rows', 'cols', 'tile']
     failed = False
     with (log/'counters.csv').open('x', newline='') as f:
@@ -74,7 +83,7 @@ def main():
                 if tile != 'NA':
                     cmd += ['--tile', tile]
                 row = dict.fromkeys(fields, 'NA')
-                if args.experiment in ('tile', 'persistent'):
+                if args.experiment in ('tile', 'persistent', 'scaling'):
                     row.update(rows=R, cols=C, tile=tile)
                 row.update(version=version, N=h, repeat=repeat, run=run, updates=updates, status='error')
                 stdout = stderr = ''
