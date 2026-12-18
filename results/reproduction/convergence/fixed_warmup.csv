@@ -1,0 +1,3 @@
+version,rows,cols,K_requested,K_actual,N_requested,N_actual,schedule,chunk,tile,mode,tol,repeat,run,time_s,checksum,max_error,ok,status
+serial,256,256,243,243,1,1,NA,NA,NA,fixed,NA,1,0,0.015171457,229538.57677456003,0,1,ok
+persistent,256,256,243,243,8,8,static,NA,NA,fixed,NA,1,0,0.004925425,229538.57677456003,0,1,ok

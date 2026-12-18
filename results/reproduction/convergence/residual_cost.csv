@@ -1,0 +1,3 @@
+G,tol,K_actual,N,repeat,fixed_version,convergence_version,fixed_median_s,fixed_min_s,fixed_max_s,convergence_median_s,convergence_min_s,convergence_max_s,convergence_over_fixed
+256,0.1,243,1,51,serial,serial,0.014852291,0.014146782,0.015165834,0.02196215,0.021176473,0.022731865,1.4787045311730023
+256,0.1,243,8,51,persistent,reduction,0.00418633,0.004145066,0.017157606,0.006595944,0.006482421,0.007020196,1.5755910308074137
