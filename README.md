@@ -1,0 +1,77 @@
+# Parallel Processing HW2: Parallel Heat Diffusion Simulator
+
+Abbas Mehrbaniyan 
+
+**Deliverables:** `HW2_Report.docx`  and `predictions.md` (original predictions committed before the Task 2 sweep)
+
+## Environment
+
+All performance measurements ran on an Intel Core i7-4790 (4 physical cores / 8 SMT threads, `H = 8`, single socket, 8 MiB shared L3) under Ubuntu 24.04 on WSL2 (`6.18.58.1-microsoft-standard-WSL2`).
+
+The bound experiments used `taskset -c 0-7`, `OMP_DYNAMIC=FALSE`, `OMP_PLACES=threads` and `OMP_PROC_BIND=spread`. The initial unbound run is retained separately for comparison. GCC 13.3.0 was used with `-std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -lm`.
+
+## Project Layout
+
+- `heat.c` and `Makefile` — Serial Jacobi reference, OpenMP implementations, functional diagnostics, and targets for building, testing, benchmarking, profiling and plotting.
+- `scripts/` — Benchmark and profiling runners, residual history and section trace collection, and plotting scripts.
+- `tests/` — Serial, parallel, convergence, adaptive and diagnostic correctness tests.
+- `hardware/` — CPU topology, cache sizes, compiler, kernel, affinity and initial perf capability checks.
+- `results/serial/`, `results/basic/` and `results/basic_bound/` — Serial correctness results and heatmaps for K = 1, 20 and 100; initial and bound OpenMP scaling.
+- `results/loop/`, `results/schedule/` and `results/tile/` — Loop ordering, scheduling and spatial tiling comparisons (Task 2).
+- `results/persistent/` and `results/barrier/` — Persistent regions and implicit/explicit barrier comparisons (Task 3).
+- `results/convergence/` — Critical vs. reduction, convergence histories and matched fixed-step measurements (Task 4).
+- `results/scaling/`, `results/break_even/` and `results/adaptive/` — Strong scaling, break-even point and adaptive execution with the frozen threshold of 256 (Task 5).
+- `results/functional/` — Serial, data-parallel and sections diagnostics on identical grid snapshots (Task 6), including section traces and raw perf logs.
+- `results/reproduction/` — Combined rerun of all eleven sweeps (158 warm-ups, 474 measured trials, 39 successful profiles), with the original results retained in their respective directories. Terminal logs are in `results/reproduction_{run,profile,tests}.txt`.
+
+## Implementations
+
+1. **Fixed-step solvers:** `serial`, `row`, `column`, `tiled`, `persistent`, `persistent_explicit` and `adaptive`. All use two row-major buffers and the same four-neighbor Jacobi update with fixed boundaries.
+2. **Convergence:** `serial`, `critical` and `reduction` support a residual tolerance and a cap of 2000 steps. The actual iteration count and final residual are recorded.
+3. **Functional parallelism:** `serial`, `data` and `sections` compute average temperature, maximum temperature and total change between two consecutive snapshots. The diagnostic timing excludes the heat solve.
+
+## Useful Commands
+
+```bash
+sudo apt install build-essential python3 python3-numpy python3-matplotlib linux-tools-generic
+
+# Build and verify
+make
+make test
+./heat --help
+./heat --diagnostic --help
+
+# Small correctness examples
+./heat --version serial --rows 35 --cols 37 --steps 7
+./heat --version persistent --rows 35 --cols 37 --steps 7 --threads 4
+./heat --version reduction --rows 64 --cols 64 --tol 0.1 --threads 8
+./heat --diagnostic --version sections --rows 35 --cols 37 --threads 3
+
+# Regenerate plots from recorded CSVs (no new measurements)
+python3 scripts/plot_heatmaps.py results/serial
+make plots EXPERIMENT=basic OUT=results/basic_bound
+make plots EXPERIMENT=loop
+make plots EXPERIMENT=all OUT=results/reproduction
+
+# Run a fresh combined sweep in a new directory
+export OMP_DYNAMIC=FALSE
+export OMP_PLACES=threads
+export OMP_PROC_BIND=spread
+taskset -c 0-7 make sweep EXPERIMENT=all OUT=results/reproduction_new
+
+# Profile the new sweep (adjust PERF if the Linux tools package changes)
+find /usr/lib/linux-tools* -name perf -type f
+taskset -c 0-7 make profile EXPERIMENT=all OUT=results/reproduction_new \
+    PERF=/usr/lib/linux-tools-6.8.0-155/perf
+make plots EXPERIMENT=all OUT=results/reproduction_new
+```
+
+For individual experiments, use `EXPERIMENT=basic|loop|schedule|tile|persistent|barrier|convergence|scaling|break_even|adaptive|functional` with the corresponding target. Specify a new `OUT` directory when measuring again; an individual sweep can overwrite its previous CSVs. The combined sweep also runs the residual history and section trace targets.
+
+## Notes & Platform Limitations
+
+- Each configuration has one warm-up and three measured trials. Reports use the median and min/max; the time in the CSV is per simulation or diagnostic operation, normalized by the repeat count.
+- The timed intervals exclude initialization and reference correctness checks. Hardware profiles measure whole-process user-mode events; diagnostic profiling uses precomputed snapshots. Cache misses are not a direct measurement of memory bandwidth.
+- The WSL2 guest does not expose the CPU frequency governor. The default `perf` wrapper could not find a matching kernel binary, so I used the working binaries from the Ubuntu Linux tools packages (`6.8.0-151` initially and `6.8.0-155` for the final profiling). Zero recorded `context-switches:u` does not prove that the Windows host was idle.
+- All correctness tests passed in the final run. The separate original loop profile parser limitation and failed functional profiling attempt are retained, together with the recovered counters and successful rerun.
+- Some short workloads accumulated less than 100 ms of measured work per trial. All measured trials are retained, including slow trials; the final report discusses the timing variation and differences between the two sweeps.
