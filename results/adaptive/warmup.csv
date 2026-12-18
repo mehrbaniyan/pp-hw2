@@ -1,0 +1,10 @@
+version,rows,cols,K_requested,K_actual,N_requested,N_actual,schedule,chunk,tile,mode,tol,repeat,run,time_s,checksum,max_error,ok,status,selected,threshold
+serial,48,48,100,100,1,1,NA,NA,NA,fixed,NA,1,0,0.000181336,25692.150111272607,0,1,ok,NA,NA
+persistent,48,48,100,100,8,8,static,NA,NA,fixed,NA,1,0,0.000724484,25692.150111272607,0,1,ok,NA,NA
+adaptive,48,48,100,100,8,1,NA,NA,NA,fixed,NA,1,0,0.000181145,25692.150111272607,0,1,ok,serial,256
+serial,192,192,100,100,1,1,NA,NA,NA,fixed,NA,1,0,0.003515491,114439.66893357375,0,1,ok,NA,NA
+persistent,192,192,100,100,8,8,static,NA,NA,fixed,NA,1,0,0.001520633,114439.66893357375,0,1,ok,NA,NA
+adaptive,192,192,100,100,8,1,NA,NA,NA,fixed,NA,1,0,0.003199277,114439.66893357375,0,1,ok,serial,256
+serial,768,768,100,100,1,1,NA,NA,NA,fixed,NA,1,0,0.071943146,469429.744222334,0,1,ok,NA,NA
+persistent,768,768,100,100,8,8,static,NA,NA,fixed,NA,1,0,0.035923751,469429.744222334,0,1,ok,NA,NA
+adaptive,768,768,100,100,8,8,static,NA,NA,fixed,NA,1,0,0.036706648,469429.744222334,0,1,ok,persistent,256
