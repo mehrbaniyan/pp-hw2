@@ -24,10 +24,20 @@ OUT ?= results/$(EXPERIMENT)
 PERF ?= perf
 EVENTS ?= task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u
 PERF_LOG ?= perf
+SWEEPS = basic loop schedule tile persistent barrier convergence scaling break_even adaptive functional
+PROFILES = loop tile persistent scaling functional
 
 .PHONY: sweep plots profile
 sweep: heat
-ifeq ($(EXPERIMENT),convergence)
+ifeq ($(EXPERIMENT),all)
+	@test ! -e "$(OUT)" || { echo "Choose a new OUT directory for the combined run"; exit 1; }
+	@mkdir -p "$(OUT)"
+	@set -e; for exp in $(SWEEPS); do \
+		$(MAKE) sweep EXPERIMENT=$$exp OUT="$(OUT)/$$exp"; \
+	done
+	$(MAKE) residuals EXPERIMENT=convergence OUT="$(OUT)/convergence"
+	$(MAKE) trace EXPERIMENT=functional OUT="$(OUT)/functional"
+else ifeq ($(EXPERIMENT),convergence)
 	$(PYTHON) scripts/benchmark_convergence.py --out $(OUT)
 else ifeq ($(EXPERIMENT),functional)
 	$(PYTHON) scripts/benchmark_functional.py --out $(OUT)
@@ -36,7 +46,11 @@ else
 endif
 
 plots:
-ifeq ($(EXPERIMENT),loop)
+ifeq ($(EXPERIMENT),all)
+	@set -e; for exp in $(SWEEPS); do \
+		$(MAKE) plots EXPERIMENT=$$exp OUT="$(OUT)/$$exp"; \
+	done
+else ifeq ($(EXPERIMENT),loop)
 	$(PYTHON) scripts/plot_loop.py $(OUT)
 else ifeq ($(EXPERIMENT),schedule)
 	$(PYTHON) scripts/plot_schedule.py $(OUT)
@@ -61,7 +75,11 @@ else
 endif
 
 profile: heat
-ifeq ($(EXPERIMENT),scaling)
+ifeq ($(EXPERIMENT),all)
+	@set -e; for exp in $(PROFILES); do \
+		$(MAKE) profile EXPERIMENT=$$exp OUT="$(OUT)/$$exp"; \
+	done
+else ifeq ($(EXPERIMENT),scaling)
 	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG)/256 --experiment scaling --grid 256
 	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG)/2048 --experiment scaling --grid 2048
 else ifeq ($(EXPERIMENT),functional)
