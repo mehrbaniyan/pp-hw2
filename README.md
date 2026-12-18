@@ -2,7 +2,7 @@
 
 **Student:** Abbas Mehrbaniyan (40433297)  
 **Repository:** https://github.com/mehrbaniyan/pp-hw2  
-**Deliverables:** `HW2_Report_Final.docx` (final report, included in the submission ZIP) and `predictions.md` (original predictions committed before the Task 2 sweep)
+**Deliverables:** `HW2_Report.pdf` (final report, included in the submission ZIP) and `predictions.md` (original predictions committed before the Task 2 sweep)
 
 ## Environment
 

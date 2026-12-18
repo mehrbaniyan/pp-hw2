@@ -8,6 +8,7 @@ __pycache__/
 # Report
 *.docx
 ~$*.docx
+*.pdf
 
 # Archives
 *.zip
