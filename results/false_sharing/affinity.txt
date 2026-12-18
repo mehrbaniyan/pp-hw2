@@ -1,0 +1,5 @@
+level 1 thread 0x7cc96c7047c0 affinity 0
+level 1 thread 0x7cc96c3ff6c0 affinity 2
+level 1 thread 0x7cc96bbfe6c0 affinity 4
+level 1 thread 0x7cc96b3fd6c0 affinity 6
+layout=aligned rows=35 cols=66 K=7 N_requested=4 N_actual=4 repeat=1 pitch=72 block_cols=16 alignment_bytes=0 shared_lines_per_row=0 time_s=0.000351508001 checksum=13147.5341796875 max_error=0 ok=1

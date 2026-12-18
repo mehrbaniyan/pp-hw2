@@ -13,6 +13,7 @@ The bound experiments used `taskset -c 0-7`, `OMP_DYNAMIC=FALSE`, `OMP_PLACES=th
 ## Project Layout
 
 - `heat.c` and `Makefile` — Serial Jacobi reference, OpenMP implementations, functional diagnostics, and targets for building, testing, benchmarking, profiling and plotting.
+- `false_sharing.c` — Controlled column-block Jacobi experiment with aligned and split cache lines.
 - `adaptive-rule.json`, `adaptive_rule.h` — Frozen adaptive rule, its training measurements and the compiled threshold.
 - `scripts/` — Benchmark and profiling runners, residual history and section trace collection, and plotting scripts.
 - `tests/` — Serial, parallel, convergence, adaptive and diagnostic correctness tests.
@@ -22,6 +23,7 @@ The bound experiments used `taskset -c 0-7`, `OMP_DYNAMIC=FALSE`, `OMP_PLACES=th
 - `results/persistent/` and `results/barrier/` — Persistent regions and implicit/explicit barrier comparisons (Task 3).
 - `results/convergence/` — Critical vs. reduction, convergence histories and matched fixed-step measurements (Task 4).
 - `results/scaling/`, `results/break_even/` and `results/adaptive/` — Strong scaling, break-even point and adaptive execution with the frozen threshold of 256 (Task 5).
+- `results/false_sharing/` — Supplemental alignment comparison, with warm-ups, trials, correctness output and plot.
 - `results/functional/` — Serial, data-parallel and sections diagnostics on identical grid snapshots (Task 6), including section traces and raw perf logs.
 - `results/reproduction/` — Combined rerun of all eleven sweeps (158 warm-ups, 474 measured trials, 39 successful profiles), with the original results retained in their respective directories. Terminal logs are in `results/reproduction_{run,profile,tests}.txt`.
 
@@ -67,9 +69,23 @@ taskset -c 0-7 make profile OUT=results/reproduction_new \
 make plots OUT=results/reproduction_new
 ```
 
-By default, `make sweep` runs all eleven benchmark groups, the serial grid examples, the convergence residual histories and the section traces under `results/all/`. `make profile` and `make plots` also default to the combined experiment. Use the same `OUT` path for all three targets. The combined plot target regenerates the heatmaps when the serial examples are present.
+By default, `make sweep` runs all twelve benchmark groups (including the supplemental false-sharing experiment), the serial grid examples, the convergence residual histories and the section traces under `results/all/`. `make profile` and `make plots` also default to the combined experiment. Use the same `OUT` path for all three targets. The combined plot target regenerates the heatmaps when the serial examples are present.
 
-For individual experiments, use `EXPERIMENT=basic|loop|schedule|tile|persistent|barrier|convergence|scaling|break_even|adaptive|functional` with the corresponding target. Specify a new `OUT` directory when measuring again; the benchmark scripts refuse to replace existing timing CSVs. The combined sweep also runs the residual history and section trace targets. Use `PERF_LOG=perf_switches` to reprofile an existing sweep without replacing the original perf logs. Set `GNU_TIME` to the path of GNU time if it differs from `/usr/bin/time`.
+For individual experiments, use `EXPERIMENT=basic|loop|schedule|tile|persistent|barrier|convergence|scaling|break_even|adaptive|functional|false_sharing` with the corresponding target. Specify a new `OUT` directory when measuring again; the benchmark scripts refuse to replace existing timing CSVs. The combined sweep also runs the residual history and section trace targets. Use `PERF_LOG=perf_switches` to reprofile an existing sweep without replacing the original perf logs. Set `GNU_TIME` to the path of GNU time if it differs from `/usr/bin/time`.
+
+## Controlled False-Sharing Experiment
+
+In the supplemental Task 2 experiment I keep the grid, padded row pitch, column-block widths, update expression and persistent team identical. Buffer placement is the only intentional change: the first interior column starts at byte 0 (aligned) or byte 32 (split) of a 64-byte cache line in each row. Block widths are multiples of eight doubles, so aligned has no boundary line shared between writers, whereas split has N-1 such lines per interior row. I compare 514×66 and 514×514 at K=200 and N=1,4,8 (where available), with one warm-up and three trials per configuration. The single-thread runs control for alignment effects without inter-thread sharing. All outputs are checked against the serial Jacobi reference.
+
+```bash
+getconf LEVEL1_DCACHE_LINESIZE
+make test-false-sharing
+OMP_DYNAMIC=FALSE OMP_PLACES=threads OMP_PROC_BIND=spread \
+    taskset -c 0-7 make sweep EXPERIMENT=false_sharing
+make plots EXPERIMENT=false_sharing
+```
+
+The timing excludes initialization and comparison, includes the persistent region and pointer swaps, and uses the same repeat count within each grid. The split/aligned timing ratio is the main comparison. Ordinary alignment/vectorization effects can also matter; the comparison does not count coherence transfers directly or quantify the portion of the slowdown of the original column-major traversal. The experiment requires 64-byte cache lines.
 
 ## Adaptive Rule
 

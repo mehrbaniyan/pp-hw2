@@ -1,0 +1,57 @@
+python3 scripts/benchmark_false_sharing.py --out results/false_sharing
+Allowed CPUs: [0, 1, 2, 3, 4, 5, 6, 7]
+Cache line: 64 bytes
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+514x66 N=1 aligned run=0 repeat=1 time=0.006459650000 shared=0 status=ok
+514x66 N=1 split run=0 repeat=1 time=0.006898161000 shared=0 status=ok
+514x66 N=4 aligned run=0 repeat=1 time=0.003065089000 shared=0 status=ok
+514x66 N=4 split run=0 repeat=1 time=0.003987794000 shared=3 status=ok
+514x66 N=8 aligned run=0 repeat=1 time=0.003422254998 shared=0 status=ok
+514x66 N=8 split run=0 repeat=1 time=0.004011809000 shared=7 status=ok
+514x66 common repeat count: 66
+514x66 N=1 aligned run=1 repeat=66 time=0.006505876258 shared=0 status=ok
+514x66 N=1 split run=1 repeat=66 time=0.006996507167 shared=0 status=ok
+514x66 N=4 aligned run=1 repeat=66 time=0.003927344682 shared=0 status=ok
+514x66 N=4 split run=1 repeat=66 time=0.004076683303 shared=3 status=ok
+514x66 N=8 aligned run=1 repeat=66 time=0.003040268121 shared=0 status=ok
+514x66 N=8 split run=1 repeat=66 time=0.003495255106 shared=7 status=ok
+514x66 N=8 split run=2 repeat=66 time=0.003360181667 shared=7 status=ok
+514x66 N=8 aligned run=2 repeat=66 time=0.002952990258 shared=0 status=ok
+514x66 N=4 split run=2 repeat=66 time=0.003755608364 shared=3 status=ok
+514x66 N=4 aligned run=2 repeat=66 time=0.003583844470 shared=0 status=ok
+514x66 N=1 split run=2 repeat=66 time=0.007009705576 shared=0 status=ok
+514x66 N=1 aligned run=2 repeat=66 time=0.006459371985 shared=0 status=ok
+514x66 N=1 aligned run=3 repeat=66 time=0.007042232500 shared=0 status=ok
+514x66 N=1 split run=3 repeat=66 time=0.006632096136 shared=0 status=ok
+514x66 N=4 aligned run=3 repeat=66 time=0.003558703894 shared=0 status=ok
+514x66 N=4 split run=3 repeat=66 time=0.003489792773 shared=3 status=ok
+514x66 N=8 aligned run=3 repeat=66 time=0.002922259106 shared=0 status=ok
+514x66 N=8 split run=3 repeat=66 time=0.003626746227 shared=7 status=ok
+514x514 N=1 aligned run=0 repeat=1 time=0.061173136000 shared=0 status=ok
+514x514 N=1 split run=0 repeat=1 time=0.059745609000 shared=0 status=ok
+514x514 N=4 aligned run=0 repeat=1 time=0.031213161999 shared=0 status=ok
+514x514 N=4 split run=0 repeat=1 time=0.027063942000 shared=3 status=ok
+514x514 N=8 aligned run=0 repeat=1 time=0.019421988000 shared=0 status=ok
+514x514 N=8 split run=0 repeat=1 time=0.019353110001 shared=7 status=ok
+514x514 common repeat count: 11
+514x514 N=1 aligned run=1 repeat=11 time=0.059831172364 shared=0 status=ok
+514x514 N=1 split run=1 repeat=11 time=0.060633661728 shared=0 status=ok
+514x514 N=4 aligned run=1 repeat=11 time=0.025088830636 shared=0 status=ok
+514x514 N=4 split run=1 repeat=11 time=0.024563319727 shared=3 status=ok
+514x514 N=8 aligned run=1 repeat=11 time=0.021106826273 shared=0 status=ok
+514x514 N=8 split run=1 repeat=11 time=0.019317993364 shared=7 status=ok
+514x514 N=8 split run=2 repeat=11 time=0.019771913818 shared=7 status=ok
+514x514 N=8 aligned run=2 repeat=11 time=0.019982281636 shared=0 status=ok
+514x514 N=4 split run=2 repeat=11 time=0.026639898818 shared=3 status=ok
+514x514 N=4 aligned run=2 repeat=11 time=0.025047721455 shared=0 status=ok
+514x514 N=1 split run=2 repeat=11 time=0.064078338363 shared=0 status=ok
+514x514 N=1 aligned run=2 repeat=11 time=0.063195274636 shared=0 status=ok
+514x514 N=1 aligned run=3 repeat=11 time=0.061170349091 shared=0 status=ok
+514x514 N=1 split run=3 repeat=11 time=0.061481416636 shared=0 status=ok
+514x514 N=4 aligned run=3 repeat=11 time=0.027273224000 shared=0 status=ok
+514x514 N=4 split run=3 repeat=11 time=0.028220095364 shared=3 status=ok
+514x514 N=8 aligned run=3 repeat=11 time=0.079307606182 shared=0 status=ok
+514x514 N=8 split run=3 repeat=11 time=0.019325068091 shared=7 status=ok

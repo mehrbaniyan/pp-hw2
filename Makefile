@@ -4,21 +4,29 @@ LDLIBS = -lm
 PYTHON ?= python3
 
 .PHONY: all test clean
-all: heat
+all: heat false_sharing
 
 heat: heat.c Makefile adaptive_rule.h
 	$(CC) $(CFLAGS) $< -o $@ $(LDLIBS)
 
-test: heat
+false_sharing: false_sharing.c Makefile
+	$(CC) $(CFLAGS) $< -o $@ $(LDLIBS)
+
+.PHONY: test-false-sharing
+test-false-sharing: false_sharing
+	$(PYTHON) tests/test_false_sharing.py
+
+test: heat false_sharing
 	$(PYTHON) tests/test_serial.py
 	$(PYTHON) tests/test_parallel.py
 	$(PYTHON) tests/test_convergence.py
 	$(PYTHON) tests/test_adaptive.py
 	$(PYTHON) tests/test_adaptive_rule.py
 	$(PYTHON) tests/test_functional.py
+	$(PYTHON) tests/test_false_sharing.py
 
 clean:
-	rm -f heat
+	rm -f heat false_sharing
 
 TRAINING ?= results/break_even/timings.csv
 
@@ -32,11 +40,11 @@ PERF ?= perf
 GNU_TIME ?= /usr/bin/time
 EVENTS ?= task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u
 PERF_LOG ?= perf
-SWEEPS = basic loop schedule tile persistent barrier convergence scaling break_even adaptive functional
+SWEEPS = basic loop schedule tile persistent barrier convergence scaling break_even adaptive functional false_sharing
 PROFILES = loop tile persistent scaling functional
 
 .PHONY: sweep plots profile
-sweep: heat
+sweep: heat false_sharing
 ifeq ($(EXPERIMENT),all)
 	@test ! -e "$(OUT)" || { echo "Choose a new OUT directory for the combined run"; exit 1; }
 	@mkdir -p "$(OUT)/serial"
@@ -49,6 +57,8 @@ ifeq ($(EXPERIMENT),all)
 	done
 	$(MAKE) residuals EXPERIMENT=convergence OUT="$(OUT)/convergence"
 	$(MAKE) trace EXPERIMENT=functional OUT="$(OUT)/functional"
+else ifeq ($(EXPERIMENT),false_sharing)
+	$(PYTHON) scripts/benchmark_false_sharing.py --out $(OUT)
 else ifeq ($(EXPERIMENT),convergence)
 	$(PYTHON) scripts/benchmark_convergence.py --out $(OUT)
 else ifeq ($(EXPERIMENT),functional)
@@ -61,8 +71,11 @@ plots:
 ifeq ($(EXPERIMENT),all)
 	@if [ -d "$(OUT)/serial" ]; then $(PYTHON) scripts/plot_heatmaps.py "$(OUT)/serial"; fi
 	@set -e; for exp in $(SWEEPS); do \
+		if [ "$$exp" = false_sharing ] && [ ! -f "$(OUT)/$$exp/timings.csv" ]; then continue; fi; \
 		$(MAKE) plots EXPERIMENT=$$exp OUT="$(OUT)/$$exp"; \
 	done
+else ifeq ($(EXPERIMENT),false_sharing)
+	$(PYTHON) scripts/plot_false_sharing.py $(OUT)
 else ifeq ($(EXPERIMENT),loop)
 	$(PYTHON) scripts/plot_loop.py $(OUT)
 else ifeq ($(EXPERIMENT),schedule)

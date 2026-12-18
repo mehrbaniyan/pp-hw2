@@ -1,0 +1,54 @@
+python3 tests/test_false_sharing.py
+PASS aligned 35x66 K=1 N=1 shared=0 max_error=0
+PASS split 35x66 K=1 N=1 shared=0 max_error=0
+PASS aligned 35x66 K=2 N=1 shared=0 max_error=0
+PASS split 35x66 K=2 N=1 shared=0 max_error=0
+PASS aligned 35x66 K=7 N=1 shared=0 max_error=0
+PASS split 35x66 K=7 N=1 shared=0 max_error=0
+PASS aligned 35x66 K=1 N=2 shared=0 max_error=0
+PASS split 35x66 K=1 N=2 shared=1 max_error=0
+PASS aligned 35x66 K=2 N=2 shared=0 max_error=0
+PASS split 35x66 K=2 N=2 shared=1 max_error=0
+PASS aligned 35x66 K=7 N=2 shared=0 max_error=0
+PASS split 35x66 K=7 N=2 shared=1 max_error=0
+PASS aligned 35x66 K=1 N=4 shared=0 max_error=0
+PASS split 35x66 K=1 N=4 shared=3 max_error=0
+PASS aligned 35x66 K=2 N=4 shared=0 max_error=0
+PASS split 35x66 K=2 N=4 shared=3 max_error=0
+PASS aligned 35x66 K=7 N=4 shared=0 max_error=0
+PASS split 35x66 K=7 N=4 shared=3 max_error=0
+PASS aligned 35x66 K=1 N=8 shared=0 max_error=0
+PASS split 35x66 K=1 N=8 shared=7 max_error=0
+PASS aligned 35x66 K=2 N=8 shared=0 max_error=0
+PASS split 35x66 K=2 N=8 shared=7 max_error=0
+PASS aligned 35x66 K=7 N=8 shared=0 max_error=0
+PASS split 35x66 K=7 N=8 shared=7 max_error=0
+PASS aligned 70x130 K=1 N=1 shared=0 max_error=0
+PASS split 70x130 K=1 N=1 shared=0 max_error=0
+PASS aligned 70x130 K=2 N=1 shared=0 max_error=0
+PASS split 70x130 K=2 N=1 shared=0 max_error=0
+PASS aligned 70x130 K=7 N=1 shared=0 max_error=0
+PASS split 70x130 K=7 N=1 shared=0 max_error=0
+PASS aligned 70x130 K=1 N=2 shared=0 max_error=0
+PASS split 70x130 K=1 N=2 shared=1 max_error=0
+PASS aligned 70x130 K=2 N=2 shared=0 max_error=0
+PASS split 70x130 K=2 N=2 shared=1 max_error=0
+PASS aligned 70x130 K=7 N=2 shared=0 max_error=0
+PASS split 70x130 K=7 N=2 shared=1 max_error=0
+PASS aligned 70x130 K=1 N=4 shared=0 max_error=0
+PASS split 70x130 K=1 N=4 shared=3 max_error=0
+PASS aligned 70x130 K=2 N=4 shared=0 max_error=0
+PASS split 70x130 K=2 N=4 shared=3 max_error=0
+PASS aligned 70x130 K=7 N=4 shared=0 max_error=0
+PASS split 70x130 K=7 N=4 shared=3 max_error=0
+PASS aligned 70x130 K=1 N=8 shared=0 max_error=0
+PASS split 70x130 K=1 N=8 shared=7 max_error=0
+PASS aligned 70x130 K=2 N=8 shared=0 max_error=0
+PASS split 70x130 K=2 N=8 shared=7 max_error=0
+PASS aligned 70x130 K=7 N=8 shared=0 max_error=0
+PASS split 70x130 K=7 N=8 shared=7 max_error=0
+PASS invalid bad 35 66 7 4 1
+PASS invalid aligned 35 65 7 4 1
+PASS invalid split 35 66 7 0 1
+PASS invalid aligned 35 66 0 4 1
+All 48 false-sharing grid tests and 4 invalid-input tests passed.
