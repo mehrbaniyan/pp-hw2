@@ -1,0 +1,17 @@
+python3 scripts/profile_functional.py --out results/functional --perf /usr/lib/linux-tools-6.8.0-155/perf --events task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u --log-dir perf
+G=2048: profile repeat count 134
+serial N=1 run=1: ok
+data N=3 run=1: ok
+sections N=3 run=1: ok
+data N=8 run=1: ok
+sections N=8 run=1: ok
+serial N=1 run=2: ok
+data N=3 run=2: ok
+sections N=3 run=2: ok
+data N=8 run=2: ok
+sections N=8 run=2: ok
+serial N=1 run=3: ok
+data N=3 run=3: ok
+sections N=3 run=3: ok
+data N=8 run=3: ok
+sections N=8 run=3: ok

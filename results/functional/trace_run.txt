@@ -1,0 +1,31 @@
+python3 scripts/trace_sections.py --out results/functional
+G=2048 N=3 run=1
+version=sections rows=2048 cols=2048 N_requested=3 N_actual=3 repeat=1 time_s=0.006530089000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1
+section=average thread=0 elapsed_s=0.004115002000
+section=max thread=1 elapsed_s=0.004115002000
+section=total_change thread=2 elapsed_s=0.006102492000
+G=2048 N=8 run=1
+version=sections rows=2048 cols=2048 N_requested=8 N_actual=8 repeat=1 time_s=0.006317969000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1
+section=average thread=0 elapsed_s=0.004120901000
+section=max thread=2 elapsed_s=0.004120697000
+section=total_change thread=1 elapsed_s=0.005500601000
+G=2048 N=3 run=2
+version=sections rows=2048 cols=2048 N_requested=3 N_actual=3 repeat=1 time_s=0.006593340000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1
+section=average thread=0 elapsed_s=0.004359968000
+section=max thread=1 elapsed_s=0.004713436000
+section=total_change thread=2 elapsed_s=0.006180995000
+G=2048 N=8 run=2
+version=sections rows=2048 cols=2048 N_requested=8 N_actual=8 repeat=1 time_s=0.006261431000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1
+section=average thread=0 elapsed_s=0.004667371000
+section=max thread=5 elapsed_s=0.004667168000
+section=total_change thread=4 elapsed_s=0.005529888000
+G=2048 N=3 run=3
+version=sections rows=2048 cols=2048 N_requested=3 N_actual=3 repeat=1 time_s=0.006700823000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1
+section=average thread=1 elapsed_s=0.004779228000
+section=max thread=0 elapsed_s=0.004981790000
+section=total_change thread=2 elapsed_s=0.006344001000
+G=2048 N=8 run=3
+version=sections rows=2048 cols=2048 N_requested=8 N_actual=8 repeat=1 time_s=0.007748208000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1
+section=average thread=4 elapsed_s=0.004227367000
+section=max thread=5 elapsed_s=0.004227367000
+section=total_change thread=0 elapsed_s=0.006837593000

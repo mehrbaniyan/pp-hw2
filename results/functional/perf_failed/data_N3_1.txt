@@ -1,0 +1,9 @@
+/usr/lib/linux-tools-6.8.0-151/perf stat -x ; -e task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u -- /mnt/d/PHD/PP/HW2/heat --diagnostic --version data --rows 2048 --cols 2048 --threads 3 --repeat 134 --profile --input /tmp/heat_diagnostics_5o_7e4mw/grids.bin
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+
+
+
+[Errno 2] No such file or directory: '/usr/lib/linux-tools-6.8.0-151/perf'

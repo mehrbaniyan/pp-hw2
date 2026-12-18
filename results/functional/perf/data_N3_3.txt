@@ -1,0 +1,14 @@
+/usr/lib/linux-tools-6.8.0-155/perf stat -x ; -e task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u -- /mnt/d/PHD/PP/HW2/heat --diagnostic --version data --rows 2048 --cols 2048 --threads 3 --repeat 134 --profile --input /tmp/heat_diagnostics_cxnd9emu/grids.bin
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+
+version=data rows=2048 cols=2048 N_requested=3 N_actual=3 repeat=134 time_s=0.006650905828 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1
+
+2652.31;msec;task-clock:u;2652313100;100.00;2.840;CPUs utilized
+0;;context-switches:u;2652313100;100.00;0.000;/sec
+9815241559;;cycles:u;2652313100;100.00;3.701;GHz
+9092130705;;instructions:u;2652313100;100.00;0.93;insn per cycle
+77734011;;cache-misses:u;2652313100;100.00;;
+288197638;;L1-dcache-load-misses;2652313100;100.00;;
