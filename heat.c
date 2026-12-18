@@ -89,6 +89,22 @@ static double *solve_persistent(double *old, double *next, size_t R, size_t C,
     return old;
 }
 
+/* Rule fixed using the break-even measurements, before the held-out sweep. */
+#define ADAPTIVE_GRID 256
+
+static double *solve_adaptive(double *old, double *next, size_t R, size_t C,
+                              size_t K, int threads, int *actual, int *team_ok,
+                              const char **selected) {
+    if (threads == 1 || K == 0 || R*C < (size_t)ADAPTIVE_GRID*ADAPTIVE_GRID) {
+        *selected = "serial";
+        *actual = 1;
+        *team_ok = 1;
+        return solve_serial(old, next, R, C, K);
+    }
+    *selected = "persistent";
+    return solve_persistent(old, next, R, C, K, threads, actual, team_ok);
+}
+
 static double *solve_persistent_explicit(double *old, double *next, size_t R, size_t C,
                                 size_t K, int threads, int *actual, int *team_ok) {
     int team = 0;
@@ -396,7 +412,7 @@ static int parse_schedule(const char *s, omp_sched_t *kind, int *chunk,
 }
 
 static void usage(FILE *f) {
-    fputs("Usage: heat --rows R --cols C [--steps K] [--version serial|row|column|tiled|persistent|persistent_explicit|critical|reduction]\n"
+    fputs("Usage: heat --rows R --cols C [--steps K] [--version serial|row|column|tiled|persistent|persistent_explicit|critical|reduction|adaptive]\n"
           "       [--threads N] [--tile 16|32|64] [--repeat M] [--dump FILE] [--profile]\n"
           "       [--schedule static|static,1|dynamic,1|dynamic,16|guided,1]\n"
           "       [--tol T --history FILE] (convergence; default step cap 2000)\n", f);
@@ -433,13 +449,14 @@ int main(int argc, char **argv) {
     int tiled = !strcmp(version, "tiled");
     int critical = !strcmp(version, "critical");
     int reduction = !strcmp(version, "reduction");
+    int adaptive = !strcmp(version, "adaptive");
     if (convergence) {
         if (!have_k) { K = 2000; have_k = 1; }
         if ((!serial && !critical && !reduction) || K == 0 || K > 2000 || profile) goto invalid;
     } else if (critical || reduction || history_path) goto invalid;
     if (history_path && (repeat != 1 || (dump && !strcmp(dump, history_path)))) goto invalid;
     if ((tiled && tile != 16 && tile != 32 && tile != 64) || (!tiled && tile)) goto invalid;
-    if ((!serial && !tiled && !critical && !reduction && strcmp(version, "row") && strcmp(version, "column") && strcmp(version, "persistent") && strcmp(version, "persistent_explicit")) || (serial && threads != 1) ||
+    if ((!serial && !tiled && !critical && !reduction && !adaptive && strcmp(version, "row") && strcmp(version, "column") && strcmp(version, "persistent") && strcmp(version, "persistent_explicit")) || (serial && threads != 1) ||
         !threads || threads > INT_MAX || !repeat || repeat == SIZE_MAX ||
         R < 3 || C < 3 || !have_k || K == SIZE_MAX || R > SIZE_MAX/C ||
         R*C > SIZE_MAX/sizeof(double)) goto invalid;
@@ -460,6 +477,7 @@ int main(int argc, char **argv) {
     int ok = 1, actual = 1;
     double checksum = 0.0, max_error = 0.0, total = 0.0;
     double *current = NULL;
+    const char *selected = NULL;
     size_t steps = K, ref_steps = K;
     double residual = 0.0, ref_residual = 0.0;
     if (ra) {
@@ -482,6 +500,8 @@ int main(int argc, char **argv) {
             else
                 current = solve_reduction(a, b, R, C, K, tol, (int)threads, &actual, &team_ok, &steps, &residual, history);
         } else if (serial) current = solve_serial(a, b, R, C, K);
+        else if (adaptive)
+            current = solve_adaptive(a, b, R, C, K, (int)threads, &actual, &team_ok, &selected);
         else if (schedule)
             current = solve_scheduled(a, b, R, C, K, (int)threads, &actual, &team_ok);
         else if (!strcmp(version, "row"))
@@ -511,10 +531,11 @@ int main(int argc, char **argv) {
            version, R, C, steps, threads, actual, repeat, total/repeat, checksum);
     if (reference) printf("%.17g", max_error);
     else printf("NA");
-    printf(" ok=%d schedule=%s chunk=", ok, serial ? "NA" : schedule_name);
+    printf(" ok=%d schedule=%s chunk=", ok, (serial || (adaptive && !strcmp(selected, "serial"))) ? "NA" : schedule_name);
     if (chunk) printf("%d", chunk);
     else printf("NA");
     if (tiled) printf(" tile=%zu", tile);
+    if (adaptive) printf(" selected=%s threshold=%d", selected, ADAPTIVE_GRID);
     if (convergence) printf(" final_residual=%.17g converged=%d", residual, residual <= tol);
     putchar('\n');
     free(a); free(b); free(ra); free(rb); free(history);

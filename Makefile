@@ -13,6 +13,7 @@ test: heat
 	$(PYTHON) tests/test_serial.py
 	$(PYTHON) tests/test_parallel.py
 	$(PYTHON) tests/test_convergence.py
+	$(PYTHON) tests/test_adaptive.py
 
 clean:
 	rm -f heat
@@ -48,6 +49,8 @@ else ifeq ($(EXPERIMENT),scaling)
 	$(PYTHON) scripts/plot_strong_scaling.py $(OUT)
 else ifeq ($(EXPERIMENT),break_even)
 	$(PYTHON) scripts/plot_break_even.py $(OUT)
+else ifeq ($(EXPERIMENT),adaptive)
+	$(PYTHON) scripts/plot_adaptive.py $(OUT)
 else
 	$(PYTHON) scripts/plot_scaling.py $(OUT)
 endif

@@ -11,6 +11,7 @@ FIELDS = ('version,rows,cols,K_requested,K_actual,N_requested,N_actual,'
 
 
 TILES = (16, 32, 64)
+ADAPTIVE_GRID = 256
 
 SCHEDULES = ("static", "static,1", "dynamic,1", "dynamic,16", "guided,1")
 
@@ -20,6 +21,12 @@ def measure(version, n, g, k, repeat, run, schedule=None, tile=None):
     row.update(version=version, rows=g, cols=g, K_requested=k,
                N_requested=n, schedule='NA' if version == 'serial' else 'static',
                mode='fixed', repeat=repeat, run=run, ok=0, status='error')
+    expected_n = n
+    if version == 'adaptive':
+        selected = 'serial' if g < ADAPTIVE_GRID or n == 1 else 'persistent'
+        expected_n = 1 if selected == 'serial' else n
+        row.update(selected='NA', threshold='NA',
+                   schedule='NA' if selected == 'serial' else 'static')
     cmd = [str(ROOT/'heat'), '--version', version, '--rows', str(g), '--cols', str(g),
            '--steps', str(k), '--threads', str(n), '--repeat', str(repeat)]
     if schedule is not None:
@@ -42,12 +49,18 @@ def measure(version, n, g, k, repeat, run, schedule=None, tile=None):
         for key in ('K_actual', 'N_actual', 'time_s', 'checksum', 'max_error'):
             row[key] = fields[key]
         valid = (p.returncode == 0 and fields['ok'] == '1' and
-                 int(fields['K_actual']) == k and int(fields['N_actual']) == n and
+                 int(fields['K_actual']) == k and int(fields['N_actual']) == expected_n and
                  int(fields['repeat']) == repeat and fields['schedule'] == row['schedule'] and
                  fields['chunk'] == row['chunk'] and fields.get('tile', 'NA') == row['tile'] and float(fields['time_s']) > 0 and
                  math.isfinite(float(fields['time_s'])) and
                  math.isfinite(float(fields['checksum'])) and
                  0 <= float(fields['max_error']) <= 1e-10)
+        if version == 'adaptive':
+            row.update(selected=fields['selected'], threshold=fields['threshold'])
+            valid = (valid and fields['selected'] == selected and
+                     int(fields['threshold']) == ADAPTIVE_GRID and
+                     fields['version'] == version and int(fields['rows']) == g and
+                     int(fields['cols']) == g and int(fields['N_requested']) == n)
         row.update(ok=int(valid), status='ok' if valid else 'failed')
     except (ValueError, KeyError):
         print('Invalid output:', p.stdout, flush=True)
@@ -57,16 +70,17 @@ def measure(version, n, g, k, repeat, run, schedule=None, tile=None):
 def record(writer, f, row):
     writer.writerow(row)
     f.flush()
+    selection = f" selected={row['selected']} actual={row['N_actual']}" if row['version'] == 'adaptive' else ''
     print(f"{row['version']} N={row['N_requested']} run={row['run']} "
           f"G={row['rows']} schedule={row['schedule']} chunk={row['chunk']} tile={row['tile']} "
-          f"repeat={row['repeat']} time={row['time_s']} status={row['status']}", flush=True)
+          f"repeat={row['repeat']} time={row['time_s']} status={row['status']}{selection}", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--grid', type=int)
     parser.add_argument('--steps', type=int)
-    parser.add_argument('--experiment', choices=('basic', 'loop', 'schedule', 'tile', 'persistent', 'barrier', 'scaling', 'break_even'), default='basic')
+    parser.add_argument('--experiment', choices=('basic', 'loop', 'schedule', 'tile', 'persistent', 'barrier', 'scaling', 'break_even', 'adaptive'), default='basic')
     parser.add_argument('--threads', type=int, nargs='+')
     parser.add_argument('--out', type=Path, default=ROOT/'results/basic')
     args = parser.parse_args()
@@ -74,7 +88,7 @@ def main():
         args.steps = 500 if args.experiment in ('persistent', 'barrier') else 100
     cpus = sorted(os.sched_getaffinity(0))
     if args.threads is None:
-        args.threads = ([len(cpus)] if args.experiment in ('schedule', 'tile', 'barrier', 'break_even') else
+        args.threads = ([len(cpus)] if args.experiment in ('schedule', 'tile', 'barrier', 'break_even', 'adaptive') else
                         [2, len(cpus)] if args.experiment == 'loop' else
                         [1, min(2, len(cpus)), len(cpus)] if args.experiment == 'persistent' else
                         [n for n in sorted({1, 2, 4, 8, len(cpus)}) if n <= len(cpus)])
@@ -82,7 +96,8 @@ def main():
              [32, 128, 1024] if args.experiment == 'persistent' else
              [32, 1024] if args.experiment == 'barrier' else
              [256, 512, 1024, 2048] if args.experiment == 'scaling' else
-             [16, 32, 64, 128, 256, 512, 1024] if args.experiment == 'break_even' else [1024])
+             [16, 32, 64, 128, 256, 512, 1024] if args.experiment == 'break_even' else
+             [48, 192, 768] if args.experiment == 'adaptive' else [1024])
     if min(grids) < 3 or args.steps < 1 or min(args.threads) < 1:
         parser.error('Invalid workload or thread count')
     if max(args.threads) > len(cpus):
@@ -102,6 +117,11 @@ def main():
         if ns != [len(cpus)] or args.steps != 100:
             parser.error('Break-even sweep requires N=H and K=100')
         configs = [('serial', 1, None, None), ('persistent', ns[0], None, None)]
+    elif args.experiment == 'adaptive':
+        if ns != [len(cpus)] or args.steps != 100 or grids != [48, 192, 768] or ns[0] < 2:
+            parser.error('Adaptive sweep requires G=48,192,768, N=H (at least 2) and K=100')
+        configs = [('serial', 1, None, None), ('persistent', ns[0], None, None),
+                   ('adaptive', ns[0], None, None)]
     elif args.experiment == 'barrier':
         configs = [(v, n, None, None) for n in ns for v in ('persistent', 'persistent_explicit')]
     elif args.experiment == 'tile':
@@ -117,9 +137,10 @@ def main():
     failed = False
     with (args.out/'warmup.csv').open('x', newline='') as f, \
          (args.out/'timings.csv').open('x', newline='') as measured:
-        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        fields = FIELDS + ['selected', 'threshold'] if args.experiment == 'adaptive' else FIELDS
+        writer = csv.DictWriter(f, fieldnames=fields, restval='NA')
         writer.writeheader()
-        measured_writer = csv.DictWriter(measured, fieldnames=FIELDS)
+        measured_writer = csv.DictWriter(measured, fieldnames=fields, restval='NA')
         measured_writer.writeheader()
         for g in grids:
             times = []
@@ -130,7 +151,7 @@ def main():
                     raise SystemExit('Warm-up failed; see the saved CSV and terminal output')
                 times.append(float(row['time_s']))
             repeat = max(1, math.ceil(0.15/min(times)))
-            if args.experiment in ('persistent', 'barrier', 'scaling', 'break_even'):
+            if args.experiment in ('persistent', 'barrier', 'scaling', 'break_even', 'adaptive'):
                 # Avoid excessive repeat counts when warm-up times vary widely.
                 limit = max(1, math.floor(10/max(times)))
                 if repeat > limit:
