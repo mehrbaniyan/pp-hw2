@@ -22,6 +22,7 @@ clean:
 EXPERIMENT ?= all
 OUT ?= results/$(EXPERIMENT)
 PERF ?= perf
+GNU_TIME ?= /usr/bin/time
 EVENTS ?= task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u
 PERF_LOG ?= perf
 SWEEPS = basic loop schedule tile persistent barrier convergence scaling break_even adaptive functional
@@ -85,12 +86,12 @@ ifeq ($(EXPERIMENT),all)
 		$(MAKE) profile EXPERIMENT=$$exp OUT="$(OUT)/$$exp"; \
 	done
 else ifeq ($(EXPERIMENT),scaling)
-	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG)/256 --experiment scaling --grid 256
-	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG)/2048 --experiment scaling --grid 2048
+	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --time $(GNU_TIME) --events $(EVENTS) --log-dir $(PERF_LOG)/256 --experiment scaling --grid 256
+	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --time $(GNU_TIME) --events $(EVENTS) --log-dir $(PERF_LOG)/2048 --experiment scaling --grid 2048
 else ifeq ($(EXPERIMENT),functional)
-	$(PYTHON) scripts/profile_functional.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG)
+	$(PYTHON) scripts/profile_functional.py --out $(OUT) --perf $(PERF) --time $(GNU_TIME) --events $(EVENTS) --log-dir $(PERF_LOG)
 else
-	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG) --experiment $(EXPERIMENT)
+	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --time $(GNU_TIME) --events $(EVENTS) --log-dir $(PERF_LOG) --experiment $(EXPERIMENT)
 endif
 
 .PHONY: residuals

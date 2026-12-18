@@ -33,7 +33,7 @@ The bound experiments used `taskset -c 0-7`, `OMP_DYNAMIC=FALSE`, `OMP_PLACES=th
 ## Useful Commands
 
 ```bash
-sudo apt install build-essential python3 python3-numpy python3-matplotlib linux-tools-generic
+sudo apt install build-essential python3 python3-numpy python3-matplotlib linux-tools-generic time
 
 # Build and verify
 make
@@ -68,12 +68,12 @@ make plots OUT=results/reproduction_new
 
 By default, `make sweep` runs all eleven benchmark groups, the serial grid examples, the convergence residual histories and the section traces under `results/all/`. `make profile` and `make plots` also default to the combined experiment. Use the same `OUT` path for all three targets. The combined plot target regenerates the heatmaps when the serial examples are present.
 
-For individual experiments, use `EXPERIMENT=basic|loop|schedule|tile|persistent|barrier|convergence|scaling|break_even|adaptive|functional` with the corresponding target. Specify a new `OUT` directory when measuring again; an individual sweep can overwrite its previous CSVs. The combined sweep also runs the residual history and section trace targets.
+For individual experiments, use `EXPERIMENT=basic|loop|schedule|tile|persistent|barrier|convergence|scaling|break_even|adaptive|functional` with the corresponding target. Specify a new `OUT` directory when measuring again; an individual sweep can overwrite its previous CSVs. The combined sweep also runs the residual history and section trace targets. Use `PERF_LOG=perf_switches` to reprofile an existing sweep without replacing the original perf logs. Set `GNU_TIME` to the path of GNU time if it differs from `/usr/bin/time`.
 
 ## Notes & Platform Limitations
 
 - Each configuration has one warm-up and three measured trials. Reports use the median and min/max; the time in the CSV is per simulation or diagnostic operation, normalized by the repeat count.
 - The timed intervals exclude initialization and reference correctness checks. Hardware profiles measure whole-process user-mode events; diagnostic profiling uses precomputed snapshots. Cache misses are not a direct measurement of memory bandwidth.
-- The WSL2 guest does not expose the CPU frequency governor. The default `perf` wrapper could not find a matching kernel binary, so I used the working binaries from the Ubuntu Linux tools packages (`6.8.0-151` initially and `6.8.0-155` for the final profiling). Zero recorded `context-switches:u` does not prove that the Windows host was idle.
+- The WSL2 guest does not expose the CPU frequency governor. The default `perf` wrapper could not find a matching kernel binary, so I used the working binaries from the Ubuntu Linux tools packages (`6.8.0-151` initially and `6.8.0-155` for the final profiling). The unrestricted context-switch probe was also reported as `context-switches:u` and returned zero. To measure process-wide switches, the updated profiler runs GNU `time -v` inside `perf stat` and saves a separate `.time.txt` log for each process. The CSV includes voluntary, involuntary, total and per-repeat context switches. The original user-mode perf field is retained for comparison, not interpreted as the total. Perf counts include the small time-wrapper overhead, and GNU time includes setup and teardown; neither measures host-level Windows scheduling.
 - All correctness tests passed in the final run. The separate original loop profile parser limitation and failed functional profiling attempt are retained, together with the recovered counters and successful rerun.
 - Some short workloads accumulated less than 100 ms of measured work per trial. All measured trials are retained, including slow trials; the final report discusses the timing variation and differences between the two sweeps.

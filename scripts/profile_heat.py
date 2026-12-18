@@ -6,6 +6,8 @@ import subprocess
 import statistics
 from pathlib import Path
 
+from profile_usage import SWITCH_FIELDS, check_time, timed_command, read_switches
+
 ROOT = Path(__file__).resolve().parents[1]
 EVENTS = 'task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u'
 
@@ -14,11 +16,16 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--out', type=Path, required=True)
     p.add_argument('--perf', default='perf')
+    p.add_argument('--time', default='/usr/bin/time')
     p.add_argument('--events', default=EVENTS)
     p.add_argument('--log-dir', default='perf')
     p.add_argument('--experiment', choices=('loop', 'tile', 'persistent', 'scaling'), default='loop')
     p.add_argument('--grid', type=int)
     args = p.parse_args()
+    try:
+        check_time(args.time)
+    except ValueError as e:
+        p.error(str(e))
     if args.grid is None:
         args.grid = 32 if args.experiment == 'persistent' else 2048
     with (args.out/'timings.csv').open() as f:
@@ -68,7 +75,7 @@ def main():
     log.mkdir(parents=True, exist_ok=False)
     env = dict(os.environ, LC_ALL='C', OMP_DYNAMIC='FALSE')
     fields = ['version', 'N', 'repeat', 'run', 'time_s', 'checksum', 'updates', 'status',
-              *events, 'L1_event_label', 'IPC', 'cache_misses_per_update', 'L1_misses_per_update']
+              *events, *SWITCH_FIELDS, 'context_switches_per_simulation', 'L1_event_label', 'IPC', 'cache_misses_per_update', 'L1_misses_per_update']
     if args.experiment in ('tile', 'persistent', 'scaling'):
         fields[1:1] = ['rows', 'cols', 'tile']
     failed = False
@@ -77,11 +84,14 @@ def main():
         writer.writeheader()
         for run in range(1, 4):
             for version, tile in configs:
-                cmd = [args.perf, 'stat', '-x', ';', '-e', args.events, '--',
-                       str(ROOT/'heat'), '--version', version, '--rows', R, '--cols', C,
-                       '--steps', K, '--threads', str(h), '--repeat', repeat, '--profile']
+                stem = f'{version if tile == "NA" else version + "_" + tile}_{run}'
+                usage_log = log/f'{stem}.time.txt'
+                heat_cmd = [str(ROOT/'heat'), '--version', version, '--rows', R, '--cols', C,
+                            '--steps', K, '--threads', str(h), '--repeat', repeat, '--profile']
                 if tile != 'NA':
-                    cmd += ['--tile', tile]
+                    heat_cmd += ['--tile', tile]
+                cmd = [args.perf, 'stat', '-x', ';', '-e', args.events, '--',
+                       *timed_command(args.time, usage_log, heat_cmd)]
                 row = dict.fromkeys(fields, 'NA')
                 if args.experiment in ('tile', 'persistent', 'scaling'):
                     row.update(rows=R, cols=C, tile=tile)
@@ -117,7 +127,10 @@ def main():
                                 out['version'] == version and out.get('tile', 'NA') == tile and
                                 float(out['checksum']) == float(checksum) and
                                 math.isfinite(float(out['time_s'])) and float(out['time_s']) > 0):
-                            row['status'] = 'ok' if all(row[e] != 'NA' for e in events) else 'partial'
+                            row.update(read_switches(usage_log))
+                            if row['context_switches_total'] != 'NA':
+                                row['context_switches_per_simulation'] = row['context_switches_total']/int(repeat)
+                            row['status'] = 'ok' if all(row[e] != 'NA' for e in (*events, *SWITCH_FIELDS)) else 'partial'
                     except (KeyError, ValueError):
                         pass
                 except subprocess.TimeoutExpired as e:
@@ -126,7 +139,7 @@ def main():
                     stderr = (e.stderr or b'').decode(errors='replace') if isinstance(e.stderr, bytes) else (e.stderr or '')
                 except OSError as e:
                     stderr = str(e)
-                (log/f'{version if tile == "NA" else version + "_" + tile}_{run}.txt').write_text(
+                (log/f'{stem}.txt').write_text(
                     ' '.join(cmd)+'\n'+ '\n'.join(f'{k}={env.get(k, "unset")}' for k in
                     ('OMP_DYNAMIC', 'OMP_PLACES', 'OMP_PROC_BIND', 'OMP_WAIT_POLICY')) +
                     '\n\n'+stdout+'\n'+stderr)

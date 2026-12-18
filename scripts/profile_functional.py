@@ -10,6 +10,8 @@ from pathlib import Path
 
 from benchmark_functional import ROOT, STATS, command, close_stats, parse_output
 
+from profile_usage import SWITCH_FIELDS, check_time, timed_command, read_switches
+
 EVENTS = 'task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u'
 
 
@@ -17,9 +19,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--perf', default='perf')
+    parser.add_argument('--time', default='/usr/bin/time')
     parser.add_argument('--events', default=EVENTS)
     parser.add_argument('--log-dir', default='perf')
     args = parser.parse_args()
+    try:
+        check_time(args.time)
+    except ValueError as e:
+        parser.error(str(e))
     with (args.out/'functional.csv').open() as f:
         rows = [r for r in csv.DictReader(f) if r['G'] == '2048']
     h = len(os.sched_getaffinity(0))
@@ -42,7 +49,7 @@ def main():
     log = args.out/args.log_dir
     log.mkdir(parents=True, exist_ok=False)
     fields = ['version','G','N_requested','N_actual','repeat','run','time_s', *STATS,
-              'input_sha256','status',*events,'IPC','cache_misses_per_operation','L1_misses_per_operation']
+              'input_sha256','status',*events,*SWITCH_FIELDS,'context_switches_per_operation','IPC','cache_misses_per_operation','L1_misses_per_operation']
     failed = False
     with tempfile.TemporaryDirectory(prefix='heat_diagnostics_') as tmp:
         path = Path(tmp)/'grids.bin'
@@ -65,8 +72,11 @@ def main():
             writer.writeheader()
             for run in range(1, 4):
                 for v, n in configs:
+                    stem = f'{v}_N{n}_{run}'
+                    usage_log = log/f'{stem}.time.txt'
+                    heat_cmd = [*command(v, 2048, n, repeats), '--profile', '--input', str(path)]
                     cmd = [args.perf, 'stat', '-x', ';', '-e', args.events, '--',
-                           *command(v, 2048, n, repeats), '--profile', '--input', str(path)]
+                           *timed_command(args.time, usage_log, heat_cmd)]
                     row = dict.fromkeys(fields, 'NA')
                     row.update(version=v, G=2048, N_requested=n, repeat=repeats, run=run,
                                input_sha256=sha, status='error')
@@ -90,14 +100,17 @@ def main():
                         out = parse_output(stdout, v, 2048, n, repeats)
                         row.update({k:out[k] for k in ('N_actual','time_s',*STATS)})
                         if p.returncode == 0 and out['ok'] == '1' and close_stats(out, ref):
-                            row['status'] = 'ok' if all(row[e] != 'NA' for e in events) else 'partial'
+                            row.update(read_switches(usage_log))
+                            if row['context_switches_total'] != 'NA':
+                                row['context_switches_per_operation'] = row['context_switches_total']/repeats
+                            row['status'] = 'ok' if all(row[e] != 'NA' for e in (*events, *SWITCH_FIELDS)) else 'partial'
                     except subprocess.TimeoutExpired as e:
                         row['status'] = 'timeout'
                         stdout = (e.stdout or b'').decode(errors='replace') if isinstance(e.stdout, bytes) else (e.stdout or '')
                         stderr = (e.stderr or b'').decode(errors='replace') if isinstance(e.stderr, bytes) else (e.stderr or '')
                     except (KeyError, ValueError, OSError) as e:
                         stderr += '\n'+str(e)
-                    (log/f'{v}_N{n}_{run}.txt').write_text(
+                    (log/f'{stem}.txt').write_text(
                         ' '.join(cmd)+'\n'+ '\n'.join(f'{k}={env.get(k,"unset")}' for k in
                         ('OMP_DYNAMIC','OMP_PLACES','OMP_PROC_BIND','OMP_WAIT_POLICY'))+
                         '\n\n'+stdout+'\n'+stderr)
