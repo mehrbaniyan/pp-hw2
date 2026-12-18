@@ -14,6 +14,7 @@ test: heat
 	$(PYTHON) tests/test_parallel.py
 	$(PYTHON) tests/test_convergence.py
 	$(PYTHON) tests/test_adaptive.py
+	$(PYTHON) tests/test_functional.py
 
 clean:
 	rm -f heat
@@ -28,6 +29,8 @@ PERF_LOG ?= perf
 sweep: heat
 ifeq ($(EXPERIMENT),convergence)
 	$(PYTHON) scripts/benchmark_convergence.py --out $(OUT)
+else ifeq ($(EXPERIMENT),functional)
+	$(PYTHON) scripts/benchmark_functional.py --out $(OUT)
 else
 	$(PYTHON) scripts/benchmark.py --experiment $(EXPERIMENT) --out $(OUT)
 endif
@@ -51,6 +54,8 @@ else ifeq ($(EXPERIMENT),break_even)
 	$(PYTHON) scripts/plot_break_even.py $(OUT)
 else ifeq ($(EXPERIMENT),adaptive)
 	$(PYTHON) scripts/plot_adaptive.py $(OUT)
+else ifeq ($(EXPERIMENT),functional)
+	$(PYTHON) scripts/plot_functional.py $(OUT)
 else
 	$(PYTHON) scripts/plot_scaling.py $(OUT)
 endif
@@ -59,6 +64,8 @@ profile: heat
 ifeq ($(EXPERIMENT),scaling)
 	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG)/256 --experiment scaling --grid 256
 	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG)/2048 --experiment scaling --grid 2048
+else ifeq ($(EXPERIMENT),functional)
+	$(PYTHON) scripts/profile_functional.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG)
 else
 	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --events $(EVENTS) --log-dir $(PERF_LOG) --experiment $(EXPERIMENT)
 endif
@@ -66,3 +73,7 @@ endif
 .PHONY: residuals
 residuals: heat
 	$(PYTHON) scripts/residual_history.py --out $(OUT)
+
+.PHONY: trace
+trace: heat
+	$(PYTHON) scripts/trace_sections.py --out $(OUT)
