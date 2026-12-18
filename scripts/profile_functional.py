@@ -18,6 +18,7 @@ EVENTS = 'task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--fused', action='store_true', help='Profile the separate data/fused comparison')
     parser.add_argument('--perf', default='perf')
     parser.add_argument('--time', default='/usr/bin/time')
     parser.add_argument('--events', default=EVENTS)
@@ -30,8 +31,11 @@ def main():
     with (args.out/'functional.csv').open() as f:
         rows = [r for r in csv.DictReader(f) if r['G'] == '2048']
     h = len(os.sched_getaffinity(0))
-    configs = [('serial', 1)] + [(v, n) for n in sorted({min(3, h), h})
-                                 for v in ('data', 'sections')]
+    if args.fused:
+        configs = [(v, n) for n in sorted({min(3, h), h}) for v in ('data', 'fused')]
+    else:
+        configs = [('serial', 1)] + [(v, n) for n in sorted({min(3, h), h})
+                                     for v in ('data', 'sections')]
     ref = next(r for r in rows if r['version'] == 'serial' and r['run'] == '1')
     medians = []
     for v, n in configs:

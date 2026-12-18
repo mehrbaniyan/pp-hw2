@@ -1,0 +1,14 @@
+/usr/lib/linux-tools-6.8.0-155/perf stat -x ; -e task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u -- /usr/bin/time -v -o results/fused/perf/data_N8_3.time.txt /mnt/d/PHD/PP/HW2/heat --diagnostic --version data --rows 2048 --cols 2048 --threads 8 --repeat 237 --profile --input /tmp/heat_diagnostics_qay012xl/grids.bin
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+
+version=data rows=2048 cols=2048 N_requested=8 N_actual=8 repeat=237 time_s=0.006348905401 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1
+
+11855.17;msec;task-clock:u;11855168500;100.00;7.650;CPUs utilized
+0;;context-switches:u;11855168500;100.00;0.000;/sec
+42972241222;;cycles:u;11855168500;100.00;3.625;GHz
+16215605198;;instructions:u;11855168500;100.00;0.38;insn per cycle
+255126191;;cache-misses:u;11855168500;100.00;;
+506437845;;L1-dcache-load-misses;11855168500;100.00;;

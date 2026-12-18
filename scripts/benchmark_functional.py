@@ -11,9 +11,10 @@ STATS = ('avg', 'max_temp', 'total_change')
 GRIDS = (256, 1024, 2048)
 
 
-def configurations(h):
+def configurations(h, fused=False):
     ns = sorted({n for n in (1, 2, 3, 4, 8, h) if n <= h})
-    return [('serial', 1)] + [(v, n) for n in ns for v in ('data', 'sections')]
+    versions = ('data', 'fused') if fused else ('data', 'sections')
+    return [('serial', 1)] + [(v, n) for n in ns for v in versions]
 
 
 def command(version, g, n, repeat):
@@ -74,11 +75,12 @@ def record(writer, file, row):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--fused', action='store_true', help='Compare data and fused diagnostics separately')
     args = parser.parse_args()
     cpus = sorted(os.sched_getaffinity(0))
     h = len(cpus)
     os.environ['OMP_DYNAMIC'] = 'FALSE'
-    configs = configurations(h)
+    configs = configurations(h, args.fused)
     args.out.mkdir(parents=True, exist_ok=True)
     if any((args.out/name).exists() for name in ('warmup.csv', 'functional.csv')):
         parser.error('Output exists; choose a different OUT directory')
@@ -111,7 +113,8 @@ def main():
                 print(f'G={g}: repeat capped by slowest warm-up', flush=True)
             print(f'G={g} common repeat count: {repeat}', flush=True)
             for run in range(1, 4):
-                for v, n in configs:
+                order = list(reversed(configs)) if args.fused and run == 2 else configs
+                for v, n in order:
                     row = measure(v, g, n, repeat, run, reference)
                     record(trials, f, row)
                     failed |= row['ok'] != 1

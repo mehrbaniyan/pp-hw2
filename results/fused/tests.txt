@@ -1,0 +1,27 @@
+python3 tests/test_fused.py
+PASS fused 3x3 N=1 avg=25 max=25 change=0
+PASS fused 3x3 N=2 avg=25 max=25 change=0
+PASS fused 3x3 N=3 avg=25 max=25 change=0
+PASS fused 3x3 N=4 avg=25 max=25 change=0
+PASS fused 3x3 N=8 avg=25 max=25 change=0
+PASS fused 5x7 N=1 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS fused 5x7 N=2 avg=33.004418260991017 max=64.981024129132493 change=4.7135397807096524e-09
+PASS fused 5x7 N=3 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS fused 5x7 N=4 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS fused 5x7 N=8 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS fused 35x37 N=1 avg=13.344430004180825 max=88.75451181872188 change=69.595523741137058
+PASS fused 35x37 N=2 avg=13.344430004180792 max=88.75451181872188 change=69.595523741137114
+PASS fused 35x37 N=3 avg=13.344430004180779 max=88.75451181872188 change=69.5955237411371
+PASS fused 35x37 N=4 avg=13.34443000418077 max=88.75451181872188 change=69.595523741137143
+PASS fused 35x37 N=8 avg=13.344430004180776 max=88.75451181872188 change=69.595523741137157
+All 15 fused diagnostic statistics tests passed.
+PASS precomputed fused input N=1
+PASS precomputed fused input N=3
+PASS precomputed fused input N=8
+All 3 precomputed fused input tests passed.
+PASS invalid fused --threads 0
+PASS invalid fused --repeat 0
+PASS invalid fused --instrument
+PASS invalid fused --profile
+PASS invalid fused --prepare not_created.bin
+All 5 fused invalid-input tests passed.

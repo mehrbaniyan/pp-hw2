@@ -12,9 +12,12 @@ heat: heat.c Makefile adaptive_rule.h
 false_sharing: false_sharing.c Makefile
 	$(CC) $(CFLAGS) $< -o $@ $(LDLIBS)
 
-.PHONY: test-false-sharing
+.PHONY: test-false-sharing test-fused
 test-false-sharing: false_sharing
 	$(PYTHON) tests/test_false_sharing.py
+
+test-fused: heat
+	$(PYTHON) tests/test_fused.py
 
 test: heat false_sharing
 	$(PYTHON) tests/test_serial.py
@@ -24,6 +27,7 @@ test: heat false_sharing
 	$(PYTHON) tests/test_adaptive_rule.py
 	$(PYTHON) tests/test_functional.py
 	$(PYTHON) tests/test_false_sharing.py
+	$(PYTHON) tests/test_fused.py
 
 clean:
 	rm -f heat false_sharing
@@ -40,8 +44,8 @@ PERF ?= perf
 GNU_TIME ?= /usr/bin/time
 EVENTS ?= task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u
 PERF_LOG ?= perf
-SWEEPS = basic loop schedule tile persistent barrier convergence scaling break_even adaptive functional false_sharing
-PROFILES = loop tile persistent scaling functional
+SWEEPS = basic loop schedule tile persistent barrier convergence scaling break_even adaptive functional false_sharing fused
+PROFILES = loop tile persistent scaling functional fused
 
 .PHONY: sweep plots profile
 sweep: heat false_sharing
@@ -61,6 +65,8 @@ else ifeq ($(EXPERIMENT),false_sharing)
 	$(PYTHON) scripts/benchmark_false_sharing.py --out $(OUT)
 else ifeq ($(EXPERIMENT),convergence)
 	$(PYTHON) scripts/benchmark_convergence.py --out $(OUT)
+else ifeq ($(EXPERIMENT),fused)
+	$(PYTHON) scripts/benchmark_functional.py --fused --out $(OUT)
 else ifeq ($(EXPERIMENT),functional)
 	$(PYTHON) scripts/benchmark_functional.py --out $(OUT)
 else
@@ -72,6 +78,7 @@ ifeq ($(EXPERIMENT),all)
 	@if [ -d "$(OUT)/serial" ]; then $(PYTHON) scripts/plot_heatmaps.py "$(OUT)/serial"; fi
 	@set -e; for exp in $(SWEEPS); do \
 		if [ "$$exp" = false_sharing ] && [ ! -f "$(OUT)/$$exp/timings.csv" ]; then continue; fi; \
+		if [ "$$exp" = fused ] && [ ! -f "$(OUT)/$$exp/functional.csv" ]; then continue; fi; \
 		$(MAKE) plots EXPERIMENT=$$exp OUT="$(OUT)/$$exp"; \
 	done
 else ifeq ($(EXPERIMENT),false_sharing)
@@ -94,6 +101,8 @@ else ifeq ($(EXPERIMENT),break_even)
 	$(PYTHON) scripts/plot_break_even.py $(OUT)
 else ifeq ($(EXPERIMENT),adaptive)
 	$(PYTHON) scripts/plot_adaptive.py $(OUT)
+else ifeq ($(EXPERIMENT),fused)
+	$(PYTHON) scripts/plot_fused.py $(OUT)
 else ifeq ($(EXPERIMENT),functional)
 	$(PYTHON) scripts/plot_functional.py $(OUT)
 else
@@ -103,11 +112,14 @@ endif
 profile: heat
 ifeq ($(EXPERIMENT),all)
 	@set -e; for exp in $(PROFILES); do \
+		if [ "$$exp" = fused ] && [ ! -f "$(OUT)/$$exp/functional.csv" ]; then continue; fi; \
 		$(MAKE) profile EXPERIMENT=$$exp OUT="$(OUT)/$$exp"; \
 	done
 else ifeq ($(EXPERIMENT),scaling)
 	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --time $(GNU_TIME) --events $(EVENTS) --log-dir $(PERF_LOG)/256 --experiment scaling --grid 256
 	$(PYTHON) scripts/profile_heat.py --out $(OUT) --perf $(PERF) --time $(GNU_TIME) --events $(EVENTS) --log-dir $(PERF_LOG)/2048 --experiment scaling --grid 2048
+else ifeq ($(EXPERIMENT),fused)
+	$(PYTHON) scripts/profile_functional.py --fused --out $(OUT) --perf $(PERF) --time $(GNU_TIME) --events $(EVENTS) --log-dir $(PERF_LOG)
 else ifeq ($(EXPERIMENT),functional)
 	$(PYTHON) scripts/profile_functional.py --out $(OUT) --perf $(PERF) --time $(GNU_TIME) --events $(EVENTS) --log-dir $(PERF_LOG)
 else

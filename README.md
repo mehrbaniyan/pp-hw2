@@ -23,6 +23,7 @@ The bound experiments used `taskset -c 0-7`, `OMP_DYNAMIC=FALSE`, `OMP_PLACES=th
 - `results/persistent/` and `results/barrier/` — Persistent regions and implicit/explicit barrier comparisons (Task 3).
 - `results/convergence/` — Critical vs. reduction, convergence histories and matched fixed-step measurements (Task 4).
 - `results/scaling/`, `results/break_even/` and `results/adaptive/` — Strong scaling, break-even point and adaptive execution with the frozen threshold of 256 (Task 5).
+- `results/fused/` — Separate optional one-pass diagnostics comparison, including G=2048 profiles.
 - `results/false_sharing/` — Supplemental alignment comparison, with warm-ups, trials, correctness output and plot.
 - `results/functional/` — Serial, data-parallel and sections diagnostics on identical grid snapshots (Task 6), including section traces and raw perf logs.
 - `results/reproduction/` — Combined rerun of all eleven sweeps (158 warm-ups, 474 measured trials, 39 successful profiles), with the original results retained in their respective directories. Terminal logs are in `results/reproduction_{run,profile,tests}.txt`.
@@ -69,9 +70,24 @@ taskset -c 0-7 make profile OUT=results/reproduction_new \
 make plots OUT=results/reproduction_new
 ```
 
-By default, `make sweep` runs all twelve benchmark groups (including the supplemental false-sharing experiment), the serial grid examples, the convergence residual histories and the section traces under `results/all/`. `make profile` and `make plots` also default to the combined experiment. Use the same `OUT` path for all three targets. The combined plot target regenerates the heatmaps when the serial examples are present.
+By default, `make sweep` runs all thirteen benchmark groups (including false sharing and the fused-diagnostics bonus), the serial grid examples, the convergence residual histories and the section traces under `results/all/`. `make profile` and `make plots` also default to the combined experiment. Use the same `OUT` path for all three targets. The combined plot target regenerates the heatmaps when the serial examples are present.
 
-For individual experiments, use `EXPERIMENT=basic|loop|schedule|tile|persistent|barrier|convergence|scaling|break_even|adaptive|functional|false_sharing` with the corresponding target. Specify a new `OUT` directory when measuring again; the benchmark scripts refuse to replace existing timing CSVs. The combined sweep also runs the residual history and section trace targets. Use `PERF_LOG=perf_switches` to reprofile an existing sweep without replacing the original perf logs. Set `GNU_TIME` to the path of GNU time if it differs from `/usr/bin/time`.
+For individual experiments, use `EXPERIMENT=basic|loop|schedule|tile|persistent|barrier|convergence|scaling|break_even|adaptive|functional|false_sharing|fused` with the corresponding target. Specify a new `OUT` directory when measuring again; the benchmark scripts refuse to replace existing timing CSVs. The combined sweep also runs the residual history and section trace targets. Use `PERF_LOG=perf_switches` to reprofile an existing sweep without replacing the original perf logs. Set `GNU_TIME` to the path of GNU time if it differs from `/usr/bin/time`.
+
+## Fused Diagnostics (Task 6 Bonus)
+
+The optional `fused` version computes the three diagnostic statistics in one statically scheduled `parallel for`, using two sum reductions and a maximum reduction. It uses the same read-only grids after 99 and 100 timesteps and the same numerical tolerance as Task 6. The required serial, data and sections implementations and their original results remain unchanged.
+
+```bash
+make test-fused
+OMP_DYNAMIC=FALSE OMP_PLACES=threads OMP_PROC_BIND=spread \
+    taskset -c 0-7 make sweep EXPERIMENT=fused
+OMP_DYNAMIC=FALSE OMP_PLACES=threads OMP_PROC_BIND=spread \
+    taskset -c 0-7 make profile EXPERIMENT=fused PERF=/usr/lib/linux-tools-6.8.0-155/perf
+make plots EXPERIMENT=fused
+```
+
+The separate sweep in `results/fused/` uses the original Task 6 grid sizes and thread counts, comparing serial, data and fused with a common repeat count at each size. The plots give execution time and direct speedup of fused over three-pass data at equal N; the CSV also retains speedup and efficiency relative to the fresh serial reference. Profiling compares data and fused at G=2048, N=3 and H with identical precomputed snapshots. No MLUPS are reported for diagnostics. Three logical passes read four doubles per interior cell (current three times and previous once); the fused pass needs two doubles. These are source-level reads, not measured DRAM bytes. Fewer parallel-region entry/exit events and reduced array traversal may improve performance; measured timings and counters determine whether they do.
 
 ## Controlled False-Sharing Experiment
 

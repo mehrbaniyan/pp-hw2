@@ -1,0 +1,2 @@
+/mnt/d/PHD/PP/HW2/heat --diagnostic --rows 2048 --cols 2048 --prepare /tmp/heat_diagnostics_qay012xl/grids.bin
+rows=2048 cols=2048 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1

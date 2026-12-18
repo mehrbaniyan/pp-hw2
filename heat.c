@@ -506,6 +506,28 @@ static Statistics stats_data(const double *previous, const double *current,
     return s;
 }
 
+/* Bonus: compute all three diagnostics in one read-only pass. */
+static Statistics stats_fused(const double *previous, const double *current,
+                              size_t R, size_t C, int threads, int *actual, int *team_ok) {
+    double sum = 0.0, max_temp = 0.0, change = 0.0;
+    int team = 0;
+    #pragma omp parallel for schedule(static) num_threads(threads) default(none) shared(previous, current, R, C, team) reduction(+:sum,change) reduction(max:max_temp)
+    for (size_t i = 1; i < R-1; ++i) {
+        if (i == 1) team = omp_get_num_threads();
+        for (size_t j = 1; j < C-1; ++j) {
+            size_t p = i*C+j;
+            double temp = current[p];
+            sum += temp;
+            if (temp > max_temp) max_temp = temp;
+            change += fabs(temp-previous[p]);
+        }
+    }
+    *actual = team;
+    *team_ok = team == threads;
+    Statistics s = {sum / ((R-2)*(C-2)), max_temp, change};
+    return s;
+}
+
 static Statistics stats_sections(const double *previous, const double *current,
                                  size_t R, size_t C, int threads, int *actual, int *team_ok) {
     Statistics s;
@@ -634,7 +656,7 @@ typedef Statistics (*DiagnosticFn)(const double *, const double *, size_t, size_
 static volatile double stats_sink;
 
 static void diagnostic_usage(FILE *f) {
-    fputs("Usage: heat --diagnostic --rows R --cols C --version serial|data|sections\n"
+    fputs("Usage: heat --diagnostic --rows R --cols C --version serial|data|sections|fused\n"
           "       [--threads N] [--repeat M] [--instrument]\n"
           "       [--profile --input FILE]\n"
           "       heat --diagnostic --rows R --cols C --prepare FILE\n", f);
@@ -665,6 +687,7 @@ static int diagnostic_main(int argc, char **argv) {
     if (!strcmp(version, "serial")) execute = stats_serial;
     else if (!strcmp(version, "data")) execute = stats_data;
     else if (!strcmp(version, "sections")) execute = stats_sections;
+    else if (!strcmp(version, "fused")) execute = stats_fused;
     else goto invalid;
     if (R < 3 || C < 3 || R > SIZE_MAX/C || R*C > SIZE_MAX/sizeof(double) ||
         !threads || threads > INT_MAX || !repeat || repeat == SIZE_MAX ||

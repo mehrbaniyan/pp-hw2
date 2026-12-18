@@ -1,0 +1,14 @@
+python3 scripts/profile_functional.py --fused --out results/fused --perf /usr/lib/linux-tools-6.8.0-155/perf --time /usr/bin/time --events task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u --log-dir perf
+G=2048: profile repeat count 237
+data N=3 run=1: ok
+fused N=3 run=1: ok
+data N=8 run=1: ok
+fused N=8 run=1: ok
+data N=3 run=2: ok
+fused N=3 run=2: ok
+data N=8 run=2: ok
+fused N=8 run=2: ok
+data N=3 run=3: ok
+fused N=3 run=3: ok
+data N=8 run=3: ok
+fused N=8 run=3: ok

@@ -10,14 +10,14 @@ import matplotlib.pyplot as plt
 from benchmark_functional import GRIDS, configurations, close_stats, STATS
 
 
-def summarize(rows):
+def summarize(rows, fused=False):
     if not rows or any(r['status'] != 'ok' or r['ok'] != '1' or
                        r['N_requested'] != r['N_actual'] for r in rows):
         raise SystemExit('Incomplete or failed measurements')
     if {int(r['G']) for r in rows} != set(GRIDS):
         raise SystemExit('Incorrect diagnostic sizes')
     h = max(int(r['N_requested']) for r in rows)
-    configs = configurations(h)
+    configs = configurations(h, fused)
     result = []
     for g in GRIDS:
         subset = [r for r in rows if int(r['G']) == g]
