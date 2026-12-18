@@ -1,0 +1,14 @@
+/usr/lib/linux-tools-6.8.0-155/perf stat -x ; -e task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u -- /usr/bin/time -v -o results/reproduction/scaling/perf_switches/256/persistent_1.time.txt /mnt/d/PHD/PP/HW2/heat --version persistent --rows 256 --cols 256 --steps 100 --threads 8 --repeat 72 --profile
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+
+version=persistent rows=256 cols=256 K_actual=100 N_requested=8 N_actual=8 repeat=72 time_s=0.001728572 checksum=153883.01063232258 max_error=NA ok=1 schedule=static chunk=NA
+
+1086.41;msec;task-clock:u;1086411500;100.00;7.388;CPUs utilized
+0;;context-switches:u;1086411500;100.00;0.000;/sec
+3976032832;;cycles:u;1086411500;100.00;3.660;GHz
+4581061171;;instructions:u;1086411500;100.00;1.15;insn per cycle
+19312;;cache-misses:u;1086411500;100.00;;
+123961006;;L1-dcache-load-misses;1086411500;100.00;;

@@ -1,0 +1,14 @@
+/usr/lib/linux-tools-6.8.0-155/perf stat -x ; -e task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u -- /usr/bin/time -v -o results/reproduction/functional/perf_switches/data_N8_3.time.txt /mnt/d/PHD/PP/HW2/heat --diagnostic --version data --rows 2048 --cols 2048 --threads 8 --repeat 150 --profile --input /tmp/heat_diagnostics_k9dc8_g8/grids.bin
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+
+version=data rows=2048 cols=2048 N_requested=8 N_actual=8 repeat=150 time_s=0.006175285153 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1
+
+7299.51;msec;task-clock:u;7299507000;100.00;7.494;CPUs utilized
+0;;context-switches:u;7299507000;100.00;0.000;/sec
+26439809304;;cycles:u;7299507000;100.00;3.622;GHz
+10276080292;;instructions:u;7299507000;100.00;0.39;insn per cycle
+153985177;;cache-misses:u;7299507000;100.00;;
+322580945;;L1-dcache-load-misses;7299507000;100.00;;

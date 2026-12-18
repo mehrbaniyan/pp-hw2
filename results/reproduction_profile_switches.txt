@@ -1,0 +1,57 @@
+make[1]: Entering directory '/mnt/d/PHD/PP/HW2'
+python3 scripts/profile_heat.py --out results/reproduction/loop --perf /usr/lib/linux-tools-6.8.0-155/perf --time /usr/bin/time --events task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u --log-dir perf_switches --experiment loop
+row tile=NA N=8 run=1: ok
+column tile=NA N=8 run=1: ok
+row tile=NA N=8 run=2: ok
+column tile=NA N=8 run=2: ok
+row tile=NA N=8 run=3: ok
+column tile=NA N=8 run=3: ok
+make[1]: Leaving directory '/mnt/d/PHD/PP/HW2'
+make[1]: Entering directory '/mnt/d/PHD/PP/HW2'
+python3 scripts/profile_heat.py --out results/reproduction/tile --perf /usr/lib/linux-tools-6.8.0-155/perf --time /usr/bin/time --events task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u --log-dir perf_switches --experiment tile
+G=2048: fastest tile = 64 (median 0.587643723 s)
+row tile=NA N=8 run=1: ok
+tiled tile=64 N=8 run=1: ok
+row tile=NA N=8 run=2: ok
+tiled tile=64 N=8 run=2: ok
+row tile=NA N=8 run=3: ok
+tiled tile=64 N=8 run=3: ok
+make[1]: Leaving directory '/mnt/d/PHD/PP/HW2'
+make[1]: Entering directory '/mnt/d/PHD/PP/HW2'
+python3 scripts/profile_heat.py --out results/reproduction/persistent --perf /usr/lib/linux-tools-6.8.0-155/perf --time /usr/bin/time --events task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u --log-dir perf_switches --experiment persistent
+row tile=NA N=8 run=1: ok
+persistent tile=NA N=8 run=1: ok
+row tile=NA N=8 run=2: ok
+persistent tile=NA N=8 run=2: ok
+row tile=NA N=8 run=3: ok
+persistent tile=NA N=8 run=3: ok
+make[1]: Leaving directory '/mnt/d/PHD/PP/HW2'
+make[1]: Entering directory '/mnt/d/PHD/PP/HW2'
+python3 scripts/profile_heat.py --out results/reproduction/scaling --perf /usr/lib/linux-tools-6.8.0-155/perf --time /usr/bin/time --events task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u --log-dir perf_switches/256 --experiment scaling --grid 256
+persistent tile=NA N=8 run=1: ok
+persistent tile=NA N=8 run=2: ok
+persistent tile=NA N=8 run=3: ok
+python3 scripts/profile_heat.py --out results/reproduction/scaling --perf /usr/lib/linux-tools-6.8.0-155/perf --time /usr/bin/time --events task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u --log-dir perf_switches/2048 --experiment scaling --grid 2048
+persistent tile=NA N=8 run=1: ok
+persistent tile=NA N=8 run=2: ok
+persistent tile=NA N=8 run=3: ok
+make[1]: Leaving directory '/mnt/d/PHD/PP/HW2'
+make[1]: Entering directory '/mnt/d/PHD/PP/HW2'
+python3 scripts/profile_functional.py --out results/reproduction/functional --perf /usr/lib/linux-tools-6.8.0-155/perf --time /usr/bin/time --events task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u --log-dir perf_switches
+G=2048: profile repeat count 150
+serial N=1 run=1: ok
+data N=3 run=1: ok
+sections N=3 run=1: ok
+data N=8 run=1: ok
+sections N=8 run=1: ok
+serial N=1 run=2: ok
+data N=3 run=2: ok
+sections N=3 run=2: ok
+data N=8 run=2: ok
+sections N=8 run=2: ok
+serial N=1 run=3: ok
+data N=3 run=3: ok
+sections N=3 run=3: ok
+data N=8 run=3: ok
+sections N=8 run=3: ok
+make[1]: Leaving directory '/mnt/d/PHD/PP/HW2'

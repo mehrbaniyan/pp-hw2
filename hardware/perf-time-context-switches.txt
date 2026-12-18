@@ -1,0 +1,17 @@
+version=row rows=1024 cols=1024 K_actual=100 N_requested=8 N_actual=8 repeat=2 time_s=0.129694971 checksum=627203.11101747141 max_error=NA ok=1 schedule=static chunk=NA
+
+ Performance counter stats for '/usr/bin/time -v -o hardware/time-perf-context-switches.txt ./heat --version row --rows 1024 --cols 1024 --steps 100 --threads 8 --repeat 2 --profile':
+
+           2081.44 msec task-clock:u                     #    6.771 CPUs utilized             
+                 0      context-switches:u               #    0.000 /sec                      
+        7124762970      cycles:u                         #    3.423 GHz                       
+        2272727458      instructions:u                   #    0.32  insn per cycle            
+          23731459      cache-misses:u                                                        
+         102361464      L1-dcache-load-misses                                                 
+
+       0.307408845 seconds time elapsed
+
+       2.045030000 seconds user
+       0.036843000 seconds sys
+
+
