@@ -1,8 +1,8 @@
 # Parallel Processing HW2: Parallel Heat Diffusion Simulator
 
-Abbas Mehrbaniyan 
-
-**Deliverables:** `HW2_Report.docx`  and `predictions.md` (original predictions committed before the Task 2 sweep)
+**Student:** Abbas Mehrbaniyan (40433297)  
+**Repository:** https://github.com/mehrbaniyan/pp-hw2  
+**Deliverables:** `HW2_Report_Final.docx` (final report, included in the submission ZIP) and `predictions.md` (original predictions committed before the Task 2 sweep)
 
 ## Environment
 
@@ -53,18 +53,20 @@ make plots EXPERIMENT=basic OUT=results/basic_bound
 make plots EXPERIMENT=loop
 make plots EXPERIMENT=all OUT=results/reproduction
 
-# Run a fresh combined sweep in a new directory
+# Run all experiments (default: results/all; use a fresh OUT for another run)
 export OMP_DYNAMIC=FALSE
 export OMP_PLACES=threads
 export OMP_PROC_BIND=spread
-taskset -c 0-7 make sweep EXPERIMENT=all OUT=results/reproduction_new
+taskset -c 0-7 make sweep OUT=results/reproduction_new
 
 # Profile the new sweep (adjust PERF if the Linux tools package changes)
 find /usr/lib/linux-tools* -name perf -type f
-taskset -c 0-7 make profile EXPERIMENT=all OUT=results/reproduction_new \
+taskset -c 0-7 make profile OUT=results/reproduction_new \
     PERF=/usr/lib/linux-tools-6.8.0-155/perf
-make plots EXPERIMENT=all OUT=results/reproduction_new
+make plots OUT=results/reproduction_new
 ```
+
+By default, `make sweep` runs all eleven benchmark groups, the serial grid examples, the convergence residual histories and the section traces under `results/all/`. `make profile` and `make plots` also default to the combined experiment. Use the same `OUT` path for all three targets. The combined plot target regenerates the heatmaps when the serial examples are present.
 
 For individual experiments, use `EXPERIMENT=basic|loop|schedule|tile|persistent|barrier|convergence|scaling|break_even|adaptive|functional` with the corresponding target. Specify a new `OUT` directory when measuring again; an individual sweep can overwrite its previous CSVs. The combined sweep also runs the residual history and section trace targets.
 

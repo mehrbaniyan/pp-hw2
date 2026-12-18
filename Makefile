@@ -19,7 +19,7 @@ test: heat
 clean:
 	rm -f heat
 
-EXPERIMENT ?= basic
+EXPERIMENT ?= all
 OUT ?= results/$(EXPERIMENT)
 PERF ?= perf
 EVENTS ?= task-clock:u,context-switches:u,cycles:u,instructions:u,cache-misses:u,L1-dcache-load-misses:u
@@ -31,7 +31,11 @@ PROFILES = loop tile persistent scaling functional
 sweep: heat
 ifeq ($(EXPERIMENT),all)
 	@test ! -e "$(OUT)" || { echo "Choose a new OUT directory for the combined run"; exit 1; }
-	@mkdir -p "$(OUT)"
+	@mkdir -p "$(OUT)/serial"
+	@set -e; for k in 1 20 100; do \
+		./heat --version serial --rows 256 --cols 256 --steps $$k \
+		    --dump "$(OUT)/serial/grid_K$$k.csv" > "$(OUT)/serial/grid_K$$k.txt"; \
+	done
 	@set -e; for exp in $(SWEEPS); do \
 		$(MAKE) sweep EXPERIMENT=$$exp OUT="$(OUT)/$$exp"; \
 	done
@@ -47,6 +51,7 @@ endif
 
 plots:
 ifeq ($(EXPERIMENT),all)
+	@if [ -d "$(OUT)/serial" ]; then $(PYTHON) scripts/plot_heatmaps.py "$(OUT)/serial"; fi
 	@set -e; for exp in $(SWEEPS); do \
 		$(MAKE) plots EXPERIMENT=$$exp OUT="$(OUT)/$$exp"; \
 	done
