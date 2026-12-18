@@ -6,7 +6,7 @@ PYTHON ?= python3
 .PHONY: all test clean
 all: heat
 
-heat: heat.c Makefile
+heat: heat.c Makefile adaptive_rule.h
 	$(CC) $(CFLAGS) $< -o $@ $(LDLIBS)
 
 test: heat
@@ -14,10 +14,17 @@ test: heat
 	$(PYTHON) tests/test_parallel.py
 	$(PYTHON) tests/test_convergence.py
 	$(PYTHON) tests/test_adaptive.py
+	$(PYTHON) tests/test_adaptive_rule.py
 	$(PYTHON) tests/test_functional.py
 
 clean:
 	rm -f heat
+
+TRAINING ?= results/break_even/timings.csv
+
+.PHONY: adaptive-rule
+adaptive-rule:
+	$(PYTHON) scripts/adaptive_rule.py "$(TRAINING)"
 
 EXPERIMENT ?= all
 OUT ?= results/$(EXPERIMENT)

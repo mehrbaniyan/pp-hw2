@@ -13,6 +13,7 @@ The bound experiments used `taskset -c 0-7`, `OMP_DYNAMIC=FALSE`, `OMP_PLACES=th
 ## Project Layout
 
 - `heat.c` and `Makefile` — Serial Jacobi reference, OpenMP implementations, functional diagnostics, and targets for building, testing, benchmarking, profiling and plotting.
+- `adaptive-rule.json`, `adaptive_rule.h` — Frozen adaptive rule, its training measurements and the compiled threshold.
 - `scripts/` — Benchmark and profiling runners, residual history and section trace collection, and plotting scripts.
 - `tests/` — Serial, parallel, convergence, adaptive and diagnostic correctness tests.
 - `hardware/` — CPU topology, cache sizes, compiler, kernel, affinity and initial perf capability checks.
@@ -68,7 +69,22 @@ make plots OUT=results/reproduction_new
 
 By default, `make sweep` runs all eleven benchmark groups, the serial grid examples, the convergence residual histories and the section traces under `results/all/`. `make profile` and `make plots` also default to the combined experiment. Use the same `OUT` path for all three targets. The combined plot target regenerates the heatmaps when the serial examples are present.
 
-For individual experiments, use `EXPERIMENT=basic|loop|schedule|tile|persistent|barrier|convergence|scaling|break_even|adaptive|functional` with the corresponding target. Specify a new `OUT` directory when measuring again; an individual sweep can overwrite its previous CSVs. The combined sweep also runs the residual history and section trace targets. Use `PERF_LOG=perf_switches` to reprofile an existing sweep without replacing the original perf logs. Set `GNU_TIME` to the path of GNU time if it differs from `/usr/bin/time`.
+For individual experiments, use `EXPERIMENT=basic|loop|schedule|tile|persistent|barrier|convergence|scaling|break_even|adaptive|functional` with the corresponding target. Specify a new `OUT` directory when measuring again; the benchmark scripts refuse to replace existing timing CSVs. The combined sweep also runs the residual history and section trace targets. Use `PERF_LOG=perf_switches` to reprofile an existing sweep without replacing the original perf logs. Set `GNU_TIME` to the path of GNU time if it differs from `/usr/bin/time`.
+
+## Adaptive Rule
+
+Task 5b uses the seven training sizes 16, 32, 64, 128, 256, 512 and 1024. The rule takes the first size for which the lower speedup bound (minimum serial time / maximum persistent time) is above 1 at that size and every larger training size. If there is no such size, it chooses serial only (threshold 0). The script reproduces the original threshold of 256 from the original break-even trials, not from Task 5c.
+
+```bash
+# Recreate or check the original frozen rule without measuring anything
+make adaptive-rule
+python3 scripts/adaptive_rule.py results/break_even/timings.csv --check
+make
+```
+
+The generated JSON records the training CSV, its LF-normalized SHA-256, K, H, the speedup ranges and threshold. The header supplies the same threshold to the solver. Normal builds and sweeps reuse the frozen rule; new adaptive sweeps copy the JSON into their output directory. Historical plots use the threshold recorded in their own timing CSV.
+
+To recalibrate for a different machine, run Task 5b in a fresh directory, then run `make adaptive-rule TRAINING=results/new_break_even/timings.csv` and rebuild **before** running Task 5c in a new directory. This is a new training experiment, not a revision of the original results. The rule was automated after the original experiments; the original threshold and archived results remain unchanged.
 
 ## Notes & Platform Limitations
 

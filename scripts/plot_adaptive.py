@@ -10,7 +10,6 @@ import matplotlib.pyplot as plt
 
 GRIDS = (48, 192, 768)
 VERSIONS = ('serial', 'persistent', 'adaptive')
-THRESHOLD = 256
 
 
 def summarize(rows):
@@ -27,6 +26,10 @@ def summarize(rows):
     if len(ns) != 1 or min(ns) < 2:
         raise SystemExit('Expected one parallel thread count')
     h = ns.pop()
+    thresholds = {int(r['threshold']) for r in rows if r['version'] == 'adaptive'}
+    if len(thresholds) != 1 or not thresholds <= {0, 16, 32, 64, 128, 256, 512, 1024}:
+        raise SystemExit('Expected one frozen threshold in the timing CSV')
+    threshold = thresholds.pop()
     result = []
     for g in GRIDS:
         subset = [r for r in rows if int(r['rows']) == g]
@@ -36,7 +39,7 @@ def summarize(rows):
         cols, repeat, checksum = workload.pop()
         if int(cols) != g or not math.isfinite(float(checksum)):
             raise SystemExit('Expected square grids and a finite checksum')
-        chosen = 'serial' if g < THRESHOLD else 'persistent'
+        chosen = 'serial' if threshold == 0 or g < threshold else 'persistent'
         found = {}
         for v in VERSIONS:
             runs = [r for r in subset if r['version'] == v]
@@ -48,7 +51,7 @@ def summarize(rows):
             schedule = 'NA' if path == 'serial' else 'static'
             if any(int(r['N_requested']) != n_requested or int(r['N_actual']) != n_actual or
                    r['schedule'] != schedule or
-                   (v == 'adaptive' and (r['selected'] != chosen or int(r['threshold']) != THRESHOLD))
+                   (v == 'adaptive' and (r['selected'] != chosen or int(r['threshold']) != threshold))
                    for r in runs):
                 raise SystemExit(f'Unexpected execution path or team size at G={g}, {v}')
             times = [float(r['time_s']) for r in runs]
@@ -59,7 +62,7 @@ def summarize(rows):
         pm, pl, ph = found['persistent']
         am, al, ah = found['adaptive']
         updates = (g-2)**2*100/1e6
-        row = dict(G=g, K=100, H=h, threshold=THRESHOLD, selected=chosen,
+        row = dict(G=g, K=100, H=h, threshold=threshold, selected=chosen,
                    adaptive_N_actual=1 if chosen == 'serial' else h, repeat=int(repeat))
         for v, (med, lo, hi) in found.items():
             row.update({v+'_median_s': med, v+'_min_s': lo, v+'_max_s': hi,

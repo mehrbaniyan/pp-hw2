@@ -1,5 +1,6 @@
 import argparse
 import csv
+import json
 import math
 import os
 import subprocess
@@ -11,19 +12,18 @@ FIELDS = ('version,rows,cols,K_requested,K_actual,N_requested,N_actual,'
 
 
 TILES = (16, 32, 64)
-ADAPTIVE_GRID = 256
 
 SCHEDULES = ("static", "static,1", "dynamic,1", "dynamic,16", "guided,1")
 
 
-def measure(version, n, g, k, repeat, run, schedule=None, tile=None):
+def measure(version, n, g, k, repeat, run, schedule=None, tile=None, adaptive_grid=None):
     row = dict.fromkeys(FIELDS, 'NA')
     row.update(version=version, rows=g, cols=g, K_requested=k,
                N_requested=n, schedule='NA' if version == 'serial' else 'static',
                mode='fixed', repeat=repeat, run=run, ok=0, status='error')
     expected_n = n
     if version == 'adaptive':
-        selected = 'serial' if g < ADAPTIVE_GRID or n == 1 else 'persistent'
+        selected = 'serial' if adaptive_grid == 0 or g < adaptive_grid or n == 1 else 'persistent'
         expected_n = 1 if selected == 'serial' else n
         row.update(selected='NA', threshold='NA',
                    schedule='NA' if selected == 'serial' else 'static')
@@ -58,7 +58,7 @@ def measure(version, n, g, k, repeat, run, schedule=None, tile=None):
         if version == 'adaptive':
             row.update(selected=fields['selected'], threshold=fields['threshold'])
             valid = (valid and fields['selected'] == selected and
-                     int(fields['threshold']) == ADAPTIVE_GRID and
+                     int(fields['threshold']) == adaptive_grid and
                      fields['version'] == version and int(fields['rows']) == g and
                      int(fields['cols']) == g and int(fields['N_requested']) == n)
         row.update(ok=int(valid), status='ok' if valid else 'failed')
@@ -104,6 +104,7 @@ def main():
         parser.error('Requested threads exceed available CPUs')
     os.environ['OMP_DYNAMIC'] = 'FALSE'
     ns = sorted(set(args.threads))
+    adaptive_grid = None
     if args.experiment == 'loop':
         configs = [(v, n, None, None) for n in ns for v in ('row', 'column')]
     elif args.experiment == 'schedule':
@@ -120,6 +121,14 @@ def main():
     elif args.experiment == 'adaptive':
         if ns != [len(cpus)] or args.steps != 100 or grids != [48, 192, 768] or ns[0] < 2:
             parser.error('Adaptive sweep requires G=48,192,768, N=H (at least 2) and K=100')
+        rule_text = (ROOT/'adaptive-rule.json').read_text(encoding='utf-8')
+        rule = json.loads(rule_text)
+        adaptive_grid = rule['threshold']
+        if type(adaptive_grid) is not int or adaptive_grid not in (0, 16, 32, 64, 128, 256, 512, 1024):
+            parser.error('Invalid frozen adaptive threshold')
+        if rule['H'] != ns[0]:
+            print('Warning: frozen rule was trained at a different H; recalibrate before using it as a new hardware policy', flush=True)
+        print(f"Frozen adaptive threshold: {adaptive_grid} (training H={rule['H']})", flush=True)
         configs = [('serial', 1, None, None), ('persistent', ns[0], None, None),
                    ('adaptive', ns[0], None, None)]
     elif args.experiment == 'barrier':
@@ -131,6 +140,9 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     if any((args.out/name).exists() for name in ('warmup.csv', 'timings.csv')):
         parser.error('Output exists; choose another directory to preserve the measurements')
+    if args.experiment == 'adaptive':
+        with (args.out/'adaptive-rule.json').open('x', encoding='utf-8') as f:
+            f.write(rule_text)
     print('Allowed CPUs:', cpus, flush=True)
     for key in ('OMP_DYNAMIC', 'OMP_PLACES', 'OMP_PROC_BIND', 'OMP_WAIT_POLICY'):
         print(f'{key}={os.environ.get(key, "unset")}', flush=True)
@@ -145,7 +157,7 @@ def main():
         for g in grids:
             times = []
             for version, n, schedule, tile in configs:
-                row = measure(version, n, g, args.steps, 1, 0, schedule, tile)
+                row = measure(version, n, g, args.steps, 1, 0, schedule, tile, adaptive_grid)
                 record(writer, f, row)
                 if row['ok'] != 1:
                     raise SystemExit('Warm-up failed; see the saved CSV and terminal output')
@@ -160,7 +172,7 @@ def main():
             print(f'G={g} common repeat count: {repeat} (estimated from warm-ups)', flush=True)
             for run in range(1, 4):
                 for version, n, schedule, tile in configs:
-                    row = measure(version, n, g, args.steps, repeat, run, schedule, tile)
+                    row = measure(version, n, g, args.steps, repeat, run, schedule, tile, adaptive_grid)
                     record(measured_writer, measured, row)
                     failed |= row['ok'] != 1
     if failed:

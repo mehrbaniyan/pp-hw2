@@ -90,12 +90,13 @@ static double *solve_persistent(double *old, double *next, size_t R, size_t C,
 }
 
 /* Rule fixed using the break-even measurements, before the held-out sweep. */
-#define ADAPTIVE_GRID 256
+#include "adaptive_rule.h"
 
 static double *solve_adaptive(double *old, double *next, size_t R, size_t C,
                               size_t K, int threads, int *actual, int *team_ok,
                               const char **selected) {
-    if (threads == 1 || K == 0 || R*C < (size_t)ADAPTIVE_GRID*ADAPTIVE_GRID) {
+    const size_t threshold = ADAPTIVE_GRID;
+    if (threads == 1 || K == 0 || threshold == 0 || R*C < threshold*threshold) {
         *selected = "serial";
         *actual = 1;
         *team_ok = 1;

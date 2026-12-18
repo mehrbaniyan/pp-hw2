@@ -1,9 +1,12 @@
+import json
 import math
 import os
 import subprocess
 from pathlib import Path
 
-HEAT = Path(__file__).resolve().parents[1] / 'heat'
+ROOT = Path(__file__).resolve().parents[1]
+HEAT = ROOT / 'heat'
+THRESHOLD = json.loads((ROOT/'adaptive-rule.json').read_text())['threshold']
 ENV = dict(os.environ, OMP_DYNAMIC='FALSE')
 
 
@@ -12,11 +15,11 @@ def check(r, c, k, n):
            '--cols', str(c), '--steps', str(k), '--threads', str(n)]
     p = subprocess.run(cmd, env=ENV, capture_output=True, text=True, timeout=30)
     fields = dict(item.split('=', 1) for item in p.stdout.split())
-    selected = 'serial' if r*c < 256*256 or n == 1 or k == 0 else 'persistent'
+    selected = 'serial' if THRESHOLD == 0 or r*c < THRESHOLD*THRESHOLD or n == 1 or k == 0 else 'persistent'
     actual = 1 if selected == 'serial' else n
     assert p.returncode == 0 and fields['ok'] == '1', (cmd, p.stdout, p.stderr)
     assert fields['version'] == 'adaptive'
-    assert fields['selected'] == selected and fields['threshold'] == '256'
+    assert fields['selected'] == selected and int(fields['threshold']) == THRESHOLD
     assert int(fields['rows']) == r and int(fields['cols']) == c
     assert int(fields['K_actual']) == k
     assert int(fields['N_requested']) == n and int(fields['N_actual']) == actual
@@ -36,6 +39,10 @@ def main():
             for n in (1, 2, 4):
                 check(r, c, k, n)
                 count += 1
+    if THRESHOLD not in (0, 256):
+        for g in (THRESHOLD-1, THRESHOLD, THRESHOLD+1):
+            check(g, g, 7, 4)
+            count += 1
     # Exercise the actual H=8 path when eight CPUs are available.
     if len(os.sched_getaffinity(0)) >= 8:
         for g in (255, 256, 257):

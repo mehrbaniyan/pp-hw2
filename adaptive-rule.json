@@ -1,0 +1,52 @@
+{
+  "training_file": "results/break_even/timings.csv",
+  "training_sha256_lf": "4f9e06d21f5cd60e3274dd65d9bb199c9363c093239c6dcd268d6940436b4ee3",
+  "K": 100,
+  "H": 8,
+  "criterion": "Smallest G with serial_min/persistent_max > 1 at G and every larger training size; 0 means serial only.",
+  "threshold": 256,
+  "training": [
+    {
+      "G": 16,
+      "speedup": 0.11736241986771352,
+      "speedup_min": 0.10262512990928803,
+      "speedup_max": 0.13772632577361496
+    },
+    {
+      "G": 32,
+      "speedup": 0.523834366283397,
+      "speedup_min": 0.5107989739951427,
+      "speedup_max": 0.5380898075552388
+    },
+    {
+      "G": 64,
+      "speedup": 1.6096043328097545,
+      "speedup_min": 1.176191110519071,
+      "speedup_max": 1.6897149794762099
+    },
+    {
+      "G": 128,
+      "speedup": 2.8115564347407807,
+      "speedup_min": 0.4355781904421658,
+      "speedup_max": 3.0443528998463285
+    },
+    {
+      "G": 256,
+      "speedup": 3.3536935976859388,
+      "speedup_min": 3.3341927054063167,
+      "speedup_max": 3.7155218038529414
+    },
+    {
+      "G": 512,
+      "speedup": 3.788189515342974,
+      "speedup_min": 3.7234893854143283,
+      "speedup_max": 3.8326326689566925
+    },
+    {
+      "G": 1024,
+      "speedup": 1.1251013378889663,
+      "speedup_min": 1.090798655748281,
+      "speedup_max": 1.2300307747043948
+    }
+  ]
+}
