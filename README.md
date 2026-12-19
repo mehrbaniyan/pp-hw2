@@ -179,6 +179,28 @@ python3 scripts/plot_smt.py results/smt
 
 All 15 warm-ups and 45 measured trials passed. Each grid uses a common repeat count and three trials, reversing the order on the second trial. The eight-thread median throughput is 1.373x and 1.131x that of four separate threads at G = 256 and 512, respectively; at G = 1024 the ratio is 0.977 and its min–max bounds cross 1. At equal thread counts the separate/sibling ranges also cross 1. These guest-affinity measurements do not establish physical host placement under WSL2. The experiment runs separately from the default sweep and does not change the solver or adaptive rule. Raw data, affinity and topology logs, plots and comparison CSVs are in `results/smt/`.
 
+## Modular Implementation
+
+The original `heat.c` remains the benchmarked reference and the default Makefile is unchanged. The alternative in `modular/` has a separate translation unit for each task (`task1.c` through `task6.c`, plus `task6_bonus.c`), with shared stencil, grid, validation and parsing functions. It uses the root adaptive rule rather than a separate threshold.
+
+```bash
+make heat
+make -C modular
+make -C modular lto
+OMP_DYNAMIC=FALSE OMP_PLACES=threads OMP_PROC_BIND=spread \
+    taskset -c 0-7 make -C modular test
+
+# Compare the three builds in a fresh directory
+OMP_DYNAMIC=FALSE OMP_PLACES=threads OMP_PROC_BIND=spread \
+    taskset -c 0-7 python3 scripts/benchmark_modular.py --out results/modular_new
+python3 scripts/plot_modular.py results/modular_new
+
+# Regenerate the original comparison plots
+python3 scripts/plot_modular.py results/modular
+```
+
+The modular executables are `modular/build/heat` and `modular/build/heat_lto`; the latter enables `-flto`. Both builds pass the existing solver and diagnostics tests and all 27 direct grid/residual-history and four direct diagnostic comparisons. The benchmark compares eight solver workloads (G=256 and 1024, K=100) and four diagnostic workloads (G=2048), with a common repeat count and three rotated trials per workload. All 36 warm-ups and 108 timings passed. All 24 min–max speedup bounds relative to the original include 1. The equally weighted geometric mean speedups across this workload set are 0.981x and 0.972x for modular and LTO. Fused remains the fastest tested diagnostic configuration for all builds. LTO is optional rather than a guaranteed improvement. Logs, binary hashes, raw timing CSVs, tables and plots are preserved in `results/modular/`. This comparison is separate from the default sweep.
+
 ## Notes & Platform Limitations
 
 - Each configuration has one warm-up and three measured trials. Reports use the median and min/max; the time in the CSV is per simulation or diagnostic operation, normalized by the repeat count.

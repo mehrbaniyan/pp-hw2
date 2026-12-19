@@ -1,0 +1,161 @@
+Allowed CPUs: [0, 1, 2, 3, 4, 5, 6, 7]
+OMP_DYNAMIC=FALSE
+OMP_PLACES=threads
+OMP_PROC_BIND=spread
+OMP_WAIT_POLICY=unset
+build=original workload=solver G=256 K=100 N_requested=1 N_actual=1 version=serial repeat=1 run=0 time_s=0.005983817 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=256 K=100 N_requested=1 N_actual=1 version=serial repeat=1 run=0 time_s=0.006814288 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=256 K=100 N_requested=1 N_actual=1 version=serial repeat=1 run=0 time_s=0.006086566 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+('solver', 256, 'serial', 1, 'NA'): common repeat count 59
+build=original workload=solver G=256 K=100 N_requested=1 N_actual=1 version=serial repeat=59 run=1 time_s=0.006195083 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=256 K=100 N_requested=1 N_actual=1 version=serial repeat=59 run=1 time_s=0.006230378 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=256 K=100 N_requested=1 N_actual=1 version=serial repeat=59 run=1 time_s=0.005855906 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=256 K=100 N_requested=1 N_actual=1 version=serial repeat=59 run=2 time_s=0.005877680 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=256 K=100 N_requested=1 N_actual=1 version=serial repeat=59 run=2 time_s=0.006202851 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=256 K=100 N_requested=1 N_actual=1 version=serial repeat=59 run=2 time_s=0.005870819 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=256 K=100 N_requested=1 N_actual=1 version=serial repeat=59 run=3 time_s=0.005820701 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=256 K=100 N_requested=1 N_actual=1 version=serial repeat=59 run=3 time_s=0.006079969 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=256 K=100 N_requested=1 N_actual=1 version=serial repeat=59 run=3 time_s=0.006159550 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=256 K=100 N_requested=4 N_actual=4 version=persistent repeat=1 run=0 time_s=0.003815514 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=256 K=100 N_requested=4 N_actual=4 version=persistent repeat=1 run=0 time_s=0.003519425 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=256 K=100 N_requested=4 N_actual=4 version=persistent repeat=1 run=0 time_s=0.003488418 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+('solver', 256, 'persistent', 4, 'NA'): common repeat count 101
+build=original workload=solver G=256 K=100 N_requested=4 N_actual=4 version=persistent repeat=101 run=1 time_s=0.002683083 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=256 K=100 N_requested=4 N_actual=4 version=persistent repeat=101 run=1 time_s=0.002780650 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=256 K=100 N_requested=4 N_actual=4 version=persistent repeat=101 run=1 time_s=0.002285500 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=256 K=100 N_requested=4 N_actual=4 version=persistent repeat=101 run=2 time_s=0.002483945 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=256 K=100 N_requested=4 N_actual=4 version=persistent repeat=101 run=2 time_s=0.002420839 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=256 K=100 N_requested=4 N_actual=4 version=persistent repeat=101 run=2 time_s=0.002410800 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=256 K=100 N_requested=4 N_actual=4 version=persistent repeat=101 run=3 time_s=0.002371208 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=256 K=100 N_requested=4 N_actual=4 version=persistent repeat=101 run=3 time_s=0.002474594 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=256 K=100 N_requested=4 N_actual=4 version=persistent repeat=101 run=3 time_s=0.002540591 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=256 K=100 N_requested=8 N_actual=8 version=persistent repeat=1 run=0 time_s=0.002179639 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=256 K=100 N_requested=8 N_actual=8 version=persistent repeat=1 run=0 time_s=0.002324377 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=256 K=100 N_requested=8 N_actual=8 version=persistent repeat=1 run=0 time_s=0.002284076 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+('solver', 256, 'persistent', 8, 'NA'): common repeat count 161
+build=original workload=solver G=256 K=100 N_requested=8 N_actual=8 version=persistent repeat=161 run=1 time_s=0.001711162 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=256 K=100 N_requested=8 N_actual=8 version=persistent repeat=161 run=1 time_s=0.001906836 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=256 K=100 N_requested=8 N_actual=8 version=persistent repeat=161 run=1 time_s=0.001768143 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=256 K=100 N_requested=8 N_actual=8 version=persistent repeat=161 run=2 time_s=0.001706749 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=256 K=100 N_requested=8 N_actual=8 version=persistent repeat=161 run=2 time_s=0.002003819 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=256 K=100 N_requested=8 N_actual=8 version=persistent repeat=161 run=2 time_s=0.001692321 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=256 K=100 N_requested=8 N_actual=8 version=persistent repeat=161 run=3 time_s=0.001893530 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=256 K=100 N_requested=8 N_actual=8 version=persistent repeat=161 run=3 time_s=0.001925967 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=256 K=100 N_requested=8 N_actual=8 version=persistent repeat=161 run=3 time_s=0.002770464 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=1 N_actual=1 version=serial repeat=1 run=0 time_s=0.177925234 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=1 N_actual=1 version=serial repeat=1 run=0 time_s=0.131728494 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=1 N_actual=1 version=serial repeat=1 run=0 time_s=0.136888842 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+('solver', 1024, 'serial', 1, 'NA'): common repeat count 3
+build=original workload=solver G=1024 K=100 N_requested=1 N_actual=1 version=serial repeat=3 run=1 time_s=0.128455025 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=1 N_actual=1 version=serial repeat=3 run=1 time_s=0.130813812 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=1 N_actual=1 version=serial repeat=3 run=1 time_s=0.141943948 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=1 N_actual=1 version=serial repeat=3 run=2 time_s=0.135294689 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=1 N_actual=1 version=serial repeat=3 run=2 time_s=0.130346855 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=1 N_actual=1 version=serial repeat=3 run=2 time_s=0.136268454 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=1 N_actual=1 version=serial repeat=3 run=3 time_s=0.139050828 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=1 N_actual=1 version=serial repeat=3 run=3 time_s=0.132054502 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=1 N_actual=1 version=serial repeat=3 run=3 time_s=0.138996325 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=4 N_actual=4 version=persistent repeat=1 run=0 time_s=0.117751177 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=4 N_actual=4 version=persistent repeat=1 run=0 time_s=0.116718272 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=4 N_actual=4 version=persistent repeat=1 run=0 time_s=0.118309806 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+('solver', 1024, 'persistent', 4, 'NA'): common repeat count 3
+build=original workload=solver G=1024 K=100 N_requested=4 N_actual=4 version=persistent repeat=3 run=1 time_s=0.112306329 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=4 N_actual=4 version=persistent repeat=3 run=1 time_s=0.112716657 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=4 N_actual=4 version=persistent repeat=3 run=1 time_s=0.111966568 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=4 N_actual=4 version=persistent repeat=3 run=2 time_s=0.116758845 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=4 N_actual=4 version=persistent repeat=3 run=2 time_s=0.112502603 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=4 N_actual=4 version=persistent repeat=3 run=2 time_s=0.114701571 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=4 N_actual=4 version=persistent repeat=3 run=3 time_s=0.115165921 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=4 N_actual=4 version=persistent repeat=3 run=3 time_s=0.110539110 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=4 N_actual=4 version=persistent repeat=3 run=3 time_s=0.107922982 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=persistent repeat=1 run=0 time_s=0.109506998 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=persistent repeat=1 run=0 time_s=0.110164211 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=persistent repeat=1 run=0 time_s=0.112294107 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+('solver', 1024, 'persistent', 8, 'NA'): common repeat count 4
+build=original workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=persistent repeat=4 run=1 time_s=0.114095544 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=persistent repeat=4 run=1 time_s=0.118574671 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=persistent repeat=4 run=1 time_s=0.118244392 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=persistent repeat=4 run=2 time_s=0.110720299 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=persistent repeat=4 run=2 time_s=0.118750324 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=persistent repeat=4 run=2 time_s=0.117920487 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=persistent repeat=4 run=3 time_s=0.110165113 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=persistent repeat=4 run=3 time_s=0.116850306 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=persistent repeat=4 run=3 time_s=0.112627641 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=row repeat=1 run=0 time_s=0.114920012 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=row repeat=1 run=0 time_s=0.114179409 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=row repeat=1 run=0 time_s=0.111667942 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+('solver', 1024, 'row', 8, 'NA'): common repeat count 4
+build=original workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=row repeat=4 run=1 time_s=0.197571915 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=row repeat=4 run=1 time_s=0.110815621 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=row repeat=4 run=1 time_s=0.116796871 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=row repeat=4 run=2 time_s=0.124111464 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=row repeat=4 run=2 time_s=0.113831580 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=row repeat=4 run=2 time_s=0.122123523 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=row repeat=4 run=3 time_s=0.122982306 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=row repeat=4 run=3 time_s=0.122003332 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=row repeat=4 run=3 time_s=0.121607422 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=tiled tile=32 repeat=1 run=0 time_s=0.123071981 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=tiled tile=32 repeat=1 run=0 time_s=0.114677226 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=tiled tile=32 repeat=1 run=0 time_s=0.127212823 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+('solver', 1024, 'tiled', 8, '32'): common repeat count 4
+build=original workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=tiled tile=32 repeat=4 run=1 time_s=0.111922881 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=tiled tile=32 repeat=4 run=1 time_s=0.111004731 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=tiled tile=32 repeat=4 run=1 time_s=0.131700846 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=tiled tile=32 repeat=4 run=2 time_s=0.130532574 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=tiled tile=32 repeat=4 run=2 time_s=0.151553361 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=tiled tile=32 repeat=4 run=2 time_s=0.155985993 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=lto workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=tiled tile=32 repeat=4 run=3 time_s=0.120596916 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=tiled tile=32 repeat=4 run=3 time_s=0.111895651 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=modular workload=solver G=1024 K=100 N_requested=8 N_actual=8 version=tiled tile=32 repeat=4 run=3 time_s=0.115516919 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+build=original workload=diagnostic G=2048 N_requested=1 N_actual=1 version=serial repeat=1 run=0 time_s=0.012451396000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=1 N_actual=1 version=serial repeat=1 run=0 time_s=0.012230846000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=1 N_actual=1 version=serial repeat=1 run=0 time_s=0.012167061000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+('diagnostic', 2048, 'serial', 1, 'NA'): common repeat count 29
+build=original workload=diagnostic G=2048 N_requested=1 N_actual=1 version=serial repeat=29 run=1 time_s=0.011840635103 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=1 N_actual=1 version=serial repeat=29 run=1 time_s=0.011985325310 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=1 N_actual=1 version=serial repeat=29 run=1 time_s=0.011884213414 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=1 N_actual=1 version=serial repeat=29 run=2 time_s=0.012042199586 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=1 N_actual=1 version=serial repeat=29 run=2 time_s=0.011816623655 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=original workload=diagnostic G=2048 N_requested=1 N_actual=1 version=serial repeat=29 run=2 time_s=0.012025794897 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=1 N_actual=1 version=serial repeat=29 run=3 time_s=0.011907895000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=original workload=diagnostic G=2048 N_requested=1 N_actual=1 version=serial repeat=29 run=3 time_s=0.011892512966 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=1 N_actual=1 version=serial repeat=29 run=3 time_s=0.011841998724 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=original workload=diagnostic G=2048 N_requested=8 N_actual=8 version=data repeat=1 run=0 time_s=0.006647806000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=8 N_actual=8 version=data repeat=1 run=0 time_s=0.006592952999 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=8 N_actual=8 version=data repeat=1 run=0 time_s=0.006671928000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+('diagnostic', 2048, 'data', 8, 'NA'): common repeat count 54
+build=original workload=diagnostic G=2048 N_requested=8 N_actual=8 version=data repeat=54 run=1 time_s=0.006173511241 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=8 N_actual=8 version=data repeat=54 run=1 time_s=0.006368808889 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=8 N_actual=8 version=data repeat=54 run=1 time_s=0.006248313907 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=8 N_actual=8 version=data repeat=54 run=2 time_s=0.006211246759 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=8 N_actual=8 version=data repeat=54 run=2 time_s=0.007737060870 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=original workload=diagnostic G=2048 N_requested=8 N_actual=8 version=data repeat=54 run=2 time_s=0.006263258352 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=8 N_actual=8 version=data repeat=54 run=3 time_s=0.006319514833 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=original workload=diagnostic G=2048 N_requested=8 N_actual=8 version=data repeat=54 run=3 time_s=0.006268245463 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=8 N_actual=8 version=data repeat=54 run=3 time_s=0.006325343370 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=original workload=diagnostic G=2048 N_requested=3 N_actual=3 version=sections repeat=1 run=0 time_s=0.005907250000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=3 N_actual=3 version=sections repeat=1 run=0 time_s=0.005320216000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=3 N_actual=3 version=sections repeat=1 run=0 time_s=0.005123202001 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+('diagnostic', 2048, 'sections', 3, 'NA'): common repeat count 69
+build=original workload=diagnostic G=2048 N_requested=3 N_actual=3 version=sections repeat=69 run=1 time_s=0.005031734493 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=3 N_actual=3 version=sections repeat=69 run=1 time_s=0.004709951884 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=3 N_actual=3 version=sections repeat=69 run=1 time_s=0.004999052319 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=3 N_actual=3 version=sections repeat=69 run=2 time_s=0.004865738942 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=3 N_actual=3 version=sections repeat=69 run=2 time_s=0.004879691043 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=original workload=diagnostic G=2048 N_requested=3 N_actual=3 version=sections repeat=69 run=2 time_s=0.004688976087 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=3 N_actual=3 version=sections repeat=69 run=3 time_s=0.004895681507 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=original workload=diagnostic G=2048 N_requested=3 N_actual=3 version=sections repeat=69 run=3 time_s=0.004593796725 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=3 N_actual=3 version=sections repeat=69 run=3 time_s=0.004824744956 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=original workload=diagnostic G=2048 N_requested=8 N_actual=8 version=fused repeat=1 run=0 time_s=0.003794868000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=8 N_actual=8 version=fused repeat=1 run=0 time_s=0.003795318000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=8 N_actual=8 version=fused repeat=1 run=0 time_s=0.003763900000 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+('diagnostic', 2048, 'fused', 8, 'NA'): common repeat count 93
+build=original workload=diagnostic G=2048 N_requested=8 N_actual=8 version=fused repeat=93 run=1 time_s=0.003178467699 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=8 N_actual=8 version=fused repeat=93 run=1 time_s=0.003597174753 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=8 N_actual=8 version=fused repeat=93 run=1 time_s=0.004744161892 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=8 N_actual=8 version=fused repeat=93 run=2 time_s=0.003343868398 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=8 N_actual=8 version=fused repeat=93 run=2 time_s=0.003586005108 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=original workload=diagnostic G=2048 N_requested=8 N_actual=8 version=fused repeat=93 run=2 time_s=0.003958766968 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=lto workload=diagnostic G=2048 N_requested=8 N_actual=8 version=fused repeat=93 run=3 time_s=0.003193181462 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=original workload=diagnostic G=2048 N_requested=8 N_actual=8 version=fused repeat=93 run=3 time_s=0.003292373946 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
+build=modular workload=diagnostic G=2048 N_requested=8 N_actual=8 version=fused repeat=93 run=3 time_s=0.003142466022 avg=0.25171222636920093 max_temp=88.786094771425198 total_change=5735.4362318959465 ok=1 status=ok
