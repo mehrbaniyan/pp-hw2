@@ -13,16 +13,18 @@ The bound experiments used `taskset -c 0-7`, `OMP_DYNAMIC=FALSE`, `OMP_PLACES=th
 ## Project Layout
 
 - `heat.c` and `Makefile` — Serial Jacobi reference, OpenMP implementations, functional diagnostics, and targets for building, testing, benchmarking, profiling and plotting.
+- `bandwidth.c` — Streaming triad for the supplemental cache and bandwidth experiment.
 - `false_sharing.c` — Controlled column-block Jacobi experiment with aligned and split cache lines.
 - `adaptive-rule.json`, `adaptive_rule.h` — Frozen adaptive rule, its training measurements and the compiled threshold.
 - `scripts/` — Benchmark and profiling runners, residual history and section trace collection, and plotting scripts.
-- `tests/` — Serial, parallel, convergence, adaptive, diagnostic, false-sharing and two-buffer correctness tests.
+- `tests/` — Serial, parallel, convergence, adaptive, diagnostic, false-sharing, two-buffer and bandwidth correctness tests.
 - `hardware/` — CPU topology, cache sizes, compiler, kernel, affinity and initial perf capability checks.
 - `results/serial/`, `results/basic/` and `results/basic_bound/` — Serial correctness results and heatmaps for K = 1, 20 and 100; initial and bound OpenMP scaling.
 - `results/loop/`, `results/schedule/` and `results/tile/` — Loop ordering, scheduling and spatial tiling comparisons (Task 2).
 - `results/persistent/` and `results/barrier/` — Persistent regions and implicit/explicit barrier comparisons (Task 3).
 - `results/convergence/` — Critical vs. reduction, convergence histories and matched fixed-step measurements (Task 4).
 - `results/scaling/`, `results/break_even/` and `results/adaptive/` — Strong scaling, break-even point and adaptive execution with the frozen threshold of 256 (Task 5).
+- `results/memory/` — Streaming bandwidth, finer Jacobi grid sweep, correctness tests and six sets of profiles.
 - `results/buffers/` — Correctness test log for both Jacobi buffers.
 - `results/fused/` — Separate optional one-pass diagnostics comparison, including G=2048 profiles.
 - `results/false_sharing/` — Supplemental alignment comparison, with warm-ups, trials, correctness output and plot.
@@ -131,6 +133,35 @@ make
 The generated JSON records the training CSV, its LF-normalized SHA-256, K, H, the speedup ranges and threshold. The header supplies the same threshold to the solver. Normal builds and sweeps reuse the frozen rule; new adaptive sweeps copy the JSON into their output directory. Historical plots use the threshold recorded in their own timing CSV.
 
 To recalibrate for a different machine, run Task 5b in a fresh directory, then run `make adaptive-rule TRAINING=results/new_break_even/timings.csv` and rebuild **before** running Task 5c in a new directory. This is a new training experiment, not a revision of the original results. The rule was automated after the original experiments; the original threshold and archived results remain unchanged.
+
+## Memory Bandwidth and Cache-Size Crossover
+
+This supplemental Task 5 experiment compares a streaming triad with the finer Jacobi sweep around the reported 8 MiB L3. The triad uses three arrays of 8,388,608 doubles (192 MiB total), static worksharing inside one parallel region, and N = 1, 2, 4, 8. I count two double reads and one double write per element. The reported logical GB/s is not a direct measurement of DRAM traffic from the triad or Jacobi.
+
+The Jacobi sweep uses the unchanged serial and persistent solvers at G = 512, 640, 704, 768, 896 and 1024, K = 100, and persistent N = 1, 2, 4 and 8. Both buffers are checked against the reference. Each configuration has one warm-up and three measured trials; the second trial reverses the order. The 27 bandwidth tests, four invalid-input tests, 12 measured bandwidth trials, 90 Jacobi trials and 18 profiles all passed. Original Task 5 measurements and the adaptive rule remain unchanged.
+
+To reproduce in a fresh directory:
+
+```bash
+make
+gcc -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra bandwidth.c -o /tmp/hw2_bandwidth -lm
+export OMP_DYNAMIC=FALSE OMP_PLACES=threads OMP_PROC_BIND=spread
+taskset -c 0-7 python3 tests/test_bandwidth.py /tmp/hw2_bandwidth
+taskset -c 0-7 python3 scripts/benchmark_memory.py --bandwidth /tmp/hw2_bandwidth --out results/memory_new
+PERF=$(find /usr/lib/linux-tools* -name perf -type f | sort -V | tail -n 1)
+for G in 512 640 704 768 896 1024; do
+    taskset -c 0-7 python3 scripts/profile_heat.py --out results/memory_new \
+        --experiment scaling --grid "$G" --perf "$PERF" --log-dir "perf/$G" || break
+done
+python3 scripts/plot_memory.py results/memory_new
+
+# Regenerate plots using stored measurements
+python3 scripts/plot_memory.py results/memory
+```
+
+The supplemental experiment runs separately from the default Makefile sweep. Raw files in `results/memory/` include `bandwidth_warmup.csv`, `bandwidth_timings.csv`, `warmup.csv`, `timings.csv` and the six `perf/<G>/` directories. The plot script produces `bandwidth.csv`, `memory.csv`, `memory_counters.csv` and their plots.
+
+The streaming median peaks at 15.514 GB/s at N = 4 and is 15.105 GB/s at N = 8. Persistent H throughput falls from 3318.89 to 1830.66 MLUPS between G = 640 and 704; the generic misses per update increase and IPC decreases sharply between 704 and 768. These results support the cache-pressure and shared-throughput explanations. They do not establish an exact L3 threshold or directly prove that Jacobi saturates memory bandwidth.
 
 ## Notes & Platform Limitations
 
