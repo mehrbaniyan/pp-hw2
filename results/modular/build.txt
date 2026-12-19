@@ -1,0 +1,27 @@
+gcc -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra heat.c -o heat -lm
+make: Entering directory '/mnt/d/PHD/PP/HW2/modular'
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -MMD -MP -c src/common.c -o build/normal/common.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -MMD -MP -c src/grid.c -o build/normal/grid.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -MMD -MP -c src/main.c -o build/normal/main.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -MMD -MP -c src/task1.c -o build/normal/task1.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -MMD -MP -c src/task2.c -o build/normal/task2.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -MMD -MP -c src/task3.c -o build/normal/task3.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -MMD -MP -c src/task4.c -o build/normal/task4.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -MMD -MP -c src/task5.c -o build/normal/task5.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -MMD -MP -c src/task6.c -o build/normal/task6.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -MMD -MP -c src/task6_bonus.c -o build/normal/task6_bonus.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -MMD -MP -c src/validation.c -o build/normal/validation.o
+gcc -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra  build/normal/common.o build/normal/grid.o build/normal/main.o build/normal/task1.o build/normal/task2.o build/normal/task3.o build/normal/task4.o build/normal/task5.o build/normal/task6.o build/normal/task6_bonus.o build/normal/validation.o -o build/heat -lm
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -flto -MMD -MP -c src/common.c -o build/lto/common.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -flto -MMD -MP -c src/grid.c -o build/lto/grid.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -flto -MMD -MP -c src/main.c -o build/lto/main.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -flto -MMD -MP -c src/task1.c -o build/lto/task1.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -flto -MMD -MP -c src/task2.c -o build/lto/task2.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -flto -MMD -MP -c src/task3.c -o build/lto/task3.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -flto -MMD -MP -c src/task4.c -o build/lto/task4.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -flto -MMD -MP -c src/task5.c -o build/lto/task5.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -flto -MMD -MP -c src/task6.c -o build/lto/task6.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -flto -MMD -MP -c src/task6_bonus.c -o build/lto/task6_bonus.o
+gcc -Iinclude -I.. -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -flto -MMD -MP -c src/validation.c -o build/lto/validation.o
+gcc -std=c11 -O2 -fopenmp -ffp-contract=off -Wall -Wextra -flto  build/lto/common.o build/lto/grid.o build/lto/main.o build/lto/task1.o build/lto/task2.o build/lto/task3.o build/lto/task4.o build/lto/task5.o build/lto/task6.o build/lto/task6_bonus.o build/lto/validation.o -o build/heat_lto -lm
+make: Leaving directory '/mnt/d/PHD/PP/HW2/modular'
