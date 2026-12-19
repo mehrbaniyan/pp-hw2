@@ -18,6 +18,7 @@ static void initialize(double *a, size_t R, size_t C) {
 }
 
 /* Return the current grid after K swaps (also correct for odd K). */
+/* Task 1a: Sequential Jacobi solver. */
 static double *solve_serial(double *old, double *next, size_t R,
                             size_t C, size_t K) {
     for (size_t t = 0; t < K; ++t) {
@@ -34,6 +35,7 @@ static double *solve_serial(double *old, double *next, size_t R,
     return old;
 }
 
+/* Task 1b: Basic OpenMP row solver (also the Task 2 baseline). */
 static double *solve_row(double *old, double *next, size_t R, size_t C,
                          size_t K, int threads, int *actual, int *team_ok) {
     *actual = 0;
@@ -57,6 +59,7 @@ static double *solve_row(double *old, double *next, size_t R, size_t C,
     return old;
 }
 
+/* Task 3a: Persistent parallel region with implicit barriers. */
 static double *solve_persistent(double *old, double *next, size_t R, size_t C,
                                 size_t K, int threads, int *actual, int *team_ok) {
     int team = 0;
@@ -90,6 +93,7 @@ static double *solve_persistent(double *old, double *next, size_t R, size_t C,
 }
 
 /* Rule fixed using the break-even measurements, before the held-out sweep. */
+/* Task 5c: Adaptive execution using the frozen threshold. */
 #include "adaptive_rule.h"
 
 static double *solve_adaptive(double *old, double *next, size_t R, size_t C,
@@ -106,6 +110,7 @@ static double *solve_adaptive(double *old, double *next, size_t R, size_t C,
     return solve_persistent(old, next, R, C, K, threads, actual, team_ok);
 }
 
+/* Task 3b: Persistent region with explicit barriers. */
 static double *solve_persistent_explicit(double *old, double *next, size_t R, size_t C,
                                 size_t K, int threads, int *actual, int *team_ok) {
     int team = 0;
@@ -139,6 +144,7 @@ static double *solve_persistent_explicit(double *old, double *next, size_t R, si
     return old;
 }
 
+/* Task 2: Runtime scheduling. */
 static double *solve_scheduled(double *old, double *next, size_t R, size_t C,
                          size_t K, int threads, int *actual, int *team_ok) {
     *actual = 0;
@@ -162,6 +168,7 @@ static double *solve_scheduled(double *old, double *next, size_t R, size_t C,
     return old;
 }
 
+/* Task 2: Column-major loop ordering. */
 static double *solve_column(double *old, double *next, size_t R, size_t C,
                          size_t K, int threads, int *actual, int *team_ok) {
     *actual = 0;
@@ -185,6 +192,7 @@ static double *solve_column(double *old, double *next, size_t R, size_t C,
     return old;
 }
 
+/* Task 2: Spatial tiling. */
 static double *solve_tiled(double *old, double *next, size_t R, size_t C,
                            size_t K, int threads, size_t B, int *actual, int *team_ok) {
     size_t nr = (R-3)/B + 1, nc = (C-3)/B + 1;
@@ -216,6 +224,7 @@ static double *solve_tiled(double *old, double *next, size_t R, size_t C,
     return old;
 }
 
+/* Task 4: Serial convergence reference. */
 static double *solve_serial_convergence(double *old, double *next, size_t R,
                                         size_t C, size_t K, double tol,
                                         size_t *steps, double *final_residual,
@@ -241,6 +250,7 @@ static double *solve_serial_convergence(double *old, double *next, size_t R,
     return old;
 }
 
+/* Task 4: Convergence with a critical section. */
 static double *solve_critical(double *old, double *next, size_t R, size_t C,
                               size_t K, double tol, int threads, int *actual,
                               int *team_ok, size_t *steps, double *final_residual,
@@ -289,6 +299,7 @@ static double *solve_critical(double *old, double *next, size_t R, size_t C,
     return old;
 }
 
+/* Task 4: Convergence with max reduction. */
 static double *solve_reduction(double *old, double *next, size_t R, size_t C,
                                size_t K, double tol, int threads, int *actual,
                                int *team_ok, size_t *steps, double *final_residual,
@@ -330,6 +341,7 @@ static double *solve_reduction(double *old, double *next, size_t R, size_t C,
     return old;
 }
 
+/* Shared correctness checks for the heat solvers. */
 static double compare_grids(const double *a, const double *b, size_t count) {
     double error = 0.0;
     for (size_t p = 0; p < count; ++p) {
@@ -357,6 +369,7 @@ static int check_grid(const double *a, size_t R, size_t C, double *sum) {
     return ok;
 }
 
+/* Shared grid output and residual history. */
 static int write_grid(const char *path, const double *a, size_t R, size_t C) {
     FILE *f = fopen(path, "w");
     if (!f) { perror(path); return 0; }
@@ -381,6 +394,7 @@ static int write_history(const char *path, const double *history, size_t steps) 
     return ok;
 }
 
+/* Shared command-line parsing. */
 static int parse_tol(const char *s, double *out) {
     char *end;
     errno = 0;
@@ -444,6 +458,7 @@ static double compute_total_change(const double *previous, const double *current
     return change;
 }
 
+/* Task 6: Serial diagnostics. */
 static Statistics stats_serial(const double *previous, const double *current,
                                size_t R, size_t C, int threads, int *actual, int *team_ok) {
     (void)threads;
@@ -456,6 +471,7 @@ static Statistics stats_serial(const double *previous, const double *current,
     return s;
 }
 
+/* Task 6: Data-parallel diagnostic passes. */
 static double parallel_average(const double *current, size_t R, size_t C,
                                int threads, int *team) {
     double sum = 0.0;
@@ -507,6 +523,7 @@ static Statistics stats_data(const double *previous, const double *current,
 }
 
 /* Bonus: compute all three diagnostics in one read-only pass. */
+/* Task 6 bonus: Fused diagnostics. */
 static Statistics stats_fused(const double *previous, const double *current,
                               size_t R, size_t C, int threads, int *actual, int *team_ok) {
     double sum = 0.0, max_temp = 0.0, change = 0.0;
@@ -528,6 +545,7 @@ static Statistics stats_fused(const double *previous, const double *current,
     return s;
 }
 
+/* Task 6: Functional parallelism using OpenMP sections. */
 static Statistics stats_sections(const double *previous, const double *current,
                                  size_t R, size_t C, int threads, int *actual, int *team_ok) {
     Statistics s;
@@ -555,6 +573,7 @@ static Statistics stats_sections(const double *previous, const double *current,
     return s;
 }
 
+/* Task 6: Section timing instrumentation. */
 typedef struct {
     int thread;
     double elapsed;
@@ -596,6 +615,7 @@ static Statistics stats_sections_trace(const double *previous, const double *cur
     return s;
 }
 
+/* Task 6: Diagnostic correctness checks. */
 static int close_stat(double value, double reference) {
     return isfinite(value) && isfinite(reference) &&
            fabs(value-reference) <= 1e-10*fmax(1.0, fabs(reference));
@@ -655,6 +675,7 @@ typedef Statistics (*DiagnosticFn)(const double *, const double *, size_t, size_
                                    int, int *, int *);
 static volatile double stats_sink;
 
+/* Task 6: Diagnostic command-line interface. */
 static void diagnostic_usage(FILE *f) {
     fputs("Usage: heat --diagnostic --rows R --cols C --version serial|data|sections|fused\n"
           "       [--threads N] [--repeat M] [--instrument]\n"
@@ -756,6 +777,7 @@ invalid:
     return 2;
 }
 
+/* Shared solver interface and execution. */
 static void usage(FILE *f) {
     fputs("Usage: heat --rows R --cols C [--steps K] [--version serial|row|column|tiled|persistent|persistent_explicit|critical|reduction|adaptive]\n"
           "       [--threads N] [--tile 16|32|64] [--repeat M] [--dump FILE] [--profile]\n"
