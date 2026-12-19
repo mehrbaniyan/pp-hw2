@@ -1,0 +1,920 @@
+python3 tests/test_serial.py
+PASS 3x3 K=0 max_error=0
+PASS 3x3 K=1 max_error=0
+PASS 3x3 K=2 max_error=0
+PASS 3x3 K=7 max_error=0
+PASS 3x3 K=100 max_error=0
+PASS 5x5 K=1 max_error=0
+PASS 5x5 K=2 max_error=0
+PASS 5x7 K=1 max_error=0
+PASS 5x7 K=2 max_error=0
+PASS 5x7 K=7 max_error=0
+PASS 35x37 K=1 max_error=0
+PASS 35x37 K=2 max_error=0
+PASS 35x37 K=7 max_error=0
+All 13 grid tests and 2 invalid-input tests passed.
+python3 tests/test_parallel.py
+PASS row default 3x3 K=1 N=1 max_error=0
+PASS row default 3x3 K=1 N=2 max_error=0
+PASS row default 3x3 K=1 N=4 max_error=0
+PASS column default 3x3 K=1 N=1 max_error=0
+PASS column default 3x3 K=1 N=2 max_error=0
+PASS column default 3x3 K=1 N=4 max_error=0
+PASS persistent default 3x3 K=1 N=1 max_error=0
+PASS persistent default 3x3 K=1 N=2 max_error=0
+PASS persistent default 3x3 K=1 N=4 max_error=0
+PASS persistent_explicit default 3x3 K=1 N=1 max_error=0
+PASS persistent_explicit default 3x3 K=1 N=2 max_error=0
+PASS persistent_explicit default 3x3 K=1 N=4 max_error=0
+PASS row static 3x3 K=1 N=1 max_error=0
+PASS row static 3x3 K=1 N=2 max_error=0
+PASS row static 3x3 K=1 N=4 max_error=0
+PASS row static,1 3x3 K=1 N=1 max_error=0
+PASS row static,1 3x3 K=1 N=2 max_error=0
+PASS row static,1 3x3 K=1 N=4 max_error=0
+PASS row dynamic,1 3x3 K=1 N=1 max_error=0
+PASS row dynamic,1 3x3 K=1 N=2 max_error=0
+PASS row dynamic,1 3x3 K=1 N=4 max_error=0
+PASS row dynamic,16 3x3 K=1 N=1 max_error=0
+PASS row dynamic,16 3x3 K=1 N=2 max_error=0
+PASS row dynamic,16 3x3 K=1 N=4 max_error=0
+PASS row guided,1 3x3 K=1 N=1 max_error=0
+PASS row guided,1 3x3 K=1 N=2 max_error=0
+PASS row guided,1 3x3 K=1 N=4 max_error=0
+PASS tiled 16 3x3 K=1 N=1 max_error=0
+PASS tiled 16 3x3 K=1 N=2 max_error=0
+PASS tiled 16 3x3 K=1 N=4 max_error=0
+PASS tiled 32 3x3 K=1 N=1 max_error=0
+PASS tiled 32 3x3 K=1 N=2 max_error=0
+PASS tiled 32 3x3 K=1 N=4 max_error=0
+PASS tiled 64 3x3 K=1 N=1 max_error=0
+PASS tiled 64 3x3 K=1 N=2 max_error=0
+PASS tiled 64 3x3 K=1 N=4 max_error=0
+PASS row default 3x3 K=2 N=1 max_error=0
+PASS row default 3x3 K=2 N=2 max_error=0
+PASS row default 3x3 K=2 N=4 max_error=0
+PASS column default 3x3 K=2 N=1 max_error=0
+PASS column default 3x3 K=2 N=2 max_error=0
+PASS column default 3x3 K=2 N=4 max_error=0
+PASS persistent default 3x3 K=2 N=1 max_error=0
+PASS persistent default 3x3 K=2 N=2 max_error=0
+PASS persistent default 3x3 K=2 N=4 max_error=0
+PASS persistent_explicit default 3x3 K=2 N=1 max_error=0
+PASS persistent_explicit default 3x3 K=2 N=2 max_error=0
+PASS persistent_explicit default 3x3 K=2 N=4 max_error=0
+PASS row static 3x3 K=2 N=1 max_error=0
+PASS row static 3x3 K=2 N=2 max_error=0
+PASS row static 3x3 K=2 N=4 max_error=0
+PASS row static,1 3x3 K=2 N=1 max_error=0
+PASS row static,1 3x3 K=2 N=2 max_error=0
+PASS row static,1 3x3 K=2 N=4 max_error=0
+PASS row dynamic,1 3x3 K=2 N=1 max_error=0
+PASS row dynamic,1 3x3 K=2 N=2 max_error=0
+PASS row dynamic,1 3x3 K=2 N=4 max_error=0
+PASS row dynamic,16 3x3 K=2 N=1 max_error=0
+PASS row dynamic,16 3x3 K=2 N=2 max_error=0
+PASS row dynamic,16 3x3 K=2 N=4 max_error=0
+PASS row guided,1 3x3 K=2 N=1 max_error=0
+PASS row guided,1 3x3 K=2 N=2 max_error=0
+PASS row guided,1 3x3 K=2 N=4 max_error=0
+PASS tiled 16 3x3 K=2 N=1 max_error=0
+PASS tiled 16 3x3 K=2 N=2 max_error=0
+PASS tiled 16 3x3 K=2 N=4 max_error=0
+PASS tiled 32 3x3 K=2 N=1 max_error=0
+PASS tiled 32 3x3 K=2 N=2 max_error=0
+PASS tiled 32 3x3 K=2 N=4 max_error=0
+PASS tiled 64 3x3 K=2 N=1 max_error=0
+PASS tiled 64 3x3 K=2 N=2 max_error=0
+PASS tiled 64 3x3 K=2 N=4 max_error=0
+PASS row default 3x3 K=7 N=1 max_error=0
+PASS row default 3x3 K=7 N=2 max_error=0
+PASS row default 3x3 K=7 N=4 max_error=0
+PASS column default 3x3 K=7 N=1 max_error=0
+PASS column default 3x3 K=7 N=2 max_error=0
+PASS column default 3x3 K=7 N=4 max_error=0
+PASS persistent default 3x3 K=7 N=1 max_error=0
+PASS persistent default 3x3 K=7 N=2 max_error=0
+PASS persistent default 3x3 K=7 N=4 max_error=0
+PASS persistent_explicit default 3x3 K=7 N=1 max_error=0
+PASS persistent_explicit default 3x3 K=7 N=2 max_error=0
+PASS persistent_explicit default 3x3 K=7 N=4 max_error=0
+PASS row static 3x3 K=7 N=1 max_error=0
+PASS row static 3x3 K=7 N=2 max_error=0
+PASS row static 3x3 K=7 N=4 max_error=0
+PASS row static,1 3x3 K=7 N=1 max_error=0
+PASS row static,1 3x3 K=7 N=2 max_error=0
+PASS row static,1 3x3 K=7 N=4 max_error=0
+PASS row dynamic,1 3x3 K=7 N=1 max_error=0
+PASS row dynamic,1 3x3 K=7 N=2 max_error=0
+PASS row dynamic,1 3x3 K=7 N=4 max_error=0
+PASS row dynamic,16 3x3 K=7 N=1 max_error=0
+PASS row dynamic,16 3x3 K=7 N=2 max_error=0
+PASS row dynamic,16 3x3 K=7 N=4 max_error=0
+PASS row guided,1 3x3 K=7 N=1 max_error=0
+PASS row guided,1 3x3 K=7 N=2 max_error=0
+PASS row guided,1 3x3 K=7 N=4 max_error=0
+PASS tiled 16 3x3 K=7 N=1 max_error=0
+PASS tiled 16 3x3 K=7 N=2 max_error=0
+PASS tiled 16 3x3 K=7 N=4 max_error=0
+PASS tiled 32 3x3 K=7 N=1 max_error=0
+PASS tiled 32 3x3 K=7 N=2 max_error=0
+PASS tiled 32 3x3 K=7 N=4 max_error=0
+PASS tiled 64 3x3 K=7 N=1 max_error=0
+PASS tiled 64 3x3 K=7 N=2 max_error=0
+PASS tiled 64 3x3 K=7 N=4 max_error=0
+PASS row default 5x5 K=1 N=1 max_error=0
+PASS row default 5x5 K=1 N=2 max_error=0
+PASS row default 5x5 K=1 N=4 max_error=0
+PASS column default 5x5 K=1 N=1 max_error=0
+PASS column default 5x5 K=1 N=2 max_error=0
+PASS column default 5x5 K=1 N=4 max_error=0
+PASS persistent default 5x5 K=1 N=1 max_error=0
+PASS persistent default 5x5 K=1 N=2 max_error=0
+PASS persistent default 5x5 K=1 N=4 max_error=0
+PASS persistent_explicit default 5x5 K=1 N=1 max_error=0
+PASS persistent_explicit default 5x5 K=1 N=2 max_error=0
+PASS persistent_explicit default 5x5 K=1 N=4 max_error=0
+PASS row static 5x5 K=1 N=1 max_error=0
+PASS row static 5x5 K=1 N=2 max_error=0
+PASS row static 5x5 K=1 N=4 max_error=0
+PASS row static,1 5x5 K=1 N=1 max_error=0
+PASS row static,1 5x5 K=1 N=2 max_error=0
+PASS row static,1 5x5 K=1 N=4 max_error=0
+PASS row dynamic,1 5x5 K=1 N=1 max_error=0
+PASS row dynamic,1 5x5 K=1 N=2 max_error=0
+PASS row dynamic,1 5x5 K=1 N=4 max_error=0
+PASS row dynamic,16 5x5 K=1 N=1 max_error=0
+PASS row dynamic,16 5x5 K=1 N=2 max_error=0
+PASS row dynamic,16 5x5 K=1 N=4 max_error=0
+PASS row guided,1 5x5 K=1 N=1 max_error=0
+PASS row guided,1 5x5 K=1 N=2 max_error=0
+PASS row guided,1 5x5 K=1 N=4 max_error=0
+PASS tiled 16 5x5 K=1 N=1 max_error=0
+PASS tiled 16 5x5 K=1 N=2 max_error=0
+PASS tiled 16 5x5 K=1 N=4 max_error=0
+PASS tiled 32 5x5 K=1 N=1 max_error=0
+PASS tiled 32 5x5 K=1 N=2 max_error=0
+PASS tiled 32 5x5 K=1 N=4 max_error=0
+PASS tiled 64 5x5 K=1 N=1 max_error=0
+PASS tiled 64 5x5 K=1 N=2 max_error=0
+PASS tiled 64 5x5 K=1 N=4 max_error=0
+PASS row default 5x5 K=2 N=1 max_error=0
+PASS row default 5x5 K=2 N=2 max_error=0
+PASS row default 5x5 K=2 N=4 max_error=0
+PASS column default 5x5 K=2 N=1 max_error=0
+PASS column default 5x5 K=2 N=2 max_error=0
+PASS column default 5x5 K=2 N=4 max_error=0
+PASS persistent default 5x5 K=2 N=1 max_error=0
+PASS persistent default 5x5 K=2 N=2 max_error=0
+PASS persistent default 5x5 K=2 N=4 max_error=0
+PASS persistent_explicit default 5x5 K=2 N=1 max_error=0
+PASS persistent_explicit default 5x5 K=2 N=2 max_error=0
+PASS persistent_explicit default 5x5 K=2 N=4 max_error=0
+PASS row static 5x5 K=2 N=1 max_error=0
+PASS row static 5x5 K=2 N=2 max_error=0
+PASS row static 5x5 K=2 N=4 max_error=0
+PASS row static,1 5x5 K=2 N=1 max_error=0
+PASS row static,1 5x5 K=2 N=2 max_error=0
+PASS row static,1 5x5 K=2 N=4 max_error=0
+PASS row dynamic,1 5x5 K=2 N=1 max_error=0
+PASS row dynamic,1 5x5 K=2 N=2 max_error=0
+PASS row dynamic,1 5x5 K=2 N=4 max_error=0
+PASS row dynamic,16 5x5 K=2 N=1 max_error=0
+PASS row dynamic,16 5x5 K=2 N=2 max_error=0
+PASS row dynamic,16 5x5 K=2 N=4 max_error=0
+PASS row guided,1 5x5 K=2 N=1 max_error=0
+PASS row guided,1 5x5 K=2 N=2 max_error=0
+PASS row guided,1 5x5 K=2 N=4 max_error=0
+PASS tiled 16 5x5 K=2 N=1 max_error=0
+PASS tiled 16 5x5 K=2 N=2 max_error=0
+PASS tiled 16 5x5 K=2 N=4 max_error=0
+PASS tiled 32 5x5 K=2 N=1 max_error=0
+PASS tiled 32 5x5 K=2 N=2 max_error=0
+PASS tiled 32 5x5 K=2 N=4 max_error=0
+PASS tiled 64 5x5 K=2 N=1 max_error=0
+PASS tiled 64 5x5 K=2 N=2 max_error=0
+PASS tiled 64 5x5 K=2 N=4 max_error=0
+PASS row default 5x5 K=7 N=1 max_error=0
+PASS row default 5x5 K=7 N=2 max_error=0
+PASS row default 5x5 K=7 N=4 max_error=0
+PASS column default 5x5 K=7 N=1 max_error=0
+PASS column default 5x5 K=7 N=2 max_error=0
+PASS column default 5x5 K=7 N=4 max_error=0
+PASS persistent default 5x5 K=7 N=1 max_error=0
+PASS persistent default 5x5 K=7 N=2 max_error=0
+PASS persistent default 5x5 K=7 N=4 max_error=0
+PASS persistent_explicit default 5x5 K=7 N=1 max_error=0
+PASS persistent_explicit default 5x5 K=7 N=2 max_error=0
+PASS persistent_explicit default 5x5 K=7 N=4 max_error=0
+PASS row static 5x5 K=7 N=1 max_error=0
+PASS row static 5x5 K=7 N=2 max_error=0
+PASS row static 5x5 K=7 N=4 max_error=0
+PASS row static,1 5x5 K=7 N=1 max_error=0
+PASS row static,1 5x5 K=7 N=2 max_error=0
+PASS row static,1 5x5 K=7 N=4 max_error=0
+PASS row dynamic,1 5x5 K=7 N=1 max_error=0
+PASS row dynamic,1 5x5 K=7 N=2 max_error=0
+PASS row dynamic,1 5x5 K=7 N=4 max_error=0
+PASS row dynamic,16 5x5 K=7 N=1 max_error=0
+PASS row dynamic,16 5x5 K=7 N=2 max_error=0
+PASS row dynamic,16 5x5 K=7 N=4 max_error=0
+PASS row guided,1 5x5 K=7 N=1 max_error=0
+PASS row guided,1 5x5 K=7 N=2 max_error=0
+PASS row guided,1 5x5 K=7 N=4 max_error=0
+PASS tiled 16 5x5 K=7 N=1 max_error=0
+PASS tiled 16 5x5 K=7 N=2 max_error=0
+PASS tiled 16 5x5 K=7 N=4 max_error=0
+PASS tiled 32 5x5 K=7 N=1 max_error=0
+PASS tiled 32 5x5 K=7 N=2 max_error=0
+PASS tiled 32 5x5 K=7 N=4 max_error=0
+PASS tiled 64 5x5 K=7 N=1 max_error=0
+PASS tiled 64 5x5 K=7 N=2 max_error=0
+PASS tiled 64 5x5 K=7 N=4 max_error=0
+PASS row default 5x7 K=1 N=1 max_error=0
+PASS row default 5x7 K=1 N=2 max_error=0
+PASS row default 5x7 K=1 N=4 max_error=0
+PASS column default 5x7 K=1 N=1 max_error=0
+PASS column default 5x7 K=1 N=2 max_error=0
+PASS column default 5x7 K=1 N=4 max_error=0
+PASS persistent default 5x7 K=1 N=1 max_error=0
+PASS persistent default 5x7 K=1 N=2 max_error=0
+PASS persistent default 5x7 K=1 N=4 max_error=0
+PASS persistent_explicit default 5x7 K=1 N=1 max_error=0
+PASS persistent_explicit default 5x7 K=1 N=2 max_error=0
+PASS persistent_explicit default 5x7 K=1 N=4 max_error=0
+PASS row static 5x7 K=1 N=1 max_error=0
+PASS row static 5x7 K=1 N=2 max_error=0
+PASS row static 5x7 K=1 N=4 max_error=0
+PASS row static,1 5x7 K=1 N=1 max_error=0
+PASS row static,1 5x7 K=1 N=2 max_error=0
+PASS row static,1 5x7 K=1 N=4 max_error=0
+PASS row dynamic,1 5x7 K=1 N=1 max_error=0
+PASS row dynamic,1 5x7 K=1 N=2 max_error=0
+PASS row dynamic,1 5x7 K=1 N=4 max_error=0
+PASS row dynamic,16 5x7 K=1 N=1 max_error=0
+PASS row dynamic,16 5x7 K=1 N=2 max_error=0
+PASS row dynamic,16 5x7 K=1 N=4 max_error=0
+PASS row guided,1 5x7 K=1 N=1 max_error=0
+PASS row guided,1 5x7 K=1 N=2 max_error=0
+PASS row guided,1 5x7 K=1 N=4 max_error=0
+PASS tiled 16 5x7 K=1 N=1 max_error=0
+PASS tiled 16 5x7 K=1 N=2 max_error=0
+PASS tiled 16 5x7 K=1 N=4 max_error=0
+PASS tiled 32 5x7 K=1 N=1 max_error=0
+PASS tiled 32 5x7 K=1 N=2 max_error=0
+PASS tiled 32 5x7 K=1 N=4 max_error=0
+PASS tiled 64 5x7 K=1 N=1 max_error=0
+PASS tiled 64 5x7 K=1 N=2 max_error=0
+PASS tiled 64 5x7 K=1 N=4 max_error=0
+PASS row default 5x7 K=2 N=1 max_error=0
+PASS row default 5x7 K=2 N=2 max_error=0
+PASS row default 5x7 K=2 N=4 max_error=0
+PASS column default 5x7 K=2 N=1 max_error=0
+PASS column default 5x7 K=2 N=2 max_error=0
+PASS column default 5x7 K=2 N=4 max_error=0
+PASS persistent default 5x7 K=2 N=1 max_error=0
+PASS persistent default 5x7 K=2 N=2 max_error=0
+PASS persistent default 5x7 K=2 N=4 max_error=0
+PASS persistent_explicit default 5x7 K=2 N=1 max_error=0
+PASS persistent_explicit default 5x7 K=2 N=2 max_error=0
+PASS persistent_explicit default 5x7 K=2 N=4 max_error=0
+PASS row static 5x7 K=2 N=1 max_error=0
+PASS row static 5x7 K=2 N=2 max_error=0
+PASS row static 5x7 K=2 N=4 max_error=0
+PASS row static,1 5x7 K=2 N=1 max_error=0
+PASS row static,1 5x7 K=2 N=2 max_error=0
+PASS row static,1 5x7 K=2 N=4 max_error=0
+PASS row dynamic,1 5x7 K=2 N=1 max_error=0
+PASS row dynamic,1 5x7 K=2 N=2 max_error=0
+PASS row dynamic,1 5x7 K=2 N=4 max_error=0
+PASS row dynamic,16 5x7 K=2 N=1 max_error=0
+PASS row dynamic,16 5x7 K=2 N=2 max_error=0
+PASS row dynamic,16 5x7 K=2 N=4 max_error=0
+PASS row guided,1 5x7 K=2 N=1 max_error=0
+PASS row guided,1 5x7 K=2 N=2 max_error=0
+PASS row guided,1 5x7 K=2 N=4 max_error=0
+PASS tiled 16 5x7 K=2 N=1 max_error=0
+PASS tiled 16 5x7 K=2 N=2 max_error=0
+PASS tiled 16 5x7 K=2 N=4 max_error=0
+PASS tiled 32 5x7 K=2 N=1 max_error=0
+PASS tiled 32 5x7 K=2 N=2 max_error=0
+PASS tiled 32 5x7 K=2 N=4 max_error=0
+PASS tiled 64 5x7 K=2 N=1 max_error=0
+PASS tiled 64 5x7 K=2 N=2 max_error=0
+PASS tiled 64 5x7 K=2 N=4 max_error=0
+PASS row default 5x7 K=7 N=1 max_error=0
+PASS row default 5x7 K=7 N=2 max_error=0
+PASS row default 5x7 K=7 N=4 max_error=0
+PASS column default 5x7 K=7 N=1 max_error=0
+PASS column default 5x7 K=7 N=2 max_error=0
+PASS column default 5x7 K=7 N=4 max_error=0
+PASS persistent default 5x7 K=7 N=1 max_error=0
+PASS persistent default 5x7 K=7 N=2 max_error=0
+PASS persistent default 5x7 K=7 N=4 max_error=0
+PASS persistent_explicit default 5x7 K=7 N=1 max_error=0
+PASS persistent_explicit default 5x7 K=7 N=2 max_error=0
+PASS persistent_explicit default 5x7 K=7 N=4 max_error=0
+PASS row static 5x7 K=7 N=1 max_error=0
+PASS row static 5x7 K=7 N=2 max_error=0
+PASS row static 5x7 K=7 N=4 max_error=0
+PASS row static,1 5x7 K=7 N=1 max_error=0
+PASS row static,1 5x7 K=7 N=2 max_error=0
+PASS row static,1 5x7 K=7 N=4 max_error=0
+PASS row dynamic,1 5x7 K=7 N=1 max_error=0
+PASS row dynamic,1 5x7 K=7 N=2 max_error=0
+PASS row dynamic,1 5x7 K=7 N=4 max_error=0
+PASS row dynamic,16 5x7 K=7 N=1 max_error=0
+PASS row dynamic,16 5x7 K=7 N=2 max_error=0
+PASS row dynamic,16 5x7 K=7 N=4 max_error=0
+PASS row guided,1 5x7 K=7 N=1 max_error=0
+PASS row guided,1 5x7 K=7 N=2 max_error=0
+PASS row guided,1 5x7 K=7 N=4 max_error=0
+PASS tiled 16 5x7 K=7 N=1 max_error=0
+PASS tiled 16 5x7 K=7 N=2 max_error=0
+PASS tiled 16 5x7 K=7 N=4 max_error=0
+PASS tiled 32 5x7 K=7 N=1 max_error=0
+PASS tiled 32 5x7 K=7 N=2 max_error=0
+PASS tiled 32 5x7 K=7 N=4 max_error=0
+PASS tiled 64 5x7 K=7 N=1 max_error=0
+PASS tiled 64 5x7 K=7 N=2 max_error=0
+PASS tiled 64 5x7 K=7 N=4 max_error=0
+PASS row default 35x37 K=1 N=1 max_error=0
+PASS row default 35x37 K=1 N=2 max_error=0
+PASS row default 35x37 K=1 N=4 max_error=0
+PASS column default 35x37 K=1 N=1 max_error=0
+PASS column default 35x37 K=1 N=2 max_error=0
+PASS column default 35x37 K=1 N=4 max_error=0
+PASS persistent default 35x37 K=1 N=1 max_error=0
+PASS persistent default 35x37 K=1 N=2 max_error=0
+PASS persistent default 35x37 K=1 N=4 max_error=0
+PASS persistent_explicit default 35x37 K=1 N=1 max_error=0
+PASS persistent_explicit default 35x37 K=1 N=2 max_error=0
+PASS persistent_explicit default 35x37 K=1 N=4 max_error=0
+PASS row static 35x37 K=1 N=1 max_error=0
+PASS row static 35x37 K=1 N=2 max_error=0
+PASS row static 35x37 K=1 N=4 max_error=0
+PASS row static,1 35x37 K=1 N=1 max_error=0
+PASS row static,1 35x37 K=1 N=2 max_error=0
+PASS row static,1 35x37 K=1 N=4 max_error=0
+PASS row dynamic,1 35x37 K=1 N=1 max_error=0
+PASS row dynamic,1 35x37 K=1 N=2 max_error=0
+PASS row dynamic,1 35x37 K=1 N=4 max_error=0
+PASS row dynamic,16 35x37 K=1 N=1 max_error=0
+PASS row dynamic,16 35x37 K=1 N=2 max_error=0
+PASS row dynamic,16 35x37 K=1 N=4 max_error=0
+PASS row guided,1 35x37 K=1 N=1 max_error=0
+PASS row guided,1 35x37 K=1 N=2 max_error=0
+PASS row guided,1 35x37 K=1 N=4 max_error=0
+PASS tiled 16 35x37 K=1 N=1 max_error=0
+PASS tiled 16 35x37 K=1 N=2 max_error=0
+PASS tiled 16 35x37 K=1 N=4 max_error=0
+PASS tiled 32 35x37 K=1 N=1 max_error=0
+PASS tiled 32 35x37 K=1 N=2 max_error=0
+PASS tiled 32 35x37 K=1 N=4 max_error=0
+PASS tiled 64 35x37 K=1 N=1 max_error=0
+PASS tiled 64 35x37 K=1 N=2 max_error=0
+PASS tiled 64 35x37 K=1 N=4 max_error=0
+PASS row default 35x37 K=2 N=1 max_error=0
+PASS row default 35x37 K=2 N=2 max_error=0
+PASS row default 35x37 K=2 N=4 max_error=0
+PASS column default 35x37 K=2 N=1 max_error=0
+PASS column default 35x37 K=2 N=2 max_error=0
+PASS column default 35x37 K=2 N=4 max_error=0
+PASS persistent default 35x37 K=2 N=1 max_error=0
+PASS persistent default 35x37 K=2 N=2 max_error=0
+PASS persistent default 35x37 K=2 N=4 max_error=0
+PASS persistent_explicit default 35x37 K=2 N=1 max_error=0
+PASS persistent_explicit default 35x37 K=2 N=2 max_error=0
+PASS persistent_explicit default 35x37 K=2 N=4 max_error=0
+PASS row static 35x37 K=2 N=1 max_error=0
+PASS row static 35x37 K=2 N=2 max_error=0
+PASS row static 35x37 K=2 N=4 max_error=0
+PASS row static,1 35x37 K=2 N=1 max_error=0
+PASS row static,1 35x37 K=2 N=2 max_error=0
+PASS row static,1 35x37 K=2 N=4 max_error=0
+PASS row dynamic,1 35x37 K=2 N=1 max_error=0
+PASS row dynamic,1 35x37 K=2 N=2 max_error=0
+PASS row dynamic,1 35x37 K=2 N=4 max_error=0
+PASS row dynamic,16 35x37 K=2 N=1 max_error=0
+PASS row dynamic,16 35x37 K=2 N=2 max_error=0
+PASS row dynamic,16 35x37 K=2 N=4 max_error=0
+PASS row guided,1 35x37 K=2 N=1 max_error=0
+PASS row guided,1 35x37 K=2 N=2 max_error=0
+PASS row guided,1 35x37 K=2 N=4 max_error=0
+PASS tiled 16 35x37 K=2 N=1 max_error=0
+PASS tiled 16 35x37 K=2 N=2 max_error=0
+PASS tiled 16 35x37 K=2 N=4 max_error=0
+PASS tiled 32 35x37 K=2 N=1 max_error=0
+PASS tiled 32 35x37 K=2 N=2 max_error=0
+PASS tiled 32 35x37 K=2 N=4 max_error=0
+PASS tiled 64 35x37 K=2 N=1 max_error=0
+PASS tiled 64 35x37 K=2 N=2 max_error=0
+PASS tiled 64 35x37 K=2 N=4 max_error=0
+PASS row default 35x37 K=7 N=1 max_error=0
+PASS row default 35x37 K=7 N=2 max_error=0
+PASS row default 35x37 K=7 N=4 max_error=0
+PASS column default 35x37 K=7 N=1 max_error=0
+PASS column default 35x37 K=7 N=2 max_error=0
+PASS column default 35x37 K=7 N=4 max_error=0
+PASS persistent default 35x37 K=7 N=1 max_error=0
+PASS persistent default 35x37 K=7 N=2 max_error=0
+PASS persistent default 35x37 K=7 N=4 max_error=0
+PASS persistent_explicit default 35x37 K=7 N=1 max_error=0
+PASS persistent_explicit default 35x37 K=7 N=2 max_error=0
+PASS persistent_explicit default 35x37 K=7 N=4 max_error=0
+PASS row static 35x37 K=7 N=1 max_error=0
+PASS row static 35x37 K=7 N=2 max_error=0
+PASS row static 35x37 K=7 N=4 max_error=0
+PASS row static,1 35x37 K=7 N=1 max_error=0
+PASS row static,1 35x37 K=7 N=2 max_error=0
+PASS row static,1 35x37 K=7 N=4 max_error=0
+PASS row dynamic,1 35x37 K=7 N=1 max_error=0
+PASS row dynamic,1 35x37 K=7 N=2 max_error=0
+PASS row dynamic,1 35x37 K=7 N=4 max_error=0
+PASS row dynamic,16 35x37 K=7 N=1 max_error=0
+PASS row dynamic,16 35x37 K=7 N=2 max_error=0
+PASS row dynamic,16 35x37 K=7 N=4 max_error=0
+PASS row guided,1 35x37 K=7 N=1 max_error=0
+PASS row guided,1 35x37 K=7 N=2 max_error=0
+PASS row guided,1 35x37 K=7 N=4 max_error=0
+PASS tiled 16 35x37 K=7 N=1 max_error=0
+PASS tiled 16 35x37 K=7 N=2 max_error=0
+PASS tiled 16 35x37 K=7 N=4 max_error=0
+PASS tiled 32 35x37 K=7 N=1 max_error=0
+PASS tiled 32 35x37 K=7 N=2 max_error=0
+PASS tiled 32 35x37 K=7 N=4 max_error=0
+PASS tiled 64 35x37 K=7 N=1 max_error=0
+PASS tiled 64 35x37 K=7 N=2 max_error=0
+PASS tiled 64 35x37 K=7 N=4 max_error=0
+PASS persistent default 70x133 K=1 N=1 max_error=0
+PASS persistent default 70x133 K=1 N=2 max_error=0
+PASS persistent default 70x133 K=1 N=4 max_error=0
+PASS persistent_explicit default 70x133 K=1 N=1 max_error=0
+PASS persistent_explicit default 70x133 K=1 N=2 max_error=0
+PASS persistent_explicit default 70x133 K=1 N=4 max_error=0
+PASS tiled 16 70x133 K=1 N=1 max_error=0
+PASS tiled 16 70x133 K=1 N=2 max_error=0
+PASS tiled 16 70x133 K=1 N=4 max_error=0
+PASS tiled 32 70x133 K=1 N=1 max_error=0
+PASS tiled 32 70x133 K=1 N=2 max_error=0
+PASS tiled 32 70x133 K=1 N=4 max_error=0
+PASS tiled 64 70x133 K=1 N=1 max_error=0
+PASS tiled 64 70x133 K=1 N=2 max_error=0
+PASS tiled 64 70x133 K=1 N=4 max_error=0
+PASS persistent default 70x133 K=2 N=1 max_error=0
+PASS persistent default 70x133 K=2 N=2 max_error=0
+PASS persistent default 70x133 K=2 N=4 max_error=0
+PASS persistent_explicit default 70x133 K=2 N=1 max_error=0
+PASS persistent_explicit default 70x133 K=2 N=2 max_error=0
+PASS persistent_explicit default 70x133 K=2 N=4 max_error=0
+PASS tiled 16 70x133 K=2 N=1 max_error=0
+PASS tiled 16 70x133 K=2 N=2 max_error=0
+PASS tiled 16 70x133 K=2 N=4 max_error=0
+PASS tiled 32 70x133 K=2 N=1 max_error=0
+PASS tiled 32 70x133 K=2 N=2 max_error=0
+PASS tiled 32 70x133 K=2 N=4 max_error=0
+PASS tiled 64 70x133 K=2 N=1 max_error=0
+PASS tiled 64 70x133 K=2 N=2 max_error=0
+PASS tiled 64 70x133 K=2 N=4 max_error=0
+PASS persistent default 70x133 K=7 N=1 max_error=0
+PASS persistent default 70x133 K=7 N=2 max_error=0
+PASS persistent default 70x133 K=7 N=4 max_error=0
+PASS persistent_explicit default 70x133 K=7 N=1 max_error=0
+PASS persistent_explicit default 70x133 K=7 N=2 max_error=0
+PASS persistent_explicit default 70x133 K=7 N=4 max_error=0
+PASS tiled 16 70x133 K=7 N=1 max_error=0
+PASS tiled 16 70x133 K=7 N=2 max_error=0
+PASS tiled 16 70x133 K=7 N=4 max_error=0
+PASS tiled 32 70x133 K=7 N=1 max_error=0
+PASS tiled 32 70x133 K=7 N=2 max_error=0
+PASS tiled 32 70x133 K=7 N=4 max_error=0
+PASS tiled 64 70x133 K=7 N=1 max_error=0
+PASS tiled 64 70x133 K=7 N=2 max_error=0
+PASS tiled 64 70x133 K=7 N=4 max_error=0
+All 477 parallel grid tests passed.
+python3 tests/test_convergence.py
+PASS serial 3x3 tol=25.0 cap=2000 N=1 K_actual=1 residual=25 converged=1 max_error=0
+PASS critical 3x3 tol=25.0 cap=2000 N=1 K_actual=1 residual=25 converged=1 max_error=0
+PASS critical 3x3 tol=25.0 cap=2000 N=2 K_actual=1 residual=25 converged=1 max_error=0
+PASS critical 3x3 tol=25.0 cap=2000 N=4 K_actual=1 residual=25 converged=1 max_error=0
+PASS reduction 3x3 tol=25.0 cap=2000 N=1 K_actual=1 residual=25 converged=1 max_error=0
+PASS reduction 3x3 tol=25.0 cap=2000 N=2 K_actual=1 residual=25 converged=1 max_error=0
+PASS reduction 3x3 tol=25.0 cap=2000 N=4 K_actual=1 residual=25 converged=1 max_error=0
+PASS serial 3x3 tol=0.01 cap=2000 N=1 K_actual=2 residual=0 converged=1 max_error=0
+PASS critical 3x3 tol=0.01 cap=2000 N=1 K_actual=2 residual=0 converged=1 max_error=0
+PASS critical 3x3 tol=0.01 cap=2000 N=2 K_actual=2 residual=0 converged=1 max_error=0
+PASS critical 3x3 tol=0.01 cap=2000 N=4 K_actual=2 residual=0 converged=1 max_error=0
+PASS reduction 3x3 tol=0.01 cap=2000 N=1 K_actual=2 residual=0 converged=1 max_error=0
+PASS reduction 3x3 tol=0.01 cap=2000 N=2 K_actual=2 residual=0 converged=1 max_error=0
+PASS reduction 3x3 tol=0.01 cap=2000 N=4 K_actual=2 residual=0 converged=1 max_error=0
+PASS serial 3x3 tol=0.01 cap=1 N=1 K_actual=1 residual=25 converged=0 max_error=0
+PASS critical 3x3 tol=0.01 cap=1 N=1 K_actual=1 residual=25 converged=0 max_error=0
+PASS critical 3x3 tol=0.01 cap=1 N=2 K_actual=1 residual=25 converged=0 max_error=0
+PASS critical 3x3 tol=0.01 cap=1 N=4 K_actual=1 residual=25 converged=0 max_error=0
+PASS reduction 3x3 tol=0.01 cap=1 N=1 K_actual=1 residual=25 converged=0 max_error=0
+PASS reduction 3x3 tol=0.01 cap=1 N=2 K_actual=1 residual=25 converged=0 max_error=0
+PASS reduction 3x3 tol=0.01 cap=1 N=4 K_actual=1 residual=25 converged=0 max_error=0
+PASS serial 5x7 tol=0.1 cap=2000 N=1 K_actual=21 residual=0.083862692 converged=1 max_error=0
+PASS critical 5x7 tol=0.1 cap=2000 N=1 K_actual=21 residual=0.083862692 converged=1 max_error=0
+PASS critical 5x7 tol=0.1 cap=2000 N=2 K_actual=21 residual=0.083862692 converged=1 max_error=0
+PASS critical 5x7 tol=0.1 cap=2000 N=4 K_actual=21 residual=0.083862692 converged=1 max_error=0
+PASS reduction 5x7 tol=0.1 cap=2000 N=1 K_actual=21 residual=0.083862692 converged=1 max_error=0
+PASS reduction 5x7 tol=0.1 cap=2000 N=2 K_actual=21 residual=0.083862692 converged=1 max_error=0
+PASS reduction 5x7 tol=0.1 cap=2000 N=4 K_actual=21 residual=0.083862692 converged=1 max_error=0
+PASS serial 35x37 tol=0.1 cap=7 N=1 K_actual=7 residual=3.49121094 converged=0 max_error=0
+PASS critical 35x37 tol=0.1 cap=7 N=1 K_actual=7 residual=3.49121094 converged=0 max_error=0
+PASS critical 35x37 tol=0.1 cap=7 N=2 K_actual=7 residual=3.49121094 converged=0 max_error=0
+PASS critical 35x37 tol=0.1 cap=7 N=4 K_actual=7 residual=3.49121094 converged=0 max_error=0
+PASS reduction 35x37 tol=0.1 cap=7 N=1 K_actual=7 residual=3.49121094 converged=0 max_error=0
+PASS reduction 35x37 tol=0.1 cap=7 N=2 K_actual=7 residual=3.49121094 converged=0 max_error=0
+PASS reduction 35x37 tol=0.1 cap=7 N=4 K_actual=7 residual=3.49121094 converged=0 max_error=0
+PASS serial 35x37 tol=0.01 cap=2000 N=1 K_actual=706 residual=0.00999761414 converged=1 max_error=0
+PASS critical 35x37 tol=0.01 cap=2000 N=1 K_actual=706 residual=0.00999761414 converged=1 max_error=0
+PASS critical 35x37 tol=0.01 cap=2000 N=2 K_actual=706 residual=0.00999761414 converged=1 max_error=0
+PASS critical 35x37 tol=0.01 cap=2000 N=4 K_actual=706 residual=0.00999761414 converged=1 max_error=0
+PASS reduction 35x37 tol=0.01 cap=2000 N=1 K_actual=706 residual=0.00999761414 converged=1 max_error=0
+PASS reduction 35x37 tol=0.01 cap=2000 N=2 K_actual=706 residual=0.00999761414 converged=1 max_error=0
+PASS reduction 35x37 tol=0.01 cap=2000 N=4 K_actual=706 residual=0.00999761414 converged=1 max_error=0
+PASS serial 35x37 tol=1e-12 cap=2000 N=1 K_actual=2000 residual=5.3385623e-05 converged=0 max_error=0
+PASS critical 35x37 tol=1e-12 cap=2000 N=1 K_actual=2000 residual=5.3385623e-05 converged=0 max_error=0
+PASS critical 35x37 tol=1e-12 cap=2000 N=2 K_actual=2000 residual=5.3385623e-05 converged=0 max_error=0
+PASS critical 35x37 tol=1e-12 cap=2000 N=4 K_actual=2000 residual=5.3385623e-05 converged=0 max_error=0
+PASS reduction 35x37 tol=1e-12 cap=2000 N=1 K_actual=2000 residual=5.3385623e-05 converged=0 max_error=0
+PASS reduction 35x37 tol=1e-12 cap=2000 N=2 K_actual=2000 residual=5.3385623e-05 converged=0 max_error=0
+PASS reduction 35x37 tol=1e-12 cap=2000 N=4 K_actual=2000 residual=5.3385623e-05 converged=0 max_error=0
+All 49 convergence tests and 8 invalid-input tests passed.
+python3 tests/test_adaptive.py
+PASS adaptive 5x7 K=1 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 5x7 K=1 N=2 selected=serial N_actual=1 max_error=0
+PASS adaptive 5x7 K=1 N=4 selected=serial N_actual=1 max_error=0
+PASS adaptive 5x7 K=2 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 5x7 K=2 N=2 selected=serial N_actual=1 max_error=0
+PASS adaptive 5x7 K=2 N=4 selected=serial N_actual=1 max_error=0
+PASS adaptive 5x7 K=7 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 5x7 K=7 N=2 selected=serial N_actual=1 max_error=0
+PASS adaptive 5x7 K=7 N=4 selected=serial N_actual=1 max_error=0
+PASS adaptive 35x37 K=1 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 35x37 K=1 N=2 selected=serial N_actual=1 max_error=0
+PASS adaptive 35x37 K=1 N=4 selected=serial N_actual=1 max_error=0
+PASS adaptive 35x37 K=2 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 35x37 K=2 N=2 selected=serial N_actual=1 max_error=0
+PASS adaptive 35x37 K=2 N=4 selected=serial N_actual=1 max_error=0
+PASS adaptive 35x37 K=7 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 35x37 K=7 N=2 selected=serial N_actual=1 max_error=0
+PASS adaptive 35x37 K=7 N=4 selected=serial N_actual=1 max_error=0
+PASS adaptive 255x255 K=1 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 255x255 K=1 N=2 selected=serial N_actual=1 max_error=0
+PASS adaptive 255x255 K=1 N=4 selected=serial N_actual=1 max_error=0
+PASS adaptive 255x255 K=2 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 255x255 K=2 N=2 selected=serial N_actual=1 max_error=0
+PASS adaptive 255x255 K=2 N=4 selected=serial N_actual=1 max_error=0
+PASS adaptive 255x255 K=7 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 255x255 K=7 N=2 selected=serial N_actual=1 max_error=0
+PASS adaptive 255x255 K=7 N=4 selected=serial N_actual=1 max_error=0
+PASS adaptive 256x256 K=1 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 256x256 K=1 N=2 selected=persistent N_actual=2 max_error=0
+PASS adaptive 256x256 K=1 N=4 selected=persistent N_actual=4 max_error=0
+PASS adaptive 256x256 K=2 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 256x256 K=2 N=2 selected=persistent N_actual=2 max_error=0
+PASS adaptive 256x256 K=2 N=4 selected=persistent N_actual=4 max_error=0
+PASS adaptive 256x256 K=7 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 256x256 K=7 N=2 selected=persistent N_actual=2 max_error=0
+PASS adaptive 256x256 K=7 N=4 selected=persistent N_actual=4 max_error=0
+PASS adaptive 257x257 K=1 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 257x257 K=1 N=2 selected=persistent N_actual=2 max_error=0
+PASS adaptive 257x257 K=1 N=4 selected=persistent N_actual=4 max_error=0
+PASS adaptive 257x257 K=2 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 257x257 K=2 N=2 selected=persistent N_actual=2 max_error=0
+PASS adaptive 257x257 K=2 N=4 selected=persistent N_actual=4 max_error=0
+PASS adaptive 257x257 K=7 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 257x257 K=7 N=2 selected=persistent N_actual=2 max_error=0
+PASS adaptive 257x257 K=7 N=4 selected=persistent N_actual=4 max_error=0
+PASS adaptive 127x513 K=1 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 127x513 K=1 N=2 selected=serial N_actual=1 max_error=0
+PASS adaptive 127x513 K=1 N=4 selected=serial N_actual=1 max_error=0
+PASS adaptive 127x513 K=2 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 127x513 K=2 N=2 selected=serial N_actual=1 max_error=0
+PASS adaptive 127x513 K=2 N=4 selected=serial N_actual=1 max_error=0
+PASS adaptive 127x513 K=7 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 127x513 K=7 N=2 selected=serial N_actual=1 max_error=0
+PASS adaptive 127x513 K=7 N=4 selected=serial N_actual=1 max_error=0
+PASS adaptive 128x512 K=1 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 128x512 K=1 N=2 selected=persistent N_actual=2 max_error=0
+PASS adaptive 128x512 K=1 N=4 selected=persistent N_actual=4 max_error=0
+PASS adaptive 128x512 K=2 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 128x512 K=2 N=2 selected=persistent N_actual=2 max_error=0
+PASS adaptive 128x512 K=2 N=4 selected=persistent N_actual=4 max_error=0
+PASS adaptive 128x512 K=7 N=1 selected=serial N_actual=1 max_error=0
+PASS adaptive 128x512 K=7 N=2 selected=persistent N_actual=2 max_error=0
+PASS adaptive 128x512 K=7 N=4 selected=persistent N_actual=4 max_error=0
+PASS adaptive 255x255 K=7 N=8 selected=serial N_actual=1 max_error=0
+PASS adaptive 256x256 K=7 N=8 selected=persistent N_actual=8 max_error=0
+PASS adaptive 257x257 K=7 N=8 selected=persistent N_actual=8 max_error=0
+PASS adaptive 256x256 K=0 N=4 selected=serial N_actual=1 max_error=0
+All 67 adaptive grid tests passed.
+PASS invalid adaptive --tol .01
+PASS invalid adaptive --schedule dynamic,1
+PASS invalid adaptive --tile 16
+PASS invalid adaptive --threads 0
+All 4 adaptive invalid-input tests passed.
+python3 tests/test_adaptive_rule.py
+Adaptive rule selection and training provenance tests passed.
+python3 tests/test_functional.py
+PASS serial 3x3 N=1 avg=25 max=25 change=0
+PASS data 3x3 N=1 avg=25 max=25 change=0
+PASS sections 3x3 N=1 avg=25 max=25 change=0
+PASS data 3x3 N=2 avg=25 max=25 change=0
+PASS sections 3x3 N=2 avg=25 max=25 change=0
+PASS data 3x3 N=3 avg=25 max=25 change=0
+PASS sections 3x3 N=3 avg=25 max=25 change=0
+PASS data 3x3 N=4 avg=25 max=25 change=0
+PASS sections 3x3 N=4 avg=25 max=25 change=0
+PASS data 3x3 N=8 avg=25 max=25 change=0
+PASS sections 3x3 N=8 avg=25 max=25 change=0
+PASS serial 5x7 N=1 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS data 5x7 N=1 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS sections 5x7 N=1 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS data 5x7 N=2 avg=33.004418260991017 max=64.981024129132493 change=4.7135397807096524e-09
+PASS sections 5x7 N=2 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS data 5x7 N=3 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS sections 5x7 N=3 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS data 5x7 N=4 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS sections 5x7 N=4 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS data 5x7 N=8 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS sections 5x7 N=8 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS serial 35x37 N=1 avg=13.344430004180825 max=88.75451181872188 change=69.595523741137058
+PASS data 35x37 N=1 avg=13.344430004180825 max=88.75451181872188 change=69.595523741137058
+PASS sections 35x37 N=1 avg=13.344430004180825 max=88.75451181872188 change=69.595523741137058
+PASS data 35x37 N=2 avg=13.344430004180792 max=88.75451181872188 change=69.595523741137114
+PASS sections 35x37 N=2 avg=13.344430004180825 max=88.75451181872188 change=69.595523741137058
+PASS data 35x37 N=3 avg=13.344430004180779 max=88.75451181872188 change=69.5955237411371
+PASS sections 35x37 N=3 avg=13.344430004180825 max=88.75451181872188 change=69.595523741137058
+PASS data 35x37 N=4 avg=13.34443000418077 max=88.75451181872188 change=69.595523741137143
+PASS sections 35x37 N=4 avg=13.344430004180825 max=88.75451181872188 change=69.595523741137058
+PASS data 35x37 N=8 avg=13.344430004180776 max=88.75451181872188 change=69.595523741137157
+PASS sections 35x37 N=8 avg=13.344430004180825 max=88.75451181872188 change=69.595523741137058
+All 33 diagnostic statistics tests passed.
+PASS precomputed diagnostic input serial N=1
+PASS precomputed diagnostic input data N=3
+PASS precomputed diagnostic input sections N=3
+PASS reject mismatched precomputed dimensions
+PASS instrumented sections
+PASS invalid diagnostic --version serial --threads 2
+PASS invalid diagnostic --version data --threads 0
+PASS invalid diagnostic --rows 2
+PASS invalid diagnostic --repeat 0
+PASS invalid diagnostic --profile
+PASS invalid diagnostic --version data --instrument
+PASS invalid diagnostic --version sections --instrument --repeat 2
+All 7 diagnostic invalid-input tests passed.
+python3 tests/test_false_sharing.py
+PASS aligned 35x66 K=1 N=1 shared=0 max_error=0
+PASS split 35x66 K=1 N=1 shared=0 max_error=0
+PASS aligned 35x66 K=2 N=1 shared=0 max_error=0
+PASS split 35x66 K=2 N=1 shared=0 max_error=0
+PASS aligned 35x66 K=7 N=1 shared=0 max_error=0
+PASS split 35x66 K=7 N=1 shared=0 max_error=0
+PASS aligned 35x66 K=1 N=2 shared=0 max_error=0
+PASS split 35x66 K=1 N=2 shared=1 max_error=0
+PASS aligned 35x66 K=2 N=2 shared=0 max_error=0
+PASS split 35x66 K=2 N=2 shared=1 max_error=0
+PASS aligned 35x66 K=7 N=2 shared=0 max_error=0
+PASS split 35x66 K=7 N=2 shared=1 max_error=0
+PASS aligned 35x66 K=1 N=4 shared=0 max_error=0
+PASS split 35x66 K=1 N=4 shared=3 max_error=0
+PASS aligned 35x66 K=2 N=4 shared=0 max_error=0
+PASS split 35x66 K=2 N=4 shared=3 max_error=0
+PASS aligned 35x66 K=7 N=4 shared=0 max_error=0
+PASS split 35x66 K=7 N=4 shared=3 max_error=0
+PASS aligned 35x66 K=1 N=8 shared=0 max_error=0
+PASS split 35x66 K=1 N=8 shared=7 max_error=0
+PASS aligned 35x66 K=2 N=8 shared=0 max_error=0
+PASS split 35x66 K=2 N=8 shared=7 max_error=0
+PASS aligned 35x66 K=7 N=8 shared=0 max_error=0
+PASS split 35x66 K=7 N=8 shared=7 max_error=0
+PASS aligned 70x130 K=1 N=1 shared=0 max_error=0
+PASS split 70x130 K=1 N=1 shared=0 max_error=0
+PASS aligned 70x130 K=2 N=1 shared=0 max_error=0
+PASS split 70x130 K=2 N=1 shared=0 max_error=0
+PASS aligned 70x130 K=7 N=1 shared=0 max_error=0
+PASS split 70x130 K=7 N=1 shared=0 max_error=0
+PASS aligned 70x130 K=1 N=2 shared=0 max_error=0
+PASS split 70x130 K=1 N=2 shared=1 max_error=0
+PASS aligned 70x130 K=2 N=2 shared=0 max_error=0
+PASS split 70x130 K=2 N=2 shared=1 max_error=0
+PASS aligned 70x130 K=7 N=2 shared=0 max_error=0
+PASS split 70x130 K=7 N=2 shared=1 max_error=0
+PASS aligned 70x130 K=1 N=4 shared=0 max_error=0
+PASS split 70x130 K=1 N=4 shared=3 max_error=0
+PASS aligned 70x130 K=2 N=4 shared=0 max_error=0
+PASS split 70x130 K=2 N=4 shared=3 max_error=0
+PASS aligned 70x130 K=7 N=4 shared=0 max_error=0
+PASS split 70x130 K=7 N=4 shared=3 max_error=0
+PASS aligned 70x130 K=1 N=8 shared=0 max_error=0
+PASS split 70x130 K=1 N=8 shared=7 max_error=0
+PASS aligned 70x130 K=2 N=8 shared=0 max_error=0
+PASS split 70x130 K=2 N=8 shared=7 max_error=0
+PASS aligned 70x130 K=7 N=8 shared=0 max_error=0
+PASS split 70x130 K=7 N=8 shared=7 max_error=0
+PASS invalid bad 35 66 7 4 1
+PASS invalid aligned 35 65 7 4 1
+PASS invalid split 35 66 7 0 1
+PASS invalid aligned 35 66 0 4 1
+All 48 false-sharing grid tests and 4 invalid-input tests passed.
+python3 tests/test_fused.py
+PASS fused 3x3 N=1 avg=25 max=25 change=0
+PASS fused 3x3 N=2 avg=25 max=25 change=0
+PASS fused 3x3 N=3 avg=25 max=25 change=0
+PASS fused 3x3 N=4 avg=25 max=25 change=0
+PASS fused 3x3 N=8 avg=25 max=25 change=0
+PASS fused 5x7 N=1 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS fused 5x7 N=2 avg=33.004418260991017 max=64.981024129132493 change=4.7135397807096524e-09
+PASS fused 5x7 N=3 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS fused 5x7 N=4 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS fused 5x7 N=8 avg=33.004418260991024 max=64.981024129132493 change=4.7135397807096524e-09
+PASS fused 35x37 N=1 avg=13.344430004180825 max=88.75451181872188 change=69.595523741137058
+PASS fused 35x37 N=2 avg=13.344430004180792 max=88.75451181872188 change=69.595523741137114
+PASS fused 35x37 N=3 avg=13.344430004180779 max=88.75451181872188 change=69.5955237411371
+PASS fused 35x37 N=4 avg=13.34443000418077 max=88.75451181872188 change=69.595523741137143
+PASS fused 35x37 N=8 avg=13.344430004180774 max=88.75451181872188 change=69.595523741137143
+All 15 fused diagnostic statistics tests passed.
+PASS precomputed fused input N=1
+PASS precomputed fused input N=3
+PASS precomputed fused input N=8
+All 3 precomputed fused input tests passed.
+PASS invalid fused --threads 0
+PASS invalid fused --repeat 0
+PASS invalid fused --instrument
+PASS invalid fused --profile
+PASS invalid fused --prepare not_created.bin
+All 5 fused invalid-input tests passed.
+python3 tests/test_buffers.py
+PASS both buffers serial 5x7 K=0 N=1  current_error=0 previous_error=0
+PASS both buffers row 5x7 K=0 N=1  current_error=0 previous_error=0
+PASS both buffers row 5x7 K=0 N=4  current_error=0 previous_error=0
+PASS both buffers column 5x7 K=0 N=1  current_error=0 previous_error=0
+PASS both buffers column 5x7 K=0 N=4  current_error=0 previous_error=0
+PASS both buffers persistent 5x7 K=0 N=1  current_error=0 previous_error=0
+PASS both buffers persistent 5x7 K=0 N=4  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 5x7 K=0 N=1  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 5x7 K=0 N=4  current_error=0 previous_error=0
+PASS both buffers row 5x7 K=0 N=4 --schedule static current_error=0 previous_error=0
+PASS both buffers row 5x7 K=0 N=4 --schedule static,1 current_error=0 previous_error=0
+PASS both buffers row 5x7 K=0 N=4 --schedule dynamic,1 current_error=0 previous_error=0
+PASS both buffers row 5x7 K=0 N=4 --schedule dynamic,16 current_error=0 previous_error=0
+PASS both buffers row 5x7 K=0 N=4 --schedule guided,1 current_error=0 previous_error=0
+PASS both buffers tiled 5x7 K=0 N=4 --tile 16 current_error=0 previous_error=0
+PASS both buffers tiled 5x7 K=0 N=4 --tile 32 current_error=0 previous_error=0
+PASS both buffers tiled 5x7 K=0 N=4 --tile 64 current_error=0 previous_error=0
+PASS both buffers adaptive 5x7 K=0 N=4  current_error=0 previous_error=0
+PASS both buffers serial 5x7 K=1 N=1  current_error=0 previous_error=0
+PASS both buffers row 5x7 K=1 N=1  current_error=0 previous_error=0
+PASS both buffers row 5x7 K=1 N=4  current_error=0 previous_error=0
+PASS both buffers column 5x7 K=1 N=1  current_error=0 previous_error=0
+PASS both buffers column 5x7 K=1 N=4  current_error=0 previous_error=0
+PASS both buffers persistent 5x7 K=1 N=1  current_error=0 previous_error=0
+PASS both buffers persistent 5x7 K=1 N=4  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 5x7 K=1 N=1  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 5x7 K=1 N=4  current_error=0 previous_error=0
+PASS both buffers row 5x7 K=1 N=4 --schedule static current_error=0 previous_error=0
+PASS both buffers row 5x7 K=1 N=4 --schedule static,1 current_error=0 previous_error=0
+PASS both buffers row 5x7 K=1 N=4 --schedule dynamic,1 current_error=0 previous_error=0
+PASS both buffers row 5x7 K=1 N=4 --schedule dynamic,16 current_error=0 previous_error=0
+PASS both buffers row 5x7 K=1 N=4 --schedule guided,1 current_error=0 previous_error=0
+PASS both buffers tiled 5x7 K=1 N=4 --tile 16 current_error=0 previous_error=0
+PASS both buffers tiled 5x7 K=1 N=4 --tile 32 current_error=0 previous_error=0
+PASS both buffers tiled 5x7 K=1 N=4 --tile 64 current_error=0 previous_error=0
+PASS both buffers adaptive 5x7 K=1 N=4  current_error=0 previous_error=0
+PASS both buffers serial 5x7 K=2 N=1  current_error=0 previous_error=0
+PASS both buffers row 5x7 K=2 N=1  current_error=0 previous_error=0
+PASS both buffers row 5x7 K=2 N=4  current_error=0 previous_error=0
+PASS both buffers column 5x7 K=2 N=1  current_error=0 previous_error=0
+PASS both buffers column 5x7 K=2 N=4  current_error=0 previous_error=0
+PASS both buffers persistent 5x7 K=2 N=1  current_error=0 previous_error=0
+PASS both buffers persistent 5x7 K=2 N=4  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 5x7 K=2 N=1  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 5x7 K=2 N=4  current_error=0 previous_error=0
+PASS both buffers row 5x7 K=2 N=4 --schedule static current_error=0 previous_error=0
+PASS both buffers row 5x7 K=2 N=4 --schedule static,1 current_error=0 previous_error=0
+PASS both buffers row 5x7 K=2 N=4 --schedule dynamic,1 current_error=0 previous_error=0
+PASS both buffers row 5x7 K=2 N=4 --schedule dynamic,16 current_error=0 previous_error=0
+PASS both buffers row 5x7 K=2 N=4 --schedule guided,1 current_error=0 previous_error=0
+PASS both buffers tiled 5x7 K=2 N=4 --tile 16 current_error=0 previous_error=0
+PASS both buffers tiled 5x7 K=2 N=4 --tile 32 current_error=0 previous_error=0
+PASS both buffers tiled 5x7 K=2 N=4 --tile 64 current_error=0 previous_error=0
+PASS both buffers adaptive 5x7 K=2 N=4  current_error=0 previous_error=0
+PASS both buffers serial 5x7 K=7 N=1  current_error=0 previous_error=0
+PASS both buffers row 5x7 K=7 N=1  current_error=0 previous_error=0
+PASS both buffers row 5x7 K=7 N=4  current_error=0 previous_error=0
+PASS both buffers column 5x7 K=7 N=1  current_error=0 previous_error=0
+PASS both buffers column 5x7 K=7 N=4  current_error=0 previous_error=0
+PASS both buffers persistent 5x7 K=7 N=1  current_error=0 previous_error=0
+PASS both buffers persistent 5x7 K=7 N=4  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 5x7 K=7 N=1  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 5x7 K=7 N=4  current_error=0 previous_error=0
+PASS both buffers row 5x7 K=7 N=4 --schedule static current_error=0 previous_error=0
+PASS both buffers row 5x7 K=7 N=4 --schedule static,1 current_error=0 previous_error=0
+PASS both buffers row 5x7 K=7 N=4 --schedule dynamic,1 current_error=0 previous_error=0
+PASS both buffers row 5x7 K=7 N=4 --schedule dynamic,16 current_error=0 previous_error=0
+PASS both buffers row 5x7 K=7 N=4 --schedule guided,1 current_error=0 previous_error=0
+PASS both buffers tiled 5x7 K=7 N=4 --tile 16 current_error=0 previous_error=0
+PASS both buffers tiled 5x7 K=7 N=4 --tile 32 current_error=0 previous_error=0
+PASS both buffers tiled 5x7 K=7 N=4 --tile 64 current_error=0 previous_error=0
+PASS both buffers adaptive 5x7 K=7 N=4  current_error=0 previous_error=0
+PASS both buffers serial 35x37 K=0 N=1  current_error=0 previous_error=0
+PASS both buffers row 35x37 K=0 N=1  current_error=0 previous_error=0
+PASS both buffers row 35x37 K=0 N=4  current_error=0 previous_error=0
+PASS both buffers column 35x37 K=0 N=1  current_error=0 previous_error=0
+PASS both buffers column 35x37 K=0 N=4  current_error=0 previous_error=0
+PASS both buffers persistent 35x37 K=0 N=1  current_error=0 previous_error=0
+PASS both buffers persistent 35x37 K=0 N=4  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 35x37 K=0 N=1  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 35x37 K=0 N=4  current_error=0 previous_error=0
+PASS both buffers row 35x37 K=0 N=4 --schedule static current_error=0 previous_error=0
+PASS both buffers row 35x37 K=0 N=4 --schedule static,1 current_error=0 previous_error=0
+PASS both buffers row 35x37 K=0 N=4 --schedule dynamic,1 current_error=0 previous_error=0
+PASS both buffers row 35x37 K=0 N=4 --schedule dynamic,16 current_error=0 previous_error=0
+PASS both buffers row 35x37 K=0 N=4 --schedule guided,1 current_error=0 previous_error=0
+PASS both buffers tiled 35x37 K=0 N=4 --tile 16 current_error=0 previous_error=0
+PASS both buffers tiled 35x37 K=0 N=4 --tile 32 current_error=0 previous_error=0
+PASS both buffers tiled 35x37 K=0 N=4 --tile 64 current_error=0 previous_error=0
+PASS both buffers adaptive 35x37 K=0 N=4  current_error=0 previous_error=0
+PASS both buffers serial 35x37 K=1 N=1  current_error=0 previous_error=0
+PASS both buffers row 35x37 K=1 N=1  current_error=0 previous_error=0
+PASS both buffers row 35x37 K=1 N=4  current_error=0 previous_error=0
+PASS both buffers column 35x37 K=1 N=1  current_error=0 previous_error=0
+PASS both buffers column 35x37 K=1 N=4  current_error=0 previous_error=0
+PASS both buffers persistent 35x37 K=1 N=1  current_error=0 previous_error=0
+PASS both buffers persistent 35x37 K=1 N=4  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 35x37 K=1 N=1  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 35x37 K=1 N=4  current_error=0 previous_error=0
+PASS both buffers row 35x37 K=1 N=4 --schedule static current_error=0 previous_error=0
+PASS both buffers row 35x37 K=1 N=4 --schedule static,1 current_error=0 previous_error=0
+PASS both buffers row 35x37 K=1 N=4 --schedule dynamic,1 current_error=0 previous_error=0
+PASS both buffers row 35x37 K=1 N=4 --schedule dynamic,16 current_error=0 previous_error=0
+PASS both buffers row 35x37 K=1 N=4 --schedule guided,1 current_error=0 previous_error=0
+PASS both buffers tiled 35x37 K=1 N=4 --tile 16 current_error=0 previous_error=0
+PASS both buffers tiled 35x37 K=1 N=4 --tile 32 current_error=0 previous_error=0
+PASS both buffers tiled 35x37 K=1 N=4 --tile 64 current_error=0 previous_error=0
+PASS both buffers adaptive 35x37 K=1 N=4  current_error=0 previous_error=0
+PASS both buffers serial 35x37 K=2 N=1  current_error=0 previous_error=0
+PASS both buffers row 35x37 K=2 N=1  current_error=0 previous_error=0
+PASS both buffers row 35x37 K=2 N=4  current_error=0 previous_error=0
+PASS both buffers column 35x37 K=2 N=1  current_error=0 previous_error=0
+PASS both buffers column 35x37 K=2 N=4  current_error=0 previous_error=0
+PASS both buffers persistent 35x37 K=2 N=1  current_error=0 previous_error=0
+PASS both buffers persistent 35x37 K=2 N=4  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 35x37 K=2 N=1  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 35x37 K=2 N=4  current_error=0 previous_error=0
+PASS both buffers row 35x37 K=2 N=4 --schedule static current_error=0 previous_error=0
+PASS both buffers row 35x37 K=2 N=4 --schedule static,1 current_error=0 previous_error=0
+PASS both buffers row 35x37 K=2 N=4 --schedule dynamic,1 current_error=0 previous_error=0
+PASS both buffers row 35x37 K=2 N=4 --schedule dynamic,16 current_error=0 previous_error=0
+PASS both buffers row 35x37 K=2 N=4 --schedule guided,1 current_error=0 previous_error=0
+PASS both buffers tiled 35x37 K=2 N=4 --tile 16 current_error=0 previous_error=0
+PASS both buffers tiled 35x37 K=2 N=4 --tile 32 current_error=0 previous_error=0
+PASS both buffers tiled 35x37 K=2 N=4 --tile 64 current_error=0 previous_error=0
+PASS both buffers adaptive 35x37 K=2 N=4  current_error=0 previous_error=0
+PASS both buffers serial 35x37 K=7 N=1  current_error=0 previous_error=0
+PASS both buffers row 35x37 K=7 N=1  current_error=0 previous_error=0
+PASS both buffers row 35x37 K=7 N=4  current_error=0 previous_error=0
+PASS both buffers column 35x37 K=7 N=1  current_error=0 previous_error=0
+PASS both buffers column 35x37 K=7 N=4  current_error=0 previous_error=0
+PASS both buffers persistent 35x37 K=7 N=1  current_error=0 previous_error=0
+PASS both buffers persistent 35x37 K=7 N=4  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 35x37 K=7 N=1  current_error=0 previous_error=0
+PASS both buffers persistent_explicit 35x37 K=7 N=4  current_error=0 previous_error=0
+PASS both buffers row 35x37 K=7 N=4 --schedule static current_error=0 previous_error=0
+PASS both buffers row 35x37 K=7 N=4 --schedule static,1 current_error=0 previous_error=0
+PASS both buffers row 35x37 K=7 N=4 --schedule dynamic,1 current_error=0 previous_error=0
+PASS both buffers row 35x37 K=7 N=4 --schedule dynamic,16 current_error=0 previous_error=0
+PASS both buffers row 35x37 K=7 N=4 --schedule guided,1 current_error=0 previous_error=0
+PASS both buffers tiled 35x37 K=7 N=4 --tile 16 current_error=0 previous_error=0
+PASS both buffers tiled 35x37 K=7 N=4 --tile 32 current_error=0 previous_error=0
+PASS both buffers tiled 35x37 K=7 N=4 --tile 64 current_error=0 previous_error=0
+PASS both buffers adaptive 35x37 K=7 N=4  current_error=0 previous_error=0
+PASS both buffers adaptive 256x256 K=0 N=4  current_error=0 previous_error=0
+PASS both buffers adaptive 256x256 K=1 N=4  current_error=0 previous_error=0
+PASS both buffers adaptive 256x256 K=2 N=4  current_error=0 previous_error=0
+PASS both buffers adaptive 256x256 K=7 N=4  current_error=0 previous_error=0
+PASS both buffers serial 3x3 K=1 N=1 --tol 25.0 current_error=0 previous_error=0
+PASS both buffers critical 3x3 K=1 N=1 --tol 25.0 current_error=0 previous_error=0
+PASS both buffers critical 3x3 K=1 N=4 --tol 25.0 current_error=0 previous_error=0
+PASS both buffers reduction 3x3 K=1 N=1 --tol 25.0 current_error=0 previous_error=0
+PASS both buffers reduction 3x3 K=1 N=4 --tol 25.0 current_error=0 previous_error=0
+PASS both buffers serial 3x3 K=2 N=1 --tol 0.01 current_error=0 previous_error=0
+PASS both buffers critical 3x3 K=2 N=1 --tol 0.01 current_error=0 previous_error=0
+PASS both buffers critical 3x3 K=2 N=4 --tol 0.01 current_error=0 previous_error=0
+PASS both buffers reduction 3x3 K=2 N=1 --tol 0.01 current_error=0 previous_error=0
+PASS both buffers reduction 3x3 K=2 N=4 --tol 0.01 current_error=0 previous_error=0
+PASS both buffers serial 35x37 K=7 N=1 --tol 0.1 current_error=0 previous_error=0
+PASS both buffers critical 35x37 K=7 N=1 --tol 0.1 current_error=0 previous_error=0
+PASS both buffers critical 35x37 K=7 N=4 --tol 0.1 current_error=0 previous_error=0
+PASS both buffers reduction 35x37 K=7 N=1 --tol 0.1 current_error=0 previous_error=0
+PASS both buffers reduction 35x37 K=7 N=4 --tol 0.1 current_error=0 previous_error=0
+PASS both buffers serial 5x7 K=21 N=1 --tol 0.1 current_error=0 previous_error=0
+PASS both buffers critical 5x7 K=21 N=1 --tol 0.1 current_error=0 previous_error=0
+PASS both buffers critical 5x7 K=21 N=4 --tol 0.1 current_error=0 previous_error=0
+PASS both buffers reduction 5x7 K=21 N=1 --tol 0.1 current_error=0 previous_error=0
+PASS both buffers reduction 5x7 K=21 N=4 --tol 0.1 current_error=0 previous_error=0
+All 168 two-buffer grid tests, 3 invalid-input tests and 1 profiling-mode check passed.

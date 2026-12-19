@@ -16,13 +16,14 @@ The bound experiments used `taskset -c 0-7`, `OMP_DYNAMIC=FALSE`, `OMP_PLACES=th
 - `false_sharing.c` — Controlled column-block Jacobi experiment with aligned and split cache lines.
 - `adaptive-rule.json`, `adaptive_rule.h` — Frozen adaptive rule, its training measurements and the compiled threshold.
 - `scripts/` — Benchmark and profiling runners, residual history and section trace collection, and plotting scripts.
-- `tests/` — Serial, parallel, convergence, adaptive and diagnostic correctness tests.
+- `tests/` — Serial, parallel, convergence, adaptive, diagnostic, false-sharing and two-buffer correctness tests.
 - `hardware/` — CPU topology, cache sizes, compiler, kernel, affinity and initial perf capability checks.
 - `results/serial/`, `results/basic/` and `results/basic_bound/` — Serial correctness results and heatmaps for K = 1, 20 and 100; initial and bound OpenMP scaling.
 - `results/loop/`, `results/schedule/` and `results/tile/` — Loop ordering, scheduling and spatial tiling comparisons (Task 2).
 - `results/persistent/` and `results/barrier/` — Persistent regions and implicit/explicit barrier comparisons (Task 3).
 - `results/convergence/` — Critical vs. reduction, convergence histories and matched fixed-step measurements (Task 4).
 - `results/scaling/`, `results/break_even/` and `results/adaptive/` — Strong scaling, break-even point and adaptive execution with the frozen threshold of 256 (Task 5).
+- `results/buffers/` — Correctness test log for both Jacobi buffers.
 - `results/fused/` — Separate optional one-pass diagnostics comparison, including G=2048 profiles.
 - `results/false_sharing/` — Supplemental alignment comparison, with warm-ups, trials, correctness output and plot.
 - `results/functional/` — Serial, data-parallel and sections diagnostics on identical grid snapshots (Task 6), including section traces and raw perf logs.
@@ -34,6 +35,18 @@ The bound experiments used `taskset -c 0-7`, `OMP_DYNAMIC=FALSE`, `OMP_PLACES=th
 2. **Convergence:** `serial`, `critical` and `reduction` support a residual tolerance and a cap of 2000 steps. The actual iteration count and final residual are recorded.
 3. **Functional parallelism:** `serial`, `data` and `sections` compute average temperature, maximum temperature and total change between two consecutive snapshots. The diagnostic timing excludes the heat solve.
 
+## Two-Buffer Validation
+
+Normal solver runs now compare both the current and previous buffers with their corresponding serial reference grids. The final-grid error is reported as `max_error` and the previous-grid error as `previous_max_error`. At K=0 both buffers represent the initial grid. Use `--dump-previous FILE` to export the previous grid; when using both dump options, specify different output files.
+
+```bash
+make test-buffers
+./heat --version persistent --rows 35 --cols 37 --steps 7 --threads 4 \
+    --dump /tmp/current.csv --dump-previous /tmp/previous.csv
+```
+
+All 168 two-buffer grid tests passed with zero error in both grids against the independent Python reference. The three invalid-input tests and the profiling-mode check also passed (see `results/buffers/tests.txt`). This validation was added after the performance experiments. The extra reference checks and dumps are outside the timed interval and are not performed in profiling mode; the timed solver implementations and archived timing results are unchanged.
+
 ## Useful Commands
 
 ```bash
@@ -42,6 +55,7 @@ sudo apt install build-essential python3 python3-numpy python3-matplotlib linux-
 # Build and verify
 make
 make test
+make test-buffers
 ./heat --help
 ./heat --diagnostic --help
 

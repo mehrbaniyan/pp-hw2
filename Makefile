@@ -12,12 +12,15 @@ heat: heat.c Makefile adaptive_rule.h
 false_sharing: false_sharing.c Makefile
 	$(CC) $(CFLAGS) $< -o $@ $(LDLIBS)
 
-.PHONY: test-false-sharing test-fused
+.PHONY: test-false-sharing test-fused test-buffers
 test-false-sharing: false_sharing
 	$(PYTHON) tests/test_false_sharing.py
 
 test-fused: heat
 	$(PYTHON) tests/test_fused.py
+
+test-buffers: heat
+	$(PYTHON) tests/test_buffers.py
 
 test: heat false_sharing
 	$(PYTHON) tests/test_serial.py
@@ -28,6 +31,7 @@ test: heat false_sharing
 	$(PYTHON) tests/test_functional.py
 	$(PYTHON) tests/test_false_sharing.py
 	$(PYTHON) tests/test_fused.py
+	$(PYTHON) tests/test_buffers.py
 
 clean:
 	rm -f heat false_sharing
