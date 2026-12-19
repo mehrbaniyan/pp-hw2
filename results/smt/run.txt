@@ -1,0 +1,113 @@
+Allowed CPUs: [0, 1, 2, 3, 4, 5, 6, 7]
+# The following is the parsable format, which can be fed to other
+# programs. Each different item in every column has an unique ID
+# starting usually from zero.
+# CPU,Core,Socket
+0,0,0
+1,0,0
+2,1,0
+3,1,0
+4,2,0
+5,2,0
+6,3,0
+7,3,0
+OMP_DYNAMIC=FALSE OMP_PROC_BIND=spread OMP_PLACES=explicit OMP_WAIT_POLICY=unset
+2_separate: cores=2 cpus=0,2
+thread=0 affinity=0
+thread=1 affinity=2
+version=persistent rows=35 cols=37 K_actual=7 N_requested=2 N_actual=2 repeat=1 time_s=0.000166751 checksum=7141.50390625 max_error=0 ok=1 schedule=static chunk=NA previous_max_error=0
+PASS
+2_siblings: cores=1 cpus=0,1
+thread=0 affinity=0
+thread=1 affinity=1
+version=persistent rows=35 cols=37 K_actual=7 N_requested=2 N_actual=2 repeat=1 time_s=0.000141818 checksum=7141.50390625 max_error=0 ok=1 schedule=static chunk=NA previous_max_error=0
+PASS
+4_separate: cores=4 cpus=0,2,4,6
+thread=0 affinity=0
+thread=1 affinity=2
+thread=2 affinity=4
+thread=3 affinity=6
+version=persistent rows=35 cols=37 K_actual=7 N_requested=4 N_actual=4 repeat=1 time_s=0.000415182 checksum=7141.50390625 max_error=0 ok=1 schedule=static chunk=NA previous_max_error=0
+PASS
+4_siblings: cores=2 cpus=0,1,2,3
+thread=0 affinity=0
+thread=1 affinity=1
+thread=2 affinity=2
+thread=3 affinity=3
+version=persistent rows=35 cols=37 K_actual=7 N_requested=4 N_actual=4 repeat=1 time_s=0.000275658 checksum=7141.50390625 max_error=0 ok=1 schedule=static chunk=NA previous_max_error=0
+PASS
+8_all: cores=4 cpus=0,1,2,3,4,5,6,7
+thread=0 affinity=0
+thread=1 affinity=1
+thread=2 affinity=2
+thread=3 affinity=3
+thread=4 affinity=4
+thread=5 affinity=5
+thread=6 affinity=6
+thread=7 affinity=7
+version=persistent rows=35 cols=37 K_actual=7 N_requested=8 N_actual=8 repeat=1 time_s=0.000608761 checksum=7141.50390625 max_error=0 ok=1 schedule=static chunk=NA previous_max_error=0
+PASS
+All 5 placement and two-buffer checks passed.
+placement=2_separate cores=2 cpus=0,2 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=1 run=0 time_s=0.003496282 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_siblings cores=1 cpus=0,1 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=1 run=0 time_s=0.005857022 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_separate cores=4 cpus=0,2,4,6 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=1 run=0 time_s=0.002757671 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_siblings cores=2 cpus=0,1,2,3 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=1 run=0 time_s=0.003780216 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=8_all cores=4 cpus=0,1,2,3,4,5,6,7 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=8 N_actual=8 schedule=static mode=fixed repeat=1 run=0 time_s=0.003294426 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+G=256: common repeat count 127
+placement=2_separate cores=2 cpus=0,2 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=127 run=1 time_s=0.003666375 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_siblings cores=1 cpus=0,1 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=127 run=1 time_s=0.003236961 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_separate cores=4 cpus=0,2,4,6 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=127 run=1 time_s=0.002297372 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_siblings cores=2 cpus=0,1,2,3 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=127 run=1 time_s=0.002944539 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=8_all cores=4 cpus=0,1,2,3,4,5,6,7 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=8 N_actual=8 schedule=static mode=fixed repeat=127 run=1 time_s=0.002006605 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=8_all cores=4 cpus=0,1,2,3,4,5,6,7 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=8 N_actual=8 schedule=static mode=fixed repeat=127 run=2 time_s=0.001976190 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_siblings cores=2 cpus=0,1,2,3 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=127 run=2 time_s=0.003034846 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_separate cores=4 cpus=0,2,4,6 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=127 run=2 time_s=0.002713349 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_siblings cores=1 cpus=0,1 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=127 run=2 time_s=0.003469246 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_separate cores=2 cpus=0,2 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=127 run=2 time_s=0.003081651 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_separate cores=2 cpus=0,2 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=127 run=3 time_s=0.003279834 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_siblings cores=1 cpus=0,1 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=127 run=3 time_s=0.003421872 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_separate cores=4 cpus=0,2,4,6 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=127 run=3 time_s=0.002728268 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_siblings cores=2 cpus=0,1,2,3 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=127 run=3 time_s=0.002504907 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=8_all cores=4 cpus=0,1,2,3,4,5,6,7 version=persistent rows=256 cols=256 K_requested=100 K_actual=100 N_requested=8 N_actual=8 schedule=static mode=fixed repeat=127 run=3 time_s=0.001888766 checksum=153883.01063232258 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_separate cores=2 cpus=0,2 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=1 run=0 time_s=0.012762012 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_siblings cores=1 cpus=0,1 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=1 run=0 time_s=0.012018464 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_separate cores=4 cpus=0,2,4,6 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=1 run=0 time_s=0.010049038 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_siblings cores=2 cpus=0,1,2,3 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=1 run=0 time_s=0.012449646 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=8_all cores=4 cpus=0,1,2,3,4,5,6,7 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=8 N_actual=8 schedule=static mode=fixed repeat=1 run=0 time_s=0.007791895 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+G=512: common repeat count 45
+placement=2_separate cores=2 cpus=0,2 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=45 run=1 time_s=0.012459439 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_siblings cores=1 cpus=0,1 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=45 run=1 time_s=0.012644903 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_separate cores=4 cpus=0,2,4,6 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=45 run=1 time_s=0.007343091 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_siblings cores=2 cpus=0,1,2,3 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=45 run=1 time_s=0.008033791 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=8_all cores=4 cpus=0,1,2,3,4,5,6,7 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=8 N_actual=8 schedule=static mode=fixed repeat=45 run=1 time_s=0.006715265 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=8_all cores=4 cpus=0,1,2,3,4,5,6,7 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=8 N_actual=8 schedule=static mode=fixed repeat=45 run=2 time_s=0.006600136 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_siblings cores=2 cpus=0,1,2,3 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=45 run=2 time_s=0.010331711 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_separate cores=4 cpus=0,2,4,6 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=45 run=2 time_s=0.008218423 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_siblings cores=1 cpus=0,1 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=45 run=2 time_s=0.013976135 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_separate cores=2 cpus=0,2 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=45 run=2 time_s=0.014075812 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_separate cores=2 cpus=0,2 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=45 run=3 time_s=0.013104845 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_siblings cores=1 cpus=0,1 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=45 run=3 time_s=0.012993305 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_separate cores=4 cpus=0,2,4,6 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=45 run=3 time_s=0.007544939 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_siblings cores=2 cpus=0,1,2,3 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=45 run=3 time_s=0.008275138 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=8_all cores=4 cpus=0,1,2,3,4,5,6,7 version=persistent rows=512 cols=512 K_requested=100 K_actual=100 N_requested=8 N_actual=8 schedule=static mode=fixed repeat=45 run=3 time_s=0.006672937 checksum=311656.37742731918 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_separate cores=2 cpus=0,2 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=1 run=0 time_s=0.128165998 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_siblings cores=1 cpus=0,1 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=1 run=0 time_s=0.122634449 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_separate cores=4 cpus=0,2,4,6 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=1 run=0 time_s=0.110983443 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_siblings cores=2 cpus=0,1,2,3 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=1 run=0 time_s=0.112137772 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=8_all cores=4 cpus=0,1,2,3,4,5,6,7 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=8 N_actual=8 schedule=static mode=fixed repeat=1 run=0 time_s=0.113294029 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+G=1024: common repeat count 4
+placement=2_separate cores=2 cpus=0,2 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=4 run=1 time_s=0.114767638 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_siblings cores=1 cpus=0,1 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=4 run=1 time_s=0.108471494 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_separate cores=4 cpus=0,2,4,6 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=4 run=1 time_s=0.107164630 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_siblings cores=2 cpus=0,1,2,3 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=4 run=1 time_s=0.107537005 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=8_all cores=4 cpus=0,1,2,3,4,5,6,7 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=8 N_actual=8 schedule=static mode=fixed repeat=4 run=1 time_s=0.109953815 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=8_all cores=4 cpus=0,1,2,3,4,5,6,7 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=8 N_actual=8 schedule=static mode=fixed repeat=4 run=2 time_s=0.196545362 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_siblings cores=2 cpus=0,1,2,3 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=4 run=2 time_s=0.108791404 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_separate cores=4 cpus=0,2,4,6 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=4 run=2 time_s=0.110803512 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_siblings cores=1 cpus=0,1 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=4 run=2 time_s=0.112136708 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_separate cores=2 cpus=0,2 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=4 run=2 time_s=0.114234425 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_separate cores=2 cpus=0,2 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=4 run=3 time_s=0.111679171 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=2_siblings cores=1 cpus=0,1 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=2 N_actual=2 schedule=static mode=fixed repeat=4 run=3 time_s=0.109457150 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_separate cores=4 cpus=0,2,4,6 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=4 run=3 time_s=0.107424389 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=4_siblings cores=2 cpus=0,1,2,3 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=4 N_actual=4 schedule=static mode=fixed repeat=4 run=3 time_s=0.106866531 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok
+placement=8_all cores=4 cpus=0,1,2,3,4,5,6,7 version=persistent rows=1024 cols=1024 K_requested=100 K_actual=100 N_requested=8 N_actual=8 schedule=static mode=fixed repeat=4 run=3 time_s=0.109494228 checksum=627203.11101747141 max_error=0 previous_max_error=0 ok=1 status=ok

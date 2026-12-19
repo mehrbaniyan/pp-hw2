@@ -1,0 +1,35 @@
+2_separate: cores=2 cpus=0,2
+thread=0 affinity=0
+thread=1 affinity=2
+version=persistent rows=35 cols=37 K_actual=7 N_requested=2 N_actual=2 repeat=1 time_s=0.000166751 checksum=7141.50390625 max_error=0 ok=1 schedule=static chunk=NA previous_max_error=0
+PASS
+2_siblings: cores=1 cpus=0,1
+thread=0 affinity=0
+thread=1 affinity=1
+version=persistent rows=35 cols=37 K_actual=7 N_requested=2 N_actual=2 repeat=1 time_s=0.000141818 checksum=7141.50390625 max_error=0 ok=1 schedule=static chunk=NA previous_max_error=0
+PASS
+4_separate: cores=4 cpus=0,2,4,6
+thread=0 affinity=0
+thread=1 affinity=2
+thread=2 affinity=4
+thread=3 affinity=6
+version=persistent rows=35 cols=37 K_actual=7 N_requested=4 N_actual=4 repeat=1 time_s=0.000415182 checksum=7141.50390625 max_error=0 ok=1 schedule=static chunk=NA previous_max_error=0
+PASS
+4_siblings: cores=2 cpus=0,1,2,3
+thread=0 affinity=0
+thread=1 affinity=1
+thread=2 affinity=2
+thread=3 affinity=3
+version=persistent rows=35 cols=37 K_actual=7 N_requested=4 N_actual=4 repeat=1 time_s=0.000275658 checksum=7141.50390625 max_error=0 ok=1 schedule=static chunk=NA previous_max_error=0
+PASS
+8_all: cores=4 cpus=0,1,2,3,4,5,6,7
+thread=0 affinity=0
+thread=1 affinity=1
+thread=2 affinity=2
+thread=3 affinity=3
+thread=4 affinity=4
+thread=5 affinity=5
+thread=6 affinity=6
+thread=7 affinity=7
+version=persistent rows=35 cols=37 K_actual=7 N_requested=8 N_actual=8 repeat=1 time_s=0.000608761 checksum=7141.50390625 max_error=0 ok=1 schedule=static chunk=NA previous_max_error=0
+PASS

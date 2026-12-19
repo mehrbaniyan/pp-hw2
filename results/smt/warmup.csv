@@ -1,0 +1,16 @@
+placement,cores,cpus,version,rows,cols,K_requested,K_actual,N_requested,N_actual,schedule,chunk,tile,mode,tol,repeat,run,time_s,checksum,max_error,previous_max_error,ok,status
+2_separate,2,"0,2",persistent,256,256,100,100,2,2,static,NA,NA,fixed,NA,1,0,0.003496282,153883.01063232258,0,0,1,ok
+2_siblings,1,"0,1",persistent,256,256,100,100,2,2,static,NA,NA,fixed,NA,1,0,0.005857022,153883.01063232258,0,0,1,ok
+4_separate,4,"0,2,4,6",persistent,256,256,100,100,4,4,static,NA,NA,fixed,NA,1,0,0.002757671,153883.01063232258,0,0,1,ok
+4_siblings,2,"0,1,2,3",persistent,256,256,100,100,4,4,static,NA,NA,fixed,NA,1,0,0.003780216,153883.01063232258,0,0,1,ok
+8_all,4,"0,1,2,3,4,5,6,7",persistent,256,256,100,100,8,8,static,NA,NA,fixed,NA,1,0,0.003294426,153883.01063232258,0,0,1,ok
+2_separate,2,"0,2",persistent,512,512,100,100,2,2,static,NA,NA,fixed,NA,1,0,0.012762012,311656.37742731918,0,0,1,ok
+2_siblings,1,"0,1",persistent,512,512,100,100,2,2,static,NA,NA,fixed,NA,1,0,0.012018464,311656.37742731918,0,0,1,ok
+4_separate,4,"0,2,4,6",persistent,512,512,100,100,4,4,static,NA,NA,fixed,NA,1,0,0.010049038,311656.37742731918,0,0,1,ok
+4_siblings,2,"0,1,2,3",persistent,512,512,100,100,4,4,static,NA,NA,fixed,NA,1,0,0.012449646,311656.37742731918,0,0,1,ok
+8_all,4,"0,1,2,3,4,5,6,7",persistent,512,512,100,100,8,8,static,NA,NA,fixed,NA,1,0,0.007791895,311656.37742731918,0,0,1,ok
+2_separate,2,"0,2",persistent,1024,1024,100,100,2,2,static,NA,NA,fixed,NA,1,0,0.128165998,627203.11101747141,0,0,1,ok
+2_siblings,1,"0,1",persistent,1024,1024,100,100,2,2,static,NA,NA,fixed,NA,1,0,0.122634449,627203.11101747141,0,0,1,ok
+4_separate,4,"0,2,4,6",persistent,1024,1024,100,100,4,4,static,NA,NA,fixed,NA,1,0,0.110983443,627203.11101747141,0,0,1,ok
+4_siblings,2,"0,1,2,3",persistent,1024,1024,100,100,4,4,static,NA,NA,fixed,NA,1,0,0.112137772,627203.11101747141,0,0,1,ok
+8_all,4,"0,1,2,3,4,5,6,7",persistent,1024,1024,100,100,8,8,static,NA,NA,fixed,NA,1,0,0.113294029,627203.11101747141,0,0,1,ok

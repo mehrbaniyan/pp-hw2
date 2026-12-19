@@ -163,6 +163,22 @@ The supplemental experiment runs separately from the default Makefile sweep. Raw
 
 The streaming median peaks at 15.514 GB/s at N = 4 and is 15.105 GB/s at N = 8. Persistent H throughput falls from 3318.89 to 1830.66 MLUPS between G = 640 and 704; the generic misses per update increase and IPC decreases sharply between 704 and 768. These results support the cache-pressure and shared-throughput explanations. They do not establish an exact L3 threshold or directly prove that Jacobi saturates memory bandwidth.
 
+## Controlled SMT Placement
+
+I compare the unchanged persistent solver at G = 256, 512 and 1024, K = 100, with static scheduling. The five masks are 0,2 (two separate reported cores), 0,1 (two sibling CPUs), 0,2,4,6 (four separate cores), 0,1,2,3 (four threads on two reported cores) and 0-7 (all eight). The script checks the guest topology, restricts process affinity and sets explicit OpenMP places. It probes each thread's affinity and checks both Jacobi buffers before the sweep.
+
+```bash
+make
+taskset -c 0-7 python3 scripts/benchmark_smt.py --check-only
+taskset -c 0-7 python3 scripts/benchmark_smt.py --out results/smt_new
+python3 scripts/plot_smt.py results/smt_new
+
+# Regenerate plots from the original measurements
+python3 scripts/plot_smt.py results/smt
+```
+
+All 15 warm-ups and 45 measured trials passed. Each grid uses a common repeat count and three trials, reversing the order on the second trial. The eight-thread median throughput is 1.373x and 1.131x that of four separate threads at G = 256 and 512, respectively; at G = 1024 the ratio is 0.977 and its min–max bounds cross 1. At equal thread counts the separate/sibling ranges also cross 1. These guest-affinity measurements do not establish physical host placement under WSL2. The experiment runs separately from the default sweep and does not change the solver or adaptive rule. Raw data, affinity and topology logs, plots and comparison CSVs are in `results/smt/`.
+
 ## Notes & Platform Limitations
 
 - Each configuration has one warm-up and three measured trials. Reports use the median and min/max; the time in the CSV is per simulation or diagnostic operation, normalized by the repeat count.
